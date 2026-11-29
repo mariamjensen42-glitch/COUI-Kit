@@ -136,7 +136,7 @@ fun PullToRefresh(
     dark: Boolean = CouiTheme.isDark,
     hapticFeedbackEnabled: Boolean = true,
     header: @Composable (progress: Float, refreshing: Boolean) -> Unit = { progress, active ->
-        CouiPullToRefreshDefaults.Header(progress, active, dark)
+        CouiPullToRefreshDefaults.Header(progress = progress, refreshing = active, dark = dark)
     },
     content: @Composable () -> Unit,
 ) {

@@ -5,7 +5,7 @@
 
 ## Interface
 - `public object CouiPullToRefreshDefaults`：头部/指示器尺寸、`threshold`、透明度与锁定/回弹/标签动画时长 [PullToRefresh.kt:CouiPullToRefreshDefaults]
-- `public @Composable fun CouiPullToRefreshDefaults.Header(progress, refreshing, dark, modifier)`：16dp 环形进度 + 固定 0.26 透明度标签 [PullToRefresh.kt:CouiPullToRefreshDefaults.Header]
+- `public @Composable fun CouiPullToRefreshDefaults.Header(modifier, progress, refreshing, dark)`：16dp 环形进度 + 固定 0.26 透明度标签 [PullToRefresh.kt:CouiPullToRefreshDefaults.Header]
 - `public @Composable fun PullToRefresh(modifier, refreshing, onRefresh, dark, hapticFeedbackEnabled, header, content)` [PullToRefresh.kt:PullToRefresh]
 
 ## Invariants

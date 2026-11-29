@@ -27,6 +27,9 @@ object CouiSearchHistoryDefaults {
     /** `coui_component_search_history_delete_icon_size`。 */
     val deleteIconSize = 18.dp
 
+    /** 删除图标的线宽；图标按 [deleteIconSize] 的边长自绘，不依赖图标包。 */
+    val deleteIconStroke = 1.2.dp
+
     /** 删除图标的命中区；原厂 `coui_component_icon_bg` 提供更大的点击背景。 */
     val deleteTouchTargetSize = 48.dp
 

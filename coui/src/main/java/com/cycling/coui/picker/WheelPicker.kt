@@ -76,6 +76,12 @@ object CouiPickerDefaults {
     val timeDateCount = 100
     val amPmButtonWidth = 56.dp
     val amPmButtonHeight = 32.dp
+
+    /** AM/PM 列的文字尺寸。 */
+    val amPmTextSize = 18.dp
+
+    /** AM/PM 按钮的横向留白；按钮宽度由 [amPmButtonWidth] 固定，留白只影响胶囊内的落位。 */
+    val amPmButtonHorizontalPadding = 4.dp
 }
 
 /**

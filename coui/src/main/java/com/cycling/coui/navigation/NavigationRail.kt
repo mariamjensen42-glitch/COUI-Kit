@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.layout.Layout
 import com.cycling.coui.effect.couiStateMask
 import com.cycling.coui.theme.CouiIcon as Icon
@@ -41,10 +40,10 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun NavigationRail(
+    modifier: Modifier = Modifier,
     items: List<CouiNavigationItem>,
     selectedIndex: Int,
     onSelection: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     header: (@Composable () -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
     dark: Boolean = CouiTheme.isDark,
@@ -151,7 +150,7 @@ private fun NavigationRailItem(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             style = CouiNavigationRailDefaults.labelTextStyle,
-            modifier = Modifier.padding(horizontal = 2.dp),
+            modifier = Modifier.padding(horizontal = CouiNavigationRailDefaults.labelHorizontalPadding),
         )
         Spacer(Modifier.height(metrics.labelBottomPadding))
     }

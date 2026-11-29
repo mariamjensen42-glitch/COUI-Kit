@@ -39,10 +39,10 @@ import com.cycling.coui.theme.CouiTheme
  */
 @Composable
 fun InstallLoadProgress(
+    modifier: Modifier = Modifier,
     progress: Int,
     state: CouiLoadProgressState,
     text: String,
-    modifier: Modifier = Modifier,
     max: Int = 100,
     style: CouiInstallLoadProgressStyle = CouiInstallLoadProgressStyle.Small,
     enabled: Boolean = true,

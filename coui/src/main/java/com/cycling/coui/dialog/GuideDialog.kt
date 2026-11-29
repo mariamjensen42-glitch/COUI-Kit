@@ -53,10 +53,10 @@ data class CouiGuidePage(
  */
 @Composable
 fun GuideDialog(
+    modifier: Modifier = Modifier,
     pages: List<CouiGuidePage>,
     onFinish: () -> Unit,
     onDismissRequest: () -> Unit,
-    modifier: Modifier = Modifier,
     onSkip: (() -> Unit)? = null,
     onPageChange: ((Int) -> Unit)? = null,
     skipLabel: String = stringResource(R.string.coui_dialog_guide_skip),

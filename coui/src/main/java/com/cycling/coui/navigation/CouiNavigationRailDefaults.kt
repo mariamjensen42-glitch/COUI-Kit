@@ -49,6 +49,9 @@ object CouiNavigationRailDefaults {
 
     val labelTextStyle: TextStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.W500)
 
+    /** 标签文字两侧留白，避免两行标签贴到项边缘。 */
+    val labelHorizontalPadding: Dp = 2.dp
+
     @Composable
     fun colors(dark: Boolean = CouiTheme.isDark): CouiNavigationRailColors {
         val scheme = CouiTheme.colorSchemeFor(dark)

@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cycling.coui.R
 import com.cycling.coui.shape.CouiCapsuleShape
@@ -147,7 +146,7 @@ private fun AmPmButton(
     val theme = CouiTheme.colorSchemeFor(dark)
     Box(
         modifier = Modifier
-            .padding(horizontal = 4.dp)
+            .padding(horizontal = CouiPickerDefaults.amPmButtonHorizontalPadding)
             .size(CouiPickerDefaults.amPmButtonWidth, CouiPickerDefaults.amPmButtonHeight)
             .clip(CouiCapsuleShape)
             .background(theme.container)

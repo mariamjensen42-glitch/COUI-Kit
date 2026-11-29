@@ -119,8 +119,8 @@ fun rememberCouiSnackbarState(): CouiSnackbarState = remember { CouiSnackbarStat
  */
 @Composable
 fun SnackbarHost(
-    state: CouiSnackbarState,
     modifier: Modifier = Modifier,
+    state: CouiSnackbarState,
     dark: Boolean = CouiTheme.isDark,
     colors: CouiToastColors = CouiToastDefaults.colors(dark),
     onShown: (() -> Unit)? = null,

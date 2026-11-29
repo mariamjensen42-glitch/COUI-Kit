@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.cycling.coui.flowlayout.CouiFlowItem
 import com.cycling.coui.flowlayout.CouiFlowLayoutColors
 import com.cycling.coui.flowlayout.CouiFlowLayoutDefaults
@@ -133,7 +132,7 @@ private fun SearchHistoryDeleteGlyph(color: Color) {
     Canvas(Modifier.size(CouiSearchHistoryDefaults.deleteIconSize)) {
         val w = size.width
         val h = size.height
-        val stroke = 1.2.dp.toPx()
+        val stroke = CouiSearchHistoryDefaults.deleteIconStroke.toPx()
         drawLine(color, Offset(w * .16f, h * .25f), Offset(w * .84f, h * .25f), strokeWidth = stroke)
         drawLine(color, Offset(w * .34f, h * .25f), Offset(w * .34f, h * .17f), strokeWidth = stroke)
         drawLine(color, Offset(w * .66f, h * .25f), Offset(w * .66f, h * .17f), strokeWidth = stroke)

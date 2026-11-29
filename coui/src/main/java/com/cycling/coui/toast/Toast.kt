@@ -119,8 +119,8 @@ fun rememberToastHostState(): ToastHostState = remember { ToastHostState() }
  */
 @Composable
 fun ToastHost(
-    state: ToastHostState,
     modifier: Modifier = Modifier,
+    state: ToastHostState,
     dark: Boolean = CouiTheme.isDark,
     colors: CouiToastColors = CouiToastDefaults.colors(dark),
 ) {

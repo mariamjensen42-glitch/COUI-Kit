@@ -62,8 +62,8 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun Chip(
-    text: String,
     modifier: Modifier = Modifier,
+    text: String,
     selected: Boolean = false,
     enabled: Boolean = true,
     style: CouiChipStyle = CouiChipStyle.Suggestion,

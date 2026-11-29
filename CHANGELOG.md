@@ -2,6 +2,16 @@
 
 COUI-Kit 处于早期预览阶段。本文记录公开 API、行为、接入和兼容要求的变化。日期以提交合并时间为准；版本归档以真实 Git Tag 和发行产物为准。
 
+## [0.1.0-alpha2] - 2026-11-29
+
+以下为相对 `0.1.0-alpha1` 的变更。
+
+### 调整与修复
+
+- 统一组件入口的 `Modifier` 位置：`Banner`、`Chip`、`ChipGroupEditText`、`SnackbarHost`、`ToastHost`、`GuideDialog`、`ListDialog`、`SecurityDialog`、`BottomFloatingNavigationBar`、`NavigationRail`、`SideNavigationBar`、`AccessoryNavigationBar`、`IconSeekBar`、`SectionSeekBar`、`CodeInputView`、`MultiInputCard`、`InstallLoadProgress`、`UserFollowBar` 与 `CouiPullToRefreshDefaults.Header` 的 `modifier` 移到第一个参数并保留 `Modifier` 默认值，与 `Switch`、`Slider`、`Checkbox` 等既有组件的声明顺序一致。**破坏性变更**：原先按位置传入首个实参的调用会编译失败，改成命名参数（`modifier = …`）即可；`Icon` 保持 `(imageVector, contentDescription, modifier, tint, size)`，与 androidx `Icon` 对齐，不在本次调整内。[代码规范](docs/development/coding-style.md)
+
+- 把组件内的局部几何提为所属 Defaults 常量：`CouiFlowLayoutDefaults` 新增 `chevronHalfWidth` / `chevronRise` / `chevronStroke`，`CouiSearchHistoryDefaults` 新增 `deleteIconStroke`，`CouiPickerDefaults` 新增 `amPmTextSize` / `amPmButtonHorizontalPadding`，`CouiNavigationRailDefaults` 新增 `labelHorizontalPadding`，`CouiDockBarDefaults` 新增 `centerMaterialExtension` / `itemLabelSpacing`，`CouiChipDefaults` 新增 `collapseIconSize`。取值与原内联字面量一致，公开行为不变。[代码规范](docs/development/coding-style.md)
+
 ## [0.1.0-alpha1] - 2026-11-21
 
 以下为相对 `0.0.1-alpha13` 的变更。

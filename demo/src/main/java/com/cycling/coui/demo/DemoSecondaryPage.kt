@@ -162,12 +162,13 @@ internal fun DemoSecondaryPage(page: String, dark: Boolean, preferences: DemoPre
                 }
             }
             if (page == "toast") {
-                ToastHost(toastState, Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp))
+                ToastHost(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp),
+                    state = toastState)
             }
             if (page == "snackbar") {
                 SnackbarHost(
-                    snackbarState,
-                    Modifier.align(Alignment.BottomCenter),
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    state = snackbarState,
                     dark = dark,
                     onDismissed = {
                         if (queuedSnackbars > 0) {

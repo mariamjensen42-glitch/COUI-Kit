@@ -44,9 +44,9 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun MultiInputCard(
+    modifier: Modifier = Modifier,
     value: String,
     onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
     hint: String? = null,
     maxLength: Int? = null,
     enabled: Boolean = true,

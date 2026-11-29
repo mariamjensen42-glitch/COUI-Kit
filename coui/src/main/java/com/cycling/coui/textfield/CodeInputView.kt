@@ -53,9 +53,9 @@ import com.cycling.coui.theme.CouiTheme
  */
 @Composable
 fun CodeInputView(
+    modifier: Modifier = Modifier,
     code: String,
     onCodeChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
     length: Int = CouiCodeInputDefaults.CellCount,
     secure: Boolean = false,
     enabled: Boolean = true,

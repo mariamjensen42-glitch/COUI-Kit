@@ -26,16 +26,16 @@ android {
 }
 
 dependencies {
-    implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:v0.1.0-alpha1")
+    implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:v0.1.0-alpha2")
 }
 ```
 
-`0.1.0-alpha1` 需要 Android 12（API 31）及以上，编译时需要 `compileSdk` 37 和 AGP 9.1.0 或更高版本。应用仍需配置自己的 Android 与 Compose 插件。组件的具体系统要求见[兼容要求](compatibility.md)。
+`0.1.0-alpha2` 需要 Android 12（API 31）及以上，编译时需要 `compileSdk` 37 和 AGP 9.1.0 或更高版本。应用仍需配置自己的 Android 与 Compose 插件。组件的具体系统要求见[兼容要求](compatibility.md)。
 
 业务组件单独发布：控制中心磁贴、安装进度按钮与用户关注顶栏在 `coui-blocks`，与核心使用同一版本，包名为 `com.cycling.coui.blocks`，只接入核心时没有这些控件。
 
 ```kotlin
-implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-blocks:v0.1.0-alpha1")
+implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-blocks:v0.1.0-alpha2")
 ```
 
 当前版本为早期预览版，API 可能发生不兼容的变化。

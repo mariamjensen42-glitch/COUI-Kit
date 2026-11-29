@@ -44,9 +44,9 @@ import com.cycling.coui.theme.CouiTheme
  */
 @Composable
 fun SecurityDialog(
+    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     confirmAction: CouiDialogAction,
-    modifier: Modifier = Modifier,
     title: String? = null,
     message: String? = null,
     statement: AnnotatedString? = null,

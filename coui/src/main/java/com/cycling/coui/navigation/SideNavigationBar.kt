@@ -59,10 +59,10 @@ data class CouiSideNavigationItem(
  */
 @Composable
 fun SideNavigationBar(
+    modifier: Modifier = Modifier,
     items: List<CouiSideNavigationItem>,
     selectedIndex: Int,
     onSelection: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     expanded: Boolean = true,
     onExpandedChange: ((Boolean) -> Unit)? = null,
     docked: Boolean? = null,

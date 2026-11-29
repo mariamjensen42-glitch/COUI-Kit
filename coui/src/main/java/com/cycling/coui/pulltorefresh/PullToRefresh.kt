@@ -93,8 +93,8 @@ object CouiPullToRefreshDefaults {
      * 环的旋转按 `DefaultHeader` 的分段公式给出，刷新态交给不确定态自转。
      */
     @Composable
-    fun Header(progress: Float, refreshing: Boolean, dark: Boolean = CouiTheme.isDark,
-        modifier: Modifier = Modifier) {
+    fun Header(modifier: Modifier = Modifier, progress: Float, refreshing: Boolean,
+        dark: Boolean = CouiTheme.isDark) {
         val scheme = CouiTheme.colorSchemeFor(dark)
         val density = LocalDensity.current
         val thresholdPx = with(density) { threshold.toPx() }

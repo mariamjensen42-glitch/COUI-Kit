@@ -4,7 +4,7 @@
 轮播组件包。`Banner` 复刻原厂 `COUIBanner` 的手机形态（`type = 0`）：内部一张 `HorizontalPager`，两侧露出相邻卡片，底部居中叠一排 `PageIndicator`；默认自动翻页并按首尾补页形成无限循环。封面图之外的形态（平板双列 `type = 1`、外部 `PageTransformer`）不在范围内。
 
 ## Interface
-- `public fun Banner(count, modifier, state, autoLoop, loopDurationMillis, scrollDurationMillis, pageMargin, startItemWidth, endItemWidth, indicator, indicatorColors, onPageChange, pageContent)`：`count` 是真实页数（不含补页），`pageContent` 与 `onPageChange` 拿到的都是从 0 开始的真实下标。
+- `public fun Banner(modifier, count, state, autoLoop, loopDurationMillis, scrollDurationMillis, pageMargin, startItemWidth, endItemWidth, indicator, indicatorColors, onPageChange, pageContent)`：`count` 是真实页数（不含补页），`pageContent` 与 `onPageChange` 拿到的都是从 0 开始的真实下标。
 - `public @Composable fun rememberBannerState(count, startIndex = 0, infiniteLoop = CouiBannerDefaults.infiniteLoop): BannerState`：`count` 或 `infiniteLoop` 变化时重建，回到 `startIndex`。
 - `public @Stable class BannerState`：`currentIndex`（真实下标）、`suspend animateScrollToIndex(index, animationSpec = tween(950, easing))`、`suspend scrollToIndex(index)`。
 - `public object CouiBannerDefaults`：`pageMargin = 24.dp`、`indicatorBottomMargin = 10.dp`、`loopDurationMillis = 5000`、`scrollDurationMillis = 950`、`easing = CubicBezierEasing(0.2f, 0f, 0.1f, 1f)`、`startPosition = 1`、`infiniteLoop = true`、`indicatorColors = CouiPageIndicatorColors(#4DFFFFFF, #E6FFFFFF)`。

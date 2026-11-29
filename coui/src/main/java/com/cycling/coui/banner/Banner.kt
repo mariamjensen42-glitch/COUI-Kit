@@ -137,8 +137,8 @@ fun rememberBannerState(
  */
 @Composable
 fun Banner(
-    count: Int,
     modifier: Modifier = Modifier,
+    count: Int,
     state: BannerState = rememberBannerState(count),
     autoLoop: Boolean = true,
     loopDurationMillis: Int = CouiBannerDefaults.loopDurationMillis,

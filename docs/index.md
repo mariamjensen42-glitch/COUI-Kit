@@ -17,7 +17,7 @@
 
 ```kotlin
 dependencies {
-    implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:v0.1.0-alpha1")
+    implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:v0.1.0-alpha2")
 }
 ```
 

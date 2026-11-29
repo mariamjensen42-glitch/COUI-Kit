@@ -76,9 +76,9 @@ private val AccelerateDecelerateEasing: Easing = object : Easing {
  */
 @Composable
 fun SectionSeekBar(
+    modifier: Modifier = Modifier,
     value: Int,
     onValueChange: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     valueRange: IntRange = 0..100,
     enabled: Boolean = true,
     dark: Boolean = CouiTheme.isDark,

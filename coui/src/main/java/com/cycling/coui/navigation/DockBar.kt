@@ -75,6 +75,12 @@ object CouiDockBarDefaults {
     val shape: Shape = CouiShapes.Default.capsule
     val centerShape: Shape = CouiShapes.Default.capsule
 
+    /** 中央圆钮材质的像素外扩，传给 `CouiFabDefaults.material` 的 `extension`。 */
+    val centerMaterialExtension = 4.dp
+
+    /** 项内图标与标题的间距。 */
+    val itemLabelSpacing = 2.dp
+
     /** 整条栏的总高度：胶囊 + 中央凸起。 */
     val height = capsuleHeight + liftHeight
 }
@@ -149,7 +155,8 @@ fun DockBar(
         )
     }
     val centerMaterial = remember(centerContainerColor, dark, density) {
-        CouiFabDefaults.material(centerContainerColor, dark, with(density) { 4.dp.roundToPx() })
+        CouiFabDefaults.material(centerContainerColor, dark,
+            with(density) { CouiDockBarDefaults.centerMaterialExtension.roundToPx() })
     }
     val centerShadow = remember(centerContainerColor, density, contour) {
         CouiFabDefaults.shadow(centerContainerColor, density.density, contour)
@@ -210,7 +217,7 @@ fun DockBar(
                         Icon(modifier = Modifier.size(CouiDockBarDefaults.iconSize),
                             imageVector = if (selected) item.selectedIcon else item.icon,
                             contentDescription = null, tint = contentColor)
-                        Spacer(Modifier.height(2.dp))
+                        Spacer(Modifier.height(CouiDockBarDefaults.itemLabelSpacing))
                         ProvideCouiContent {
                             Text(text = item.title, color = contentColor, fontSize = 10.sp,
                                 lineHeight = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1,

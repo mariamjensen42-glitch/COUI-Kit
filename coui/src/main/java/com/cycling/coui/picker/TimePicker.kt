@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.cycling.coui.R
 import com.cycling.coui.theme.CouiTheme
 import java.text.DateFormatSymbols
@@ -91,7 +90,7 @@ fun TimePicker(
             dark = dark,
             enabled = enabled,
             wrap = false,
-            textSize = 18.dp,
+            textSize = CouiPickerDefaults.amPmTextSize,
             colors = colors,
             formatter = { periods[it] },
         )

@@ -75,6 +75,9 @@ object CouiChipDefaults {
     /** 标签组宽高变化动画的弹簧响应；bounce 恒为 0。 */
     const val groupResponse = .35f
 
+    /** 折叠组展开/收起按钮的图标区域边长；图形按视口等比缩放绘制。 */
+    val collapseIconSize: Dp = 16.dp
+
     /** `coui_chip_group_default_spacing_horizontal`。 */
     val groupSpacingHorizontal = 8.dp
 

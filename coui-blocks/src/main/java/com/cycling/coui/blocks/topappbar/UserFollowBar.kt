@@ -45,8 +45,8 @@ import com.cycling.coui.theme.CouiTheme
  */
 @Composable
 fun UserFollowBar(
-    title: String,
     modifier: Modifier = Modifier,
+    title: String,
     subtitle: String? = null,
     following: Boolean = false,
     onFollowingChange: (Boolean) -> Unit = {},

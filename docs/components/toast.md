@@ -11,7 +11,7 @@ val toast = rememberToastHostState()
 
 Box(Modifier.fillMaxSize()) {
     content()
-    ToastHost(toast, Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp))
+    ToastHost(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp), state = toast)
 }
 
 // 任意回调中
@@ -81,7 +81,7 @@ repeat(3) { index -> toast.show(queuedMessage(index)) }
 COUI 没有独立的 Toast 组件，短暂的底部反馈由 SnackBar 承担，因此轻提示的几何与配色取自 `coui_snack_bar_*`：容器日间白色、夜间 `#242424`，圆角 `coui_snack_bar_background_radius` 12.67dp（等半径标准圆角，背景是九宫格图片而非超椭圆），内留白水平 16dp、单行垂直 10dp，文字取 `coui_snack_bar_item.xml` 的 `couiTextAppearanceButton` 14sp（随系统字号缩放），内容取当前前景色，操作按钮取强调色（原厂为 `?couiColorPrimaryTextOnPopup`）。九宫格内部是纯色填充，内缘没有额外暗部，容器只画平涂底色。
 
 ~~~kotlin
-ToastHost(toast, dark = dark)
+ToastHost(state = toast, dark = dark)
 ~~~
 
 原厂背景是九宫格图片，阴影烘焙在图片外缘，没有 elevation 资源。九宫格在 xxhdpi 下外扩约 14dp（上）、21dp（左右）、26dp（下），峰值不透明度约 5%，`coui_snack_bar_shadow_size` 26dp 是它的总跨度。平台投影把模糊跨度与不透明度绑在同一个 elevation 上，这里用 26dp 跨度配 5% 黑色还原同一组观感参数，见 `CouiToastDefaults.shadowElevation` 与 `shadowColor`。需要与页面风格统一时可以显式传入 `CouiToastColors`。文案由宿主提供。

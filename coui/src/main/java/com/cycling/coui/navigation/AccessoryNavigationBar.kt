@@ -39,8 +39,8 @@ data class CouiAccessoryAction(
  */
 @Composable
 fun AccessoryNavigationBar(
-    actions: List<CouiAccessoryAction>,
     modifier: Modifier = Modifier,
+    actions: List<CouiAccessoryAction>,
     expanded: Boolean = false,
     collapsedVisibleCount: Int = CouiAccessoryNavigationBarDefaults.collapsedVisibleCount,
     dark: Boolean = CouiTheme.isDark,

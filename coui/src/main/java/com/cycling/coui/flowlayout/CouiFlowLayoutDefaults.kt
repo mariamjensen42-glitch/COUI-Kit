@@ -47,6 +47,11 @@ object CouiFlowLayoutDefaults {
     /** 展开/折叠按钮与标签同高，来自原厂 `getBaseExpandButton()` 读取的 chipMinHeight。 */
     val controlSize = 28.dp
 
+    /** 折叠箭头的半跨度、抬升量与线宽；与 [controlSize] 居中对齐，核心自绘折线不依赖图标包。 */
+    val chevronHalfWidth = 4.dp
+    val chevronRise = 2.dp
+    val chevronStroke = 1.5.dp
+
     /** 原厂 `COUIFlowLayout` 的 `maxRowFolded` 默认值；实际页面通常指定 2。 */
     const val maxRowsFolded = Int.MAX_VALUE
 

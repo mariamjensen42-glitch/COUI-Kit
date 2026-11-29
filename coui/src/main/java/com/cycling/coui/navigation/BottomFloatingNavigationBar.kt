@@ -37,10 +37,10 @@ import com.cycling.coui.theme.CouiTheme
  */
 @Composable
 fun BottomFloatingNavigationBar(
+    modifier: Modifier = Modifier,
     items: List<CouiNavigationItem>,
     selectedIndex: Int,
     onSelection: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     dark: Boolean = CouiTheme.isDark,

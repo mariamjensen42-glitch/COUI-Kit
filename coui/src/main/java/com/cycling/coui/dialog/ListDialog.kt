@@ -53,9 +53,9 @@ data class CouiListItem(
  */
 @Composable
 fun ListDialog(
+    modifier: Modifier = Modifier,
     items: List<CouiListItem>,
     onDismissRequest: () -> Unit,
-    modifier: Modifier = Modifier,
     title: String? = null,
     selection: CouiListSelection = CouiListSelection.None,
     onItemClick: ((Int) -> Unit)? = null,

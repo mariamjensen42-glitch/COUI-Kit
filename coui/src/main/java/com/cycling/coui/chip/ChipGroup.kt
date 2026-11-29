@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.cycling.coui.effect.couiPressRipple
 import com.cycling.coui.motion.couiPressMotion
 import com.cycling.coui.motion.rememberCouiPressMotion
@@ -164,10 +163,10 @@ fun ChipGroup(
  */
 @Composable
 fun ChipGroupEditText(
+    modifier: Modifier = Modifier,
     text: String,
     onTextChange: (String) -> Unit,
     onSubmit: (String) -> Unit,
-    modifier: Modifier = Modifier,
     placeholder: String? = null,
     enabled: Boolean = true,
     spacingHorizontal: Dp = CouiChipDefaults.groupSpacingHorizontal,
@@ -282,7 +281,7 @@ private fun CollapsableChipButton(collapsed: Boolean, enabled: Boolean, onClick:
             .clickable(interactionSource = interactionSource, indication = null, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(16.dp)) {
+        Canvas(Modifier.size(CouiChipDefaults.collapseIconSize)) {
             val factor = size.width / CouiChipPaths.collapseViewport
             scale(factor, factor, pivot = Offset.Zero) {
                 drawPath(

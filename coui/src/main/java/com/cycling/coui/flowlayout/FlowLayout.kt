@@ -32,7 +32,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.cycling.coui.text.CouiTextKind
 import com.cycling.coui.text.Text
 import com.cycling.coui.text.rememberCouiTextStyle
@@ -243,12 +242,12 @@ private fun FlowChipContent(
 @Composable
 private fun FlowChevron(down: Boolean, color: Color) {
     Canvas(Modifier.size(CouiFlowLayoutDefaults.controlSize)) {
-        val half = 4.dp.toPx()
-        val rise = 2.dp.toPx()
+        val half = CouiFlowLayoutDefaults.chevronHalfWidth.toPx()
+        val rise = CouiFlowLayoutDefaults.chevronRise.toPx()
         val cx = size.width / 2f
         val cy = size.height / 2f
         val dir = if (down) 1f else -1f
-        val strokeWidth = 1.5.dp.toPx()
+        val strokeWidth = CouiFlowLayoutDefaults.chevronStroke.toPx()
         drawLine(color, Offset(cx - half, cy - rise * dir), Offset(cx, cy + rise * dir),
             strokeWidth = strokeWidth)
         drawLine(color, Offset(cx, cy + rise * dir), Offset(cx + half, cy - rise * dir),

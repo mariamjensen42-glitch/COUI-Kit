@@ -69,9 +69,9 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun IconSeekBar(
+    modifier: Modifier = Modifier,
     progress: Int,
     onProgressChange: (Int) -> Unit,
-    modifier: Modifier = Modifier,
     type: CouiIconSeekBarType = CouiIconSeekBarType.Brightness,
     max: Int = CouiIconSeekBarDefaults.max,
     min: Int = 0,

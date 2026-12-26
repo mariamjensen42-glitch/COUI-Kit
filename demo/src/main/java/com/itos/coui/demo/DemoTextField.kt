@@ -2,9 +2,6 @@ package com.itos.coui.demo
 
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -41,10 +38,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -57,7 +51,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.lerp
 import com.itos.coui.backdrop.couiBackdrop
 import com.itos.coui.backdrop.rememberCouiBackdrop
 import com.itos.coui.dialog.CouiDialogAction
@@ -65,6 +58,7 @@ import com.itos.coui.dialog.CouiDialogDefaults
 import com.itos.coui.dialog.InputDialog
 import com.itos.coui.effect.CouiFloatingRenderer
 import com.itos.coui.effect.couiButtonFeedback
+import com.itos.coui.icon.ExpandArrow
 import com.itos.coui.icon.Icon
 import com.itos.coui.icons.CouiIcons
 import com.itos.coui.layout.CouiPageDefaults
@@ -84,7 +78,6 @@ import com.itos.coui.textfield.UnderlinedTextField
 /** Demo 删除按钮警示红。 */
 private val ErrorRed = Color(0xFFDB382C)
 private val ErrorRedDark = Color(0xFFFF6C61)
-private val ExpandChevronEasing = CubicBezierEasing(0.3f, 0f, 0.1f, 1f)
 
 private data class PhoneRow(val id: Int, val label: String, val number: String)
 private data class KeyboardTypeOption(val label: String, val type: KeyboardType, val dividerBefore: Boolean = false)
@@ -932,7 +925,7 @@ private fun KeyboardOptionsCard(dark: Boolean, colors: CouiTextFieldColors) {
     }
 }
 
-/** 对应联系人 `coui_line_arrow` 的 350ms 沿 X 轴路径翻转动画；右缘与分隔线 16dp 对齐且无背景遮罩。 */
+/** 保留联系人行的点击范围，箭头右缘与分隔线对齐。 */
 @Composable
 private fun ExpandChevronButton(
     expanded: Boolean,
@@ -941,11 +934,6 @@ private fun ExpandChevronButton(
     onClick: () -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
-    val progress by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0f,
-        animationSpec = tween(350, easing = ExpandChevronEasing),
-        label = "contactNameExpandChevron",
-    )
     Box(
         modifier = Modifier
             .size(width = 24.dp, height = 44.dp)
@@ -953,23 +941,7 @@ private fun ExpandChevronButton(
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.CenterEnd,
     ) {
-        Canvas(Modifier.size(16.dp, 24.dp)) {
-            val sx = size.width / 16f
-            val sy = size.height / 24f
-            val leftY = lerp(8.5f, 15.54f, progress) * sy
-            val midY = lerp(15.03f, 9.0f, progress) * sy
-            val rightY = lerp(8.5f, 15.54f, progress) * sy
-            val path = Path().apply {
-                moveTo(2.47f * sx, leftY)
-                lineTo(9.0f * sx, midY)
-                lineTo(15.53f * sx, rightY)
-            }
-            drawPath(
-                path = path,
-                color = tint,
-                style = Stroke(width = 1.333.dp.toPx(), cap = StrokeCap.Butt, join = StrokeJoin.Round),
-            )
-        }
+        ExpandArrow(expanded = expanded, color = tint)
     }
 }
 

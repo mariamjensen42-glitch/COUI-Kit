@@ -36,6 +36,11 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("segment", R.string.segment_title) { DemoIcons.Switch },
         DemoCatalogEntry("sliders", R.string.slider_title) { DemoIcons.Tune },
         DemoCatalogEntry("progress_bar", R.string.progress_bar_title) { DemoIcons.Tune },
+        DemoCatalogEntry("circular_progress", R.string.circular_progress_title) { CouiIcons.Filled.Health },
+        DemoCatalogEntry("loading_indicator", R.string.loading_indicator_title) { CouiIcons.Filled.Rings },
+        DemoCatalogEntry("badge", R.string.badge_title) { CouiIcons.Filled.Bell },
+        DemoCatalogEntry("round_image", R.string.round_image_title) { CouiIcons.Filled.Photo },
+        DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Filled.ListFilter },
         DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
         DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
         DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
@@ -112,6 +117,11 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "switch" -> R.string.intro_switch
     "sliders" -> R.string.intro_sliders
     "progress_bar" -> R.string.intro_progress_bar
+    "circular_progress" -> R.string.intro_circular_progress
+    "round_image" -> R.string.intro_round_image
+    "expand_arrow" -> R.string.intro_expand_arrow
+    "loading_indicator" -> R.string.intro_loading_indicator
+    "badge" -> R.string.intro_badge
     "segment" -> R.string.intro_segment
     "message_input" -> R.string.intro_message_input
     "checkbox" -> R.string.intro_checkbox

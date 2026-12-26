@@ -1,0 +1,11 @@
+<resources>
+    <string name="badge_title">消息角标</string>
+    <string name="intro_badge">在图标或列表行上显示通知红点和未读数量。</string>
+    <string name="badge_icons">红点与数字</string>
+    <string name="badge_notifications">通知</string>
+    <string name="badge_show_dot">显示通知红点</string>
+    <string name="badge_updates">应用更新</string>
+    <string name="badge_inbox">收件箱</string>
+    <string name="badge_count">未读数量 · %1$d</string>
+    <string name="badge_hint">点击数字可切换两处数字角标。选 0 时隐藏，达到 1000 时显示三个点。</string>
+</resources>

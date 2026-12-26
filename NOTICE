@@ -55,3 +55,11 @@ coui/RESOURCE_SOURCES.md。该图像不适用本项目的 MPL-2.0 声明；原�
 coui-icons/src/main/res/drawable/coui_camera_outlined.xml、coui_add_circle_outlined.xml、
 coui_send_filled.xml 和 coui_keyboard_outlined.xml 的图形来自小布助手（com.heytap.speechassist）主页输入栏。coui_send_outlined.xml 和 coui_add_circle_filled.xml 由对应的原厂图标派生。来源说明见 coui/ICON_SOURCES.md。
 原厂及上游权利保留，未检出附带的独立许可，这些图形不适用本项目自有源码的 MPL-2.0 声明。
+
+展开箭头
+--------
+
+coui/src/main/java/com/itos/coui/icon/ExpandArrow.kt 的箭头轮廓与路径动画参数
+来自手机管家 com.coloros.phonemanager 17.3.13 的 coui_line_arrow 状态选择器、
+coui_line_arrow_collapsed、coui_line_arrow_expanded 及对应的动画矢量。
+原厂及上游权利保留，未检出附带的独立许可，这些图形不适用本项目自有源码的 MPL-2.0 声明。

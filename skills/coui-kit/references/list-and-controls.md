@@ -145,6 +145,23 @@ Item(Modifier.couiButtonFeedback(CouiTheme.isDark, source, enabled, list = true)
 
 - **避坑**：`steps` 只计端点**之间**点数（`0f..4f` 要 5 档传 `steps = 3`）；隐藏刻度设 `showTickMarks = false` 并保留 `steps`，删 `steps` 会失量化步进。
 
+## RoundImage 和 ExpandArrow
+
+- `com.itos.coui.image.RoundImage` 接收宿主持有的 `ImageBitmap`。用 `RoundImage(bitmap = photo, contentDescription = name)` 显示圆形头像，加 `cornerRadius = 8.dp` 切换为圆角矩形。
+- `com.itos.coui.icon.ExpandArrow` 只绘制方向。用 `Item` 的 `trailing = { ExpandArrow(expanded = expanded) }` 显示，点击和无障碍状态描述交给同一个父行。
+
+## Badge
+
+使用 `com.itos.coui.badge.Badge`。列表行末尾可放 `Badge()` 显示红点，或放 `Badge(count = unread)` 显示数量。需要叠在图标上时用 `Badge(count = unread) { Icon(imageVector = icon, contentDescription = label) }`。数量为零时隐藏，负数会抛出异常，达到 1000 后显示三个点。图标尺寸设在内部 `Icon` 上。
+
+## LoadingIndicator
+
+API 31+ 可用 `com.itos.coui.progressbar.LoadingIndicator` 在页面内显示不定进度圆环。用 `if (isLoading) LoadingIndicator()` 控制动画生命周期。默认 40 dp，列表行可用 `Modifier.size(24.dp)` 缩小。需要遮罩和提示时用 [LoadingDialog](overlays.md)。
+
+## CircularProgressBar
+
+API 31+ 可用 `com.itos.coui.progressbar.CircularProgressBar` 展示已知完成比例。传入整数百分比，例如 `CircularProgressBar(progress = 65)`。进度归零时立即复位，传入 `animated = false` 可直接切换进度。
+
 ## ProgressBar
 
 **API 33+**，使用 `com.itos.coui.progressbar.ProgressBar`，无需 `CouiBackdrop`。默认细轨跟随主题。

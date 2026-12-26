@@ -1,0 +1,6 @@
+<resources>
+    <string name="coui_badge_notification">有新通知</string>
+    <plurals name="coui_badge_notifications">
+        <item quantity="other">有 %1$d 条新通知</item>
+    </plurals>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="badge_title">Badge</string>
+    <string name="intro_badge">Show a notification dot or unread count on an icon or in a list.</string>
+    <string name="badge_icons">Notification dot and count</string>
+    <string name="badge_notifications">Notifications</string>
+    <string name="badge_show_dot">Show notification dot</string>
+    <string name="badge_updates">App updates</string>
+    <string name="badge_inbox">Inbox</string>
+    <string name="badge_count">Unread count · %1$d</string>
+    <string name="badge_hint">Choose a count to update both number badges. Zero hides them. Counts of 1,000 or more appear as three dots.</string>
+</resources>

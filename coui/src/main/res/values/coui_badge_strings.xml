@@ -1,0 +1,8 @@
+<resources>
+    <string name="coui_badge_overflow" translatable="false">···</string>
+    <string name="coui_badge_notification">New notifications</string>
+    <plurals name="coui_badge_notifications">
+        <item quantity="one">%1$d new notification</item>
+        <item quantity="other">%1$d new notifications</item>
+    </plurals>
+</resources>

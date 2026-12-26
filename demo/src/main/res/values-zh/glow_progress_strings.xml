@@ -8,4 +8,11 @@
     <string name="progress_bar_expand_background_on_press">按下时展开背景</string>
     <string name="progress_bar_track_height">轨道粗细</string>
     <string name="progress_bar_buffered">缓冲进度</string>
+    <string name="loading_indicator_title">加载指示器</string>
+    <string name="intro_loading_indicator">在页面或列表行内显示旋转圆环，提示任务正在进行。</string>
+    <string name="loading_indicator_inline">列表行内显示</string>
+    <string name="loading_indicator_syncing">正在同步便签…</string>
+    <string name="loading_indicator_synced">便签已同步</string>
+    <string name="loading_indicator_simulate">模拟同步</string>
+    <string name="loading_indicator_size">圆环尺寸</string>
 </resources>

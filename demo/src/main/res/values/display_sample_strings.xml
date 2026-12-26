@@ -1,0 +1,18 @@
+<resources>
+    <string name="circular_progress_title">Circular progress bar</string>
+    <string name="intro_circular_progress">Show completion as a percentage with an animated ring.</string>
+    <string name="circular_progress_animate">Animate progress changes</string>
+    <string name="circular_progress_green">Use Phone Manager green</string>
+    <string name="round_image_title">Rounded image</string>
+    <string name="intro_round_image">Center crop a bitmap into a circle or rounded rectangle.</string>
+    <string name="round_image_compare">Circle and rounded rectangle</string>
+    <string name="round_image_radius">Rectangle corner radius</string>
+    <string name="expand_arrow_title">Expand arrow</string>
+    <string name="intro_expand_arrow">Tap a row to show or hide details and change the arrow direction.</string>
+    <string name="expand_arrow_open">Expanded</string>
+    <string name="expand_arrow_closed">Collapsed</string>
+    <string name="expand_arrow_details">Storage breakdown</string>
+    <string name="expand_arrow_photos">Photos and videos</string>
+    <string name="expand_arrow_documents">Documents</string>
+    <string name="expand_arrow_animate">Animate the arrow</string>
+</resources>

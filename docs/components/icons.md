@@ -2,6 +2,8 @@
 
 核心模块 `coui` 的 `com.itos.coui.icon.Icon` 在 Compose 中绘制矢量、`Painter` 或位图，支持 API 31+。需要预置的 ColorOS 图形时可添加 `coui-icons`。
 
+图标需要显示通知红点或未读数量时，将 `Icon` 放入[消息角标](badge.md)的 `anchor` 槽。
+
 ## 基本显示
 
 导入 `com.itos.coui.icon.Icon`，按图形源使用具名参数 `imageVector`、`painter` 或 `bitmap` 传入宿主提供的 `ImageVector`、`Painter` 或 `ImageBitmap`。单色图标省略 `tint` 即可继承 `CouiTheme.contentColor`（读取 `LocalCouiContentColor`，外层未提供时回退 `CouiTheme.colorScheme.onSurface`）：

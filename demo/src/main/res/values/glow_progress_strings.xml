@@ -8,4 +8,11 @@
     <string name="progress_bar_expand_background_on_press">Expand background on press</string>
     <string name="progress_bar_track_height">Track thickness</string>
     <string name="progress_bar_buffered">Buffered progress</string>
+    <string name="loading_indicator_title">Loading indicator</string>
+    <string name="intro_loading_indicator">Show a spinning ring on a page or in a list while a task is in progress.</string>
+    <string name="loading_indicator_inline">In a list</string>
+    <string name="loading_indicator_syncing">Syncing notes…</string>
+    <string name="loading_indicator_synced">Notes synced</string>
+    <string name="loading_indicator_simulate">Simulate syncing</string>
+    <string name="loading_indicator_size">Indicator size</string>
 </resources>

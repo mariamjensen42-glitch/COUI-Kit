@@ -1,4 +1,4 @@
-# 分组、列表行与交互控件
+# 分组、列表行、卡片与交互控件
 
 ## Group 与 Item
 
@@ -20,6 +20,23 @@ Group(title = groupTitle, footer = note, colors = colors) {
 - **禁用态文字未变灰**：`Item.enabled` 只控点击反馈，不改文字色；须手动按 `enabled` 切 `colors.title`/`colors.disabled`。
 - **双重反馈**：自定义 `toggleable`/`selectable`/`clickable` 行，省略 `Item.onClick`。带前导图标时给 `Divider` 设对齐标题起始边的 `startIndent`。
 - **多项分组首尾 `2.dp` 与遮罩覆盖**：非单项 `Group`（可见项 > 1）的首项顶部、尾项底部各加 `2.dp`（单项不加）。须将 `2.dp` 并入 `Item.contentPadding` 的 `top`/`bottom`，并在 `couiButtonFeedback`/交互 Modifier 之前叠加 `Modifier.defaultMinSize(minHeight = CouiPageDefaults.rowMinHeight + 2.dp)`；**禁在 `Group` 首尾放 `Spacer(2.dp)` 或给 `Item.modifier` 外加 `padding(top/bottom = 2.dp)`**，否则按压遮罩与点击热区留白缝（条件隐藏或展开子行时按当前可见首尾计算）。
+
+## Card 与 ShadowCard
+
+**API 31+，无需 `backdrop`**。`com.itos.coui.card.Card` 是平滑圆角卡片（默认 `28.dp`，底色 `CouiTheme.colorScheme.card`），`ShadowCard` 带兼容投影（圆角与投影默认各 `20.dp`，底色随明暗主题），适合小组件预览和带投影的内容块。两者内容都按 `BoxScope` 叠放，不带默认内边距、外边距或点击动作：
+
+```kotlin
+Card(Modifier.fillMaxWidth()) {
+    BasicText(city, Modifier.padding(20.dp), style = TextStyle(color = CouiTheme.colorScheme.onSurface))
+}
+ShadowCard(Modifier.padding(24.dp).size(156.dp)) { previewContent() }
+```
+
+### 避坑
+
+- `Card` 的 `cornerRadius` 与 `ShadowCard` 的 `cornerRadius`/`shadowSize` 须为有限非负值（否则 `require` 抛异常）；绘制半径最多取短边一半。`shadowSize = 0.dp` 关闭投影；底色和子项共享同一轮廓，带底图时 `Card(color = Color.Transparent)`。
+- **`ShadowCard` 投影不占布局尺寸**：向外扩 `ceil(shadowSize × 0.75)` 物理像素并整体下移 `7` 物理像素，父容器不裁剪时须在 `modifier` 或父容器预留外边距，否则投影被切。每实例按尺寸缓存一张投影位图，连续改变尺寸会重建缓存。只要平滑圆角、不要投影时用 `Card`。
+- 圆角裁剪不改变外层点击区域，点击、语义与内容留白由宿主加在卡片或子项上。需要标题、页边距与设置项分组时仍用 `Group`，别拿 `Card` 拼。
 
 ## Button
 
@@ -69,6 +86,21 @@ Box(Modifier.fillMaxWidth()) {
 - **重名与交互**：与 M3 同文件混用时用 `import com.itos.coui.button.Button as CouiButton`；`interactionSource` 由组件内部管理；按住拖拽越过阈值会自动接管移动防止带动父页滚动，宿主无需禁滚。
 - **短文字按钮宽度**：默认最小 `44.dp × 44.dp`（左右内边距各 `12.dp`）；「重试」「启用」等两字独立按钮除非水平空间非常紧张，推荐加 `Modifier.widthIn(min = 80.dp)` 设最小宽度，更长文案仍可自动撑宽且高度保持默认。
 
+## IconButton 与 LoadingButton
+
+**API 31+，无需 `backdrop`**。`com.itos.coui.button.IconButton` 仅用于单个图标操作（默认 `44.dp` 圆形底、`24.dp` 图标，底色半透明白、图标跟随内容色）；`LoadingButton` 用于等待提交完成的主操作（复用 `Button` 的交互与文字样式，默认宽 `296.dp`）：
+
+```kotlin
+IconButton(imageVector = icon, contentDescription = openAlbumLabel, onClick = openAlbum)
+LoadingButton(text = label, loading = submitting, loadingText = progressLabel, onClick = submit)
+```
+
+### 避坑
+
+- `IconButton` 的 `contentDescription` 描述点击后的操作且必填；需要文字用 `Button`。与 M3 的 `IconButton` 同名，混用时 `import com.itos.coui.button.IconButton as CouiIconButton`。外部改尺寸时保持正方形；浅色背景对比度不足时显式传 `containerColor`/`tint`。按压形变在父容器接管滚动时结束，`enabled = false` 清除形变并阻止点击；重复点击限制、状态保存由宿主负责。
+- `LoadingButton` 的 `text` 不能为空白；`loading = true` 时按钮禁用（`enabled && !loading`），`loadingText` 后自动绘制三个动态句点；`loadingText` 为空或文字放不下时只显示居中三圆点（RTL 反转顺序）。组件不启动业务任务、不设超时，完成/失败/取消后由宿主恢复 `loading`。
+- 浅色页面默认禁用文字对比度较低，可传 `colors = CouiLoadingButtonDefaults.colors().copy(disabledContent = …)`；可用 `Modifier.width(...)` 覆盖宽度（受父容器约束）。退出加载后恢复 `text` 与 `enabled`。
+
 ## TextField 与 UnderlinedTextField
 
 `com.itos.coui.textfield.TextField` 为无边框输入行，放进 `Group` 组成单行或带 `Divider` 的多行/展开表单卡片；前置下拉触发器用 `TextFieldSelector` 配合 `Menu`：
@@ -102,6 +134,22 @@ Group {
 - **槽位着色与禁用**：`textStyle.color` 会被 `colors` 覆盖；组件不自动改写 `leading` / `trailing` 内图标的颜色与禁用态（核心 `Icon` 默认随主题取 `onSurface`，仅在同步自定义 `colors` 或随 `enabled = false` 切换禁用色时显式传 `tint`），禁用输入行时同步给 `TextFieldSelector` 或自定义槽位按钮处理禁用态。密码值与明文开关使用 `remember` 而非 `rememberSaveable`。
 - **下划线输入框**：需要底部焦点展开线、可选顶部小标题、前置图标、清除按钮、字符计数或尾部操作按钮（如密码显隐开关；无 `prefix` 下拉选择器）时，用同包 `UnderlinedTextField(value = text, onValueChange = { text = it }, title = label, clearable = true, minLines = 1, maxLines = 1, placeholder = hint, counter = ..., counterIsError = ..., leading = ..., trailing = ...)` 或 `TextFieldState` 重载；未传 `title` 时默认 `contentPadding = CouiTextFieldDefaults.underlinedContentPadding`（水平 `16.dp` 对齐 `Group` 卡片、垂直 `15.dp`，底线画在水平内边距之内）。外层已有水平边距（如在 `Dialog.content` 中自由组合）时，改传水平 `0.dp` 的 `contentPadding`（无标题 `PaddingValues(vertical = 15.dp)`、带 `title` `PaddingValues(top = 10.dp, bottom = 11.dp)`）；若该输入框位于弹窗正文最底部紧邻操作按钮，外层底部建议留 `18.dp`（同 `InputDialog`），避免底线紧贴按钮。`leading` 位于左侧且底线从输入区起边开始；右侧按 `counter` → `×` → `trailing` 顺序共用底部焦点线，多行时与前置图标保持垂直居中。设 `clearable = false` 隐藏 `×`；`clearable = true` 时 `clearContentDescription` 默认内置双语文案（显式传空白抛错）。颜色覆盖走 `CouiTextFieldDefaults.underlinedColors(dark)`（`indicator = Color.Transparent` 可仅聚焦显线）。
 - **键盘避让防空白带**：含 `TextField` / `UnderlinedTextField` 的边到边页面在滚动容器 / `Scaffold` 外侧用 `Modifier.background(bg).windowInsetsPadding(rememberCouiImeInsets())`，不要在未配 `adjustResize` 的 Activity 上裸用 `imePadding()`，以免与系统 `ADJUST_PAN` 叠加在键盘上方露出空白带（也避免 `TextFieldSelector` 弹出 `Menu` 时失焦闪跳）。
+
+## CodeInput
+
+**API 31+，无需 `backdrop`**。`com.itos.coui.textfield.CodeInput` 是短信验证码单行卡片：`TextFieldState` 输入区、分隔线与获取验证码操作。请求短信、倒计时与校验由宿主负责：
+
+```kotlin
+CodeInput(state = state, placeholder = "请输入验证码", requestText = "获取验证码",
+    onRequest = request, requestEnabled = !sending, remainingSeconds = seconds,
+    autoFocus = true, onKeyboardAction = { keyboardAction() })
+```
+
+### 避坑
+
+- `placeholder` 与 `requestText` 须非空白，`remainingSeconds >= 0`（否则 `require` 抛异常）。`remainingSeconds > 0` 时显示 `Ns` 并隐藏请求按钮，每逢 10 的倍数发送无障碍播报；归零后按 `requestEnabled` 恢复。宿主计时建议按截止时间计算剩余秒数（如 `SystemClock.elapsedRealtime()`），别每秒累减产生漂移。
+- **只约束用户编辑与粘贴**：组件只保留前六个 ASCII 数字（含前导零），不会截断宿主直接写入 `state` 的值，也不自动提交；读取 `state.text` 后由宿主校验长度。没有字符计数或清除图标。
+- 数字键盘配 `ImeAction.Done`，通过 `onKeyboardAction` 接收完成键；`autoFocus = true` 时同一页面只保留这一处自动聚焦。`TextFieldState` 的读写方式同 [TextField](#textfield-与-underlinedtextfield)。
 
 ## Switch
 

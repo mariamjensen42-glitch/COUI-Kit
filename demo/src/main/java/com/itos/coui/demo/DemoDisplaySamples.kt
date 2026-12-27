@@ -1,6 +1,7 @@
 package com.itos.coui.demo
 
 import android.text.format.Formatter
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -19,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -29,6 +32,10 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.itos.coui.button.IconButton
+import com.itos.coui.button.LoadingButton
+import com.itos.coui.card.Card
+import com.itos.coui.card.ShadowCard
 import com.itos.coui.emptyview.EmptyState
 import com.itos.coui.icon.ExpandArrow
 import com.itos.coui.icon.Icon
@@ -41,6 +48,7 @@ import com.itos.coui.progressbar.HorizontalProgressBar
 import com.itos.coui.sheet.BottomSheet
 import com.itos.coui.sheet.SheetDragHandle
 import com.itos.coui.theme.CouiTheme
+import com.itos.coui.tips.TopTips
 import kotlin.math.roundToInt
 
 @Composable
@@ -162,6 +170,144 @@ internal fun ExpandArrowSample() {
     Group {
         DemoSwitchPreference(title = stringResource(R.string.expand_arrow_animate),
             checked = animated, onCheckedChange = { animated = it })
+    }
+}
+
+@Composable
+internal fun TopTipsSample() {
+    var visible by rememberSaveable { mutableStateOf(true) }
+    var longText by rememberSaveable { mutableStateOf(false) }
+    var subscribed by rememberSaveable { mutableStateOf(false) }
+    var width by rememberSaveable { mutableIntStateOf(360) }
+    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+        if (visible) {
+            TopTips(
+                modifier = Modifier.width(width.dp),
+                icon = CouiIcons.Filled.Bell,
+                message = stringResource(if (longText) R.string.top_tips_long else R.string.top_tips_short),
+                actionText = stringResource(R.string.top_tips_subscribe),
+                onAction = {
+                    subscribed = true
+                    visible = false
+                },
+                onDismiss = { visible = false },
+            )
+        }
+    }
+    Group {
+        DemoSwitchPreference(title = stringResource(R.string.top_tips_visible),
+            checked = visible, onCheckedChange = {
+                visible = it
+                if (it) subscribed = false
+            }, summary = if (subscribed) stringResource(R.string.top_tips_done) else null)
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.top_tips_long_text),
+            checked = longText, onCheckedChange = { longText = it })
+        Divider()
+        DemoSliderPreference(title = stringResource(R.string.top_tips_width),
+            value = width.toFloat(), onValueChange = { width = it.roundToInt() },
+            valueText = "$width dp", valueRange = 200f..480f)
+    }
+}
+
+@Composable
+internal fun LoadingButtonSample() {
+    var loading by rememberSaveable { mutableStateOf(false) }
+    var showText by rememberSaveable { mutableStateOf(true) }
+    var compact by rememberSaveable { mutableStateOf(false) }
+    var rtl by rememberSaveable { mutableStateOf(false) }
+    Group {
+        Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+            CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+                LoadingButton(
+                    modifier = if (compact) Modifier.width(132.dp) else Modifier,
+                    text = stringResource(R.string.loading_button_start),
+                    loadingText = if (showText) stringResource(R.string.loading_button_status) else "",
+                    loading = loading,
+                    onClick = { loading = true },
+                )
+            }
+        }
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.loading_button_active),
+            checked = loading, onCheckedChange = { loading = it })
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.loading_button_text),
+            checked = showText, onCheckedChange = { showText = it })
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.loading_button_narrow),
+            checked = compact, onCheckedChange = { compact = it })
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.loading_button_rtl),
+            checked = rtl, onCheckedChange = { rtl = it })
+    }
+}
+
+@Composable
+internal fun IconButtonSample() {
+    var enabled by rememberSaveable { mutableStateOf(true) }
+    var photo by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(124.dp), color = Color(0xFF29466A)) {
+        IconButton(
+            modifier = Modifier.align(Alignment.Center),
+            imageVector = if (photo) CouiIcons.Filled.Photo else CouiIcons.Filled.Bell,
+            contentDescription = stringResource(if (photo) R.string.icon_button_bell else R.string.icon_button_photo),
+            onClick = { photo = !photo },
+            enabled = enabled,
+            tint = Color.White,
+        )
+    }
+    Group {
+        DemoSwitchPreference(title = stringResource(R.string.icon_button_enabled),
+            checked = enabled, onCheckedChange = { enabled = it })
+    }
+}
+
+@Composable
+internal fun ShadowCardSample() {
+    var shadow by rememberSaveable { mutableIntStateOf(20) }
+    var cover by rememberSaveable { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().padding(vertical = 40.dp), contentAlignment = Alignment.Center) {
+        ShadowCard(Modifier.size(156.dp), shadowSize = shadow.dp) {
+            if (cover) {
+                Image(bitmap = ImageBitmap.imageResource(R.drawable.about_hero_last_frame),
+                    contentDescription = null, modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+            } else {
+                Icon(Modifier.align(Alignment.Center).size(48.dp), imageVector = CouiIcons.Filled.Photo,
+                    contentDescription = null, tint = CouiTheme.colorScheme.accent)
+            }
+        }
+    }
+    Group {
+        DemoSliderPreference(title = stringResource(R.string.shadow_card_size),
+            value = shadow.toFloat(), onValueChange = { shadow = it.roundToInt() },
+            valueText = "$shadow dp", valueRange = 0f..40f)
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.card_cover),
+            checked = cover, onCheckedChange = { cover = it })
+    }
+}
+
+@Composable
+internal fun CardSample() {
+    var radius by rememberSaveable { mutableIntStateOf(28) }
+    var cover by rememberSaveable { mutableStateOf(true) }
+    Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(156.dp), cornerRadius = radius.dp) {
+        if (cover) {
+            Image(bitmap = ImageBitmap.imageResource(R.drawable.about_hero_last_frame),
+                contentDescription = null, modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+        } else {
+            Icon(Modifier.align(Alignment.Center).size(48.dp), imageVector = CouiIcons.Filled.Photo,
+                contentDescription = null, tint = CouiTheme.colorScheme.accent)
+        }
+    }
+    Group {
+        DemoSliderPreference(title = stringResource(R.string.card_corner_radius),
+            value = radius.toFloat(), onValueChange = { radius = it.roundToInt() },
+            valueText = "$radius dp", valueRange = 0f..78f)
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.card_cover),
+            checked = cover, onCheckedChange = { cover = it })
     }
 }
 

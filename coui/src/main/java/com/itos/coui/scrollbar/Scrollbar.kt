@@ -1,4 +1,4 @@
-package com.itos.coui.menu
+package com.itos.coui.scrollbar
 
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.itos.coui.input.isCouiTouchCancelled
+import com.itos.coui.theme.CouiTheme
 import kotlin.math.roundToInt
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -41,8 +43,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-/** 移植 COUIScrollBar 的滑块几何; Drawable 内缩不改变实际可拖动范围。 */
-internal class CouiMenuScrollBar(val scroll: ScrollState) {
+/**
+ * 为垂直滚动视口添加可拖动的原厂滚动条。在 verticalScroll 之前调用，并共用 [state]。
+ * [enabled] 只控制滑块拖动。内容可滚动时自动显示，闲置后淡出。
+ * [reverseScrolling] 应与 verticalScroll 的同名参数一致。
+ */
+fun Modifier.couiScrollbar(
+    state: ScrollState,
+    enabled: Boolean = true,
+    reverseScrolling: Boolean = false,
+): Modifier = composed {
+    val bar = remember(state, reverseScrolling) { ScrollbarState(state, reverseScrolling) }
+    then(scrollbarModifier(bar, visible = true, enabled = enabled, dark = CouiTheme.isDark,
+        contentPadding = 0.dp, popup = false))
+}
+
+/** Drawable 内缩不改变实际可拖动范围。每个视口单独持有命中区域和动画。 */
+internal class ScrollbarState(val scroll: ScrollState, private val reversed: Boolean = false) {
     val alpha = Animatable(0f)
     var dragging by mutableStateOf(false)
     var coordinates: LayoutCoordinates? = null
@@ -61,7 +78,8 @@ internal class CouiMenuScrollBar(val scroll: ScrollState) {
             return false
         }
         val height = maxOf(minHeight, (extent.toFloat() / (range.toFloat() + extent) * viewHeight).roundToInt())
-        val top = ((viewHeight - height) * (scroll.value.toFloat() / range)).roundToInt()
+        val offset = if (reversed) range - scroll.value else scroll.value
+        val top = ((viewHeight - height) * (offset.toFloat() / range)).roundToInt()
         val left = if (rtl) 0 else viewWidth - width
         bounds.set(left, top, left + width, top + height)
         return true
@@ -85,34 +103,39 @@ internal class CouiMenuScrollBar(val scroll: ScrollState) {
         val travel = viewport.size.height - bounds.height()
         if (travel <= 0) return 0f
         val top = (bounds.top + thumbDelta).coerceIn(0, travel)
-        return (scroll.maxValue * (top.toFloat() / travel)).roundToInt().toFloat() - scroll.value
+        val offset = (scroll.maxValue * (top.toFloat() / travel)).roundToInt()
+        val target = if (reversed) scroll.maxValue - offset else offset
+        return (target - scroll.value).toFloat()
     }
 }
 
 @Composable
-internal fun couiMenuScrollBar(
-    bar: CouiMenuScrollBar,
+internal fun scrollbarModifier(
+    bar: ScrollbarState,
     visible: Boolean,
     enabled: Boolean,
     dark: Boolean,
     contentPadding: Dp,
+    popup: Boolean,
 ): Modifier {
     val density = LocalDensity.current
     bar.minHeight = with(density) { 48.dp.roundToPx() }
     bar.width = with(density) { 14.dp.roundToPx() }
     bar.contentPadding = with(density) { contentPadding.roundToPx() }
     bar.rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val drawable = remember(density, dark) {
+    val drawable = remember(density, dark, popup) {
         // 保留原厂 Builder 的 StateListDrawable + InsetDrawable, 不用另一套圆角或描边。
         val width = with(density) { 14.dp.roundToPx() }
-        val margin = with(density) { 18.dp.toPx().toInt() }
+        // 天气 17.9.4 的 COUITouchRecyclerView 用像素偏移覆盖 Builder 的上下尺寸。
+        val top = with(density) { if (popup) 18.dp.toPx().toInt() else 8.dp.roundToPx() }
+        val bottom = with(density) { if (popup) top else 16.dp.roundToPx() }
         val color = if (dark) 0x40FFFFFF else 0x29000000
         fun thumb(inset: Int) = InsetDrawable(
             GradientDrawable().apply {
                 setColor(color)
                 cornerRadius = width / 2f
             },
-            inset, margin, inset, margin,
+            inset, top, inset, bottom,
         )
         StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_pressed), thumb(with(density) { 4.dp.roundToPx() }))
@@ -131,7 +154,7 @@ internal fun couiMenuScrollBar(
                     bar.alpha.snapTo(0f)
                     return@collectLatest
                 }
-                val timeout = if (initial) ViewConfiguration.getScrollDefaultDelay().toLong() * 4 else 2000L
+                val timeout = if (initial) maxOf(750L, ViewConfiguration.getScrollDefaultDelay() * 4L) else 2000L
                 initial = false
                 bar.alpha.snapTo(1f)
                 if (bar.scroll.isScrollInProgress || bar.dragging) return@collectLatest

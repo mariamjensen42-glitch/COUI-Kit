@@ -39,7 +39,7 @@ android {
         minSdk = 31
         targetSdk = 37
         versionCode = gitCommitCount.get()
-        versionName = "17.0.3-alpha2"
+        versionName = "17.0.3-alpha4"
     }
     buildFeatures {
         compose = true

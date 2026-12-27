@@ -1,4 +1,4 @@
-# 浮层：Menu、Dialog 与 BottomSheet
+# 浮层：Menu、Dialog、BottomSheet 与提示
 
 三类浮层均依赖根部[窗口背景源](backdrop-and-effects.md#窗口源)（`ProvideCouiMenuBackdrop`）且**保持调用常驻**。
 
@@ -112,3 +112,24 @@ BottomSheet(visible = visible, titleContent = { Text(text = title, kind = CouiTe
 - **与键盘间多空白**：`BottomSheet` 自带底栏与 IME 避让，正文勿加 `imePadding()` / `navigationBarsPadding()`。
 - **正文 `LazyColumn` 滚不动或手势冲突**：传 `scrollableContent = false`。
 - **卡片内控件勿传 `rememberCouiSheetSurfaceBackdrop()`**：它会透出卡片背后底色。
+
+## Snackbar 与 TopTips
+
+**API 31+，不依赖窗口背景源，也无 `backdrop` 参数**。`Snackbar`（`com.itos.coui.snackbar`）是页面底部轻提示，放在页面固定层，由宿主控制显隐并负责系统栏与 IME 避让；`TopTips`（`com.itos.coui.tips`）是参与正常布局的页面内顶部提示，页面负责外边距与显示状态：
+
+```kotlin
+// 固定层（如 BoxScope）内保持常驻组合，visible 驱动进退场
+Snackbar(Modifier.align(Alignment.BottomCenter), visible = visible, message = message,
+    actionText = undoLabel, onAction = undo, onDismissRequest = { visible = false })
+
+// 正常布局内；onAction / onDismiss 只回调，不会自行移除
+TopTips(icon = icon, message = message, actionText = actionLabel,
+    onAction = openSettings, onDismiss = { showTip = false })
+```
+
+### 避坑
+
+- **`Snackbar` 禁止外包 `if (visible)`**：移除节点会直接结束退场动画与计时。收到 `onDismissRequest` 只把 `visible` 设为 `false`，保持组合常驻。组件在所在区域水平居中并底部留 `64.dp`，外层避开系统栏与 IME。每个位置放一个实例，消息顺序由宿主决定。
+- `durationMillis` 默认 `5000`，`0` 一直显示，负数抛异常；按住正文暂停计时，抬手或取消后重算完整时长。`actionText` 与 `onAction` 须成对传入或成对省略；点击操作先调 `onAction` 再请求关闭。正文换行或横向空间不足时操作移到正文下方。省略 `actionText` 时不得单独传 `onAction`（`require` 会失败）。
+- `TopTips` 的 `actionText` 须非空白，宿主须提供有限宽度；`onAction`/`onDismiss` 都不自行移除提示。单行用胶囊轮廓，两行仍横排；按横排剩余宽度测得超过两行时操作移到正文下方，正文最多三行。`containerColor`/`contentColor` 覆盖卡片底色及正文、起始图标色。
+- `Snackbar` 按系统版本自选投影（API 34+ 用普通阴影，早期平台用平台投影），`TopTips` 无模糊；都不要包进 `ProvideCouiMenuBackdrop` 期待材质。

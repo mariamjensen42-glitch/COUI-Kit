@@ -1,0 +1,5 @@
+<resources>
+    <plurals name="coui_code_seconds">
+        <item quantity="other">还剩 %d 秒</item>
+    </plurals>
+</resources>

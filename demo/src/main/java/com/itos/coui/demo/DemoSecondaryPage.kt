@@ -33,6 +33,12 @@ internal fun DemoSecondaryPage(page: String, dark: Boolean, preferences: DemoPre
     val catalogPage = if (DemoWheelPickerEntries.any { it.page == page }) "wheel" else page
     val entry = (DemoComponentGroups + DemoEffectGroups).flatten().firstOrNull { it.page == catalogPage }
     val title = entry?.title ?: R.string.settings_about
+    if (page == "snackbar") {
+        CompositionLocalProvider(LocalCouiContourGlowEnabled provides preferences.contour) {
+            SnackbarSample(dark, back)
+        }
+        return
+    }
     val floatingAction: (@Composable BoxScope.() -> Unit)? = if (page == "fab") {
         {
             FabSampleButton(Modifier.align(Alignment.BottomEnd).padding(24.dp),
@@ -46,9 +52,12 @@ internal fun DemoSecondaryPage(page: String, dark: Boolean, preferences: DemoPre
                 "sheets" -> SheetSamples(dark)
                 "sliders", "switch", "checkbox", "dialogs", "menu" -> ComponentDetail(page, dark, toggleTheme)
                 "progress_bar" -> ProgressBarSample()
+                "scrollbar" -> ScrollbarSample()
                 "horizontal_progress" -> HorizontalProgressSample()
                 "circular_progress" -> CircularProgressSample()
                 "round_image" -> RoundImageSample()
+                "card" -> CardSample()
+                "shadow_card" -> ShadowCardSample()
                 "empty_state" -> EmptyStateSample()
                 "sheet_handle" -> SheetHandleSample()
                 "stepper" -> StepperSample()
@@ -57,6 +66,8 @@ internal fun DemoSecondaryPage(page: String, dark: Boolean, preferences: DemoPre
                 "loading_indicator" -> LoadingIndicatorSample()
                 "badge" -> BadgeSample()
                 "single_chip" -> ChipSample()
+                "pager" -> PagerSample()
+                "tab_row" -> TabRowSample()
                 "chip" -> ChipTabSample(dark)
                 "segment" -> SegmentedControlSample(dark)
                 "effect_backdrop" -> BlurTutorial(dark)
@@ -78,6 +89,10 @@ internal fun DemoSecondaryPage(page: String, dark: Boolean, preferences: DemoPre
                 "fab" -> FabSample(preset = fabPreset, onPresetChange = { fabPreset = it },
                     rounded = roundedFab, onRoundedChange = { roundedFab = it })
                 "button" -> ButtonSample(dark)
+                "icon_button" -> IconButtonSample()
+                "top_tips" -> TopTipsSample()
+                "loading_button" -> LoadingButtonSample()
+                "code_input" -> CodeInputSample()
                 "textfield" -> TextFieldSample(dark)
                 "floatingtoolbar" -> FloatingToolbarSample(dark)
                 "about" -> {

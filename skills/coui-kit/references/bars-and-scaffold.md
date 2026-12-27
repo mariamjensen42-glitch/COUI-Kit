@@ -1,4 +1,4 @@
-# Scaffold、顶栏、底栏、FAB 与输入栏
+# Scaffold、顶栏、底栏、FAB、输入栏与分页滚动
 
 ## Scaffold
 
@@ -129,3 +129,42 @@ Fab(onClick = onAdd, material = CouiFabDefaults.material(c, dark),
 
 **API 34+**。放 COUI `Scaffold.bottomBar`（第三方容器传不含自身的正文源），`onSubmit` 与 `primaryAction.onClick` 共用提交函数。
 **避坑**：组件已补底部导航栏占位，宿主只处理 IME 避让，勿叠底部留白；`placeholderMaxLines > 0`。
+
+## Pager 与 TabRow
+
+**API 31+，无需 `backdrop`**。`Pager`（`com.itos.coui.pager`）是横向整页容器，位置由 Compose `PagerState` 持有；`TabRow`（`com.itos.coui.tab`）是文字标签栏，两者可联动也可各自独立。`TabRow` 的 `selectedIndex` 由宿主持有，`pagerState` 只用于跟随手势，点击翻页由 `onSelect` 处理：
+
+```kotlin
+val state = rememberPagerState { titles.size }
+val scope = rememberCoroutineScope()
+Column {
+    TabRow(titles = titles, selectedIndex = state.targetPage,
+        onSelect = { index -> scope.launch { state.animateToTab(index) } }, pagerState = state)
+    Pager(Modifier.weight(1f), state = state) { index -> page(index) }
+}
+```
+
+### 避坑
+
+- **入口校验**：`TabRow` 的 `titles` 非空且无空白、`selectedIndex` 有效；传 `pagerState` 时页数须等于标签数。不联动分页时省略 `pagerState`，由宿主在 `onSelect` 中更新 `selectedIndex`。点击标签（含重复点击）都会回调 `onSelect(index)`。
+- **跳页与提交**：点击跳页用挂起扩展 `state.animateToTab(index)`（`import com.itos.coui.pager.animateToTab`；每页 `350 ms`，最多 `650 ms`，保留中间页与偏移）；无动画用 `state.scrollToPage(index)`。`currentPage` 是最接近中心的页，`targetPage` 是切换目标，提交业务结果时观察 `settledPage`，别把跨页经过的页面当作最终选择。
+- **分页器约束**：`Pager` 须有有限宽度，示例用有界高度父容器；数据重排时用 `key = { … }` 给每页稳定唯一标识。松手速度超过系统最小惯性速度沿速度方向吸附，否则回到最近页；边界为 COUI 横向越界回弹，`hapticFeedbackEnabled = false` 可关触觉请求。`userScrollEnabled = false` 同时关闭手势与无障碍翻页，程序跳页仍可用，此时须提供可点击的翻页操作。
+- **标签栏外观**：默认高 `40.dp`、`16.sp` 固定字号、指示线 `2.dp` 高且最小宽 `32.dp`；标题超宽时横向滚动并限制单项宽度，支持 RTL。按下未选中标签请求触感 `302`，可传 `hapticFeedbackEnabled = false`。需要胶囊分类项时用 [ChipTabRow](list-and-controls.md#chiptabrow)。
+
+## Scrollbar
+
+**API 31+，无需 `backdrop`**。`Modifier.couiScrollbar(state)`（`com.itos.coui.scrollbar.couiScrollbar`）给 `verticalScroll` 的垂直容器加可拖动滑块，共用同一个 `ScrollState`。**放在高度约束之后、`verticalScroll` 之前**：
+
+```kotlin
+val scroll = rememberScrollState()
+Column(
+    modifier = Modifier.heightIn(max = 320.dp).couiScrollbar(scroll).verticalScroll(scroll),
+    content = content,
+)
+```
+
+### 避坑
+
+- **反向滚动两处都传**：`couiScrollbar(scroll, reverseScrolling = true)` 与 `verticalScroll(scroll, reverseScrolling = true)` 须一致。
+- 只接受 `ScrollState`，不支持 `LazyListState`。`enabled = false` 只关闭滑块拖动，滑块仍显示位置；滚动容器负责无障碍滚动语义。
+- 内容完整显示时隐藏滑块；停止滚动或松开滑块约 2 秒后开始淡出。滑块覆盖在内容末端（RTL 移到左侧）并在隐藏前拦截该窄条的触摸，别把可点控件贴在其下。`Menu` 与子菜单内部已复用同一实现，无需手动添加。

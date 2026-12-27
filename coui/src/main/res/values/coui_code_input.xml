@@ -1,0 +1,6 @@
+<resources>
+    <plurals name="coui_code_seconds">
+        <item quantity="one">%d second remaining</item>
+        <item quantity="other">%d seconds remaining</item>
+    </plurals>
+</resources>

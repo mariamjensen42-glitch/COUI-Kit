@@ -65,6 +65,8 @@ import androidx.compose.ui.window.PopupProperties
 import com.itos.coui.input.isCouiTouchCancelled
 import com.itos.coui.motion.couiTouchMotion
 import com.itos.coui.motion.rememberCouiTouchMotion
+import com.itos.coui.scrollbar.ScrollbarState
+import com.itos.coui.scrollbar.scrollbarModifier
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -76,7 +78,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 internal class CouiMenuPanel<T>(val scroll: ScrollState) {
-    val scrollBar = CouiMenuScrollBar(scroll)
+    val scrollBar = ScrollbarState(scroll)
     val selection = CouiMenuSelection()
     var items = emptyList<CouiMenuItem<T>>()
     var itemTops = emptyList<Int>()
@@ -663,9 +665,9 @@ internal fun <T> CouiMenuWithSubMenu(
                                 } ?: Modifier.widthIn(min = CouiMenuMinWidthWithSubMenu, max = CouiMenuMaxWidth))
                                 .heightIn(max = with(density) { (menuBounds.height - 48.dp.roundToPx()).coerceAtLeast(0).toDp() })
                                 .width(IntrinsicSize.Max)
-                                .then(couiMenuScrollBar(child.scrollBar, expanded, state.open,
+                                .then(scrollbarModifier(child.scrollBar, expanded, state.open,
                                     dark = LocalCouiMenuStyle.current.isDark,
-                                    contentPadding = CouiMenuContentVerticalPadding))
+                                    contentPadding = CouiMenuContentVerticalPadding, popup = true))
                                 .verticalScroll(childScroll, enabled = state.open)
                                 .semantics { isTraversalGroup = true },
                         ) {

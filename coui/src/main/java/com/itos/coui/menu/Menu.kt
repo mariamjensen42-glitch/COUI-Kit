@@ -93,6 +93,8 @@ import com.itos.coui.input.isCouiTouchCancelled
 import com.itos.coui.motion.CouiTouchMotion
 import com.itos.coui.motion.couiTouchMotion
 import com.itos.coui.motion.rememberCouiTouchMotion
+import com.itos.coui.scrollbar.ScrollbarState
+import com.itos.coui.scrollbar.scrollbarModifier
 
 internal val CouiMenuItemHeight = 40.dp
 internal val CouiMenuMinWidth = 160.dp
@@ -473,7 +475,7 @@ internal fun CouiMenuPopup(
     overlay: @Composable BoxScope.(CouiMenuMotionPositionProvider) -> Unit = {},
     onOutsideRequest: (Offset) -> Unit = { onDismissRequest() },
     scrollState: ScrollState = rememberScrollState(),
-    scrollBar: CouiMenuScrollBar = remember(scrollState) { CouiMenuScrollBar(scrollState) },
+    scrollBar: ScrollbarState = remember(scrollState) { ScrollbarState(scrollState) },
     scrollEnabled: Boolean = true,
     content: @Composable ColumnScope.(ScrollState) -> Unit,
 ) {
@@ -582,9 +584,9 @@ internal fun CouiMenuPopup(
                         .then(contentSizeLimit)
                         .then(modifier)
                         .width(IntrinsicSize.Max)
-                        .then(couiMenuScrollBar(scrollBar, expanded, scrollEnabled,
+                        .then(scrollbarModifier(scrollBar, expanded, scrollEnabled,
                             dark = LocalCouiMenuStyle.current.isDark,
-                            contentPadding = CouiMenuContentVerticalPadding))
+                            contentPadding = CouiMenuContentVerticalPadding, popup = true))
                         .verticalScroll(scrollState, enabled = scrollEnabled)
                         .semantics { isTraversalGroup = true },
                     content = { content(scrollState) },

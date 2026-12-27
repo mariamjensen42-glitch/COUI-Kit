@@ -77,7 +77,7 @@ import com.itos.coui.menu.LocalCouiMenuVisibleBounds
 import com.itos.coui.menu.CouiMenuVisibleBounds
 import com.itos.coui.menu.ProvideCouiMenuBackdrop
 import com.itos.coui.input.isCouiTouchCancelled
-import com.itos.coui.layout.CouiLayoutGrid
+import com.itos.coui.layout.centerSixColumnWidth
 import com.itos.coui.motion.CouiVelocityTracker
 import com.itos.coui.scroll.LocalCouiClipUpwardOverscroll
 import com.itos.coui.scroll.couiVerticalScroll
@@ -137,17 +137,8 @@ object CouiSheetDefaults {
     )
 }
 
-private fun Density.centerSheetWidth(window: DpSize): Dp {
-    val grid = CouiLayoutGrid.forWindow(window)
-    val innerWidth = (window.width.roundToPx() - 2 * grid.margin.roundToPx()).coerceAtLeast(0)
-    if (grid.columns <= 6) return minOf(innerWidth.toDp(), CouiSheetDefaults.maxWidth)
-    // 原厂取中间六列。按累计列宽取整后相减，避免逐列取整带来的像素误差。
-    val gutter = grid.gutter.roundToPx()
-    val column = (innerWidth - (grid.columns - 1) * gutter).toDouble() / grid.columns
-    val start = (grid.columns - 6) / 2
-    val width = ((start + 6) * column).roundToInt() - (start * column).roundToInt() + 5 * gutter
-    return minOf(width.toDp(), CouiSheetDefaults.maxWidth)
-}
+private fun Density.centerSheetWidth(window: DpSize): Dp =
+    minOf(centerSixColumnWidth(window), CouiSheetDefaults.maxWidth)
 
 /**
  * COUI 面板。修改 visible.value 控制显隐，持续调用本组件以完成退场。

@@ -4,6 +4,22 @@
 
 - **版本规则**：从 `17.0.0` 起，前两位跟随参考的 ColorOS 系统基线（如 `17.0`、`17.1`），第三位为该基线下的库正式版序号（同步发布至 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（仅发布至 JitPack）。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
 
+## [17.0.3-alpha4] - 2026-12-27
+
+### 新增与改进
+
+- 新增[卡片](docs/components/card.md)与[阴影卡片](docs/components/shadow-card.md)：内容按 `BoxScope` 叠放，`ShadowCard` 提供不占布局尺寸的兼容投影。
+- 新增[图标按钮](docs/components/icon-button.md)与[加载按钮](docs/components/loading-button.md)：`IconButton` 为带按压形变的圆形图标操作，`LoadingButton` 在提交期间禁用并在文案后绘制三个动态句点。
+- 新增[分页器](docs/components/pager.md)、[标签栏](docs/components/tab-row.md)与[滚动条](docs/components/scrollbar.md)：`Pager` 对齐原厂整页吸附与横向越界回弹，`TabRow` 可跟随分页手势并支持横向滚动，`Modifier.couiScrollbar` 为 `verticalScroll` 容器提供可拖动滑块。
+- 新增[顶部提示](docs/components/top-tips.md)与[底部轻提示](docs/components/snackbar.md)：`TopTips` 按可用宽度横排或换行，`Snackbar` 支持可选的单个操作、按住暂停计时与常驻进退场。
+- 新增[验证码输入](docs/components/code-input.md)：`CodeInput` 在单行卡片内提供数字输入区与获取验证码操作，剩余秒数归零后恢复请求。
+- 同步更新组件文档与 [coui-kit 外部接入 Skill](skills/coui-kit/SKILL.md)。
+
+### 升级说明
+
+- 新增组件均支持 API 31 及以上，无需背景源；既有公开 API 无破坏性变更。
+- 本分支使用 JitPack 组名 `com.github.mariamjensen42-glitch.COUI-Kit`，三个模块统一使用 `17.0.3-alpha4`。从上游切换时请同步修改仓库过滤规则和依赖坐标。
+
 ## [17.0.3-alpha3] - 2026-12-27
 
 ### 新增与改进

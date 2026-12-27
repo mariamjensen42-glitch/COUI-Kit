@@ -3,6 +3,7 @@ package com.itos.coui.button
 import android.graphics.Paint
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -273,6 +274,7 @@ internal fun ButtonContent(
     colors: CouiButtonColors,
     consumeDrag: Boolean,
     contentPadding: PaddingValues = CouiButtonDefaults.contentPadding,
+    materialEffects: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
     check(!material || Build.VERSION.SDK_INT >= 33) { "按钮模糊背景材质要求 Android 13 或更高版本" }
@@ -280,12 +282,13 @@ internal fun ButtonContent(
     val motion = rememberCouiTouchMotion(enabled)
     val press = rememberCouiPressMotion()
     val yieldToParentScroll = !consumeDrag
-    val (lightInput, drawLight) = rememberCouiSpotlight(
+    val (lightInput, drawLight) = if (materialEffects) rememberCouiSpotlight(
         interactive = enabled,
         dark = dark,
         preset = buttonSpotlightPreset(style),
         cancelOnConsumedMove = yieldToParentScroll,
-    )
+    ) else Modifier to null
+    val surface = if (enabled) colors.surface else colors.disabledSurface
     Row(
         modifier = modifier
             .defaultMinSize(minWidth = CouiButtonDefaults.minHeight, minHeight = CouiButtonDefaults.minHeight)
@@ -303,7 +306,8 @@ internal fun ButtonContent(
                 drawContent()
                 drawLight?.invoke(this)
             }
-            .buttonSurface(dark, enabled, if (enabled) colors.surface else colors.disabledSurface, style)
+            .then(if (materialEffects) Modifier.buttonSurface(dark, enabled, surface, style)
+                else Modifier.background(surface))
             .couiButtonFeedback(dark, source, enabled, pressFeedback = !material)
             .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(contentPadding),

@@ -38,17 +38,25 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("segment", R.string.segment_title) { DemoIcons.Switch },
         DemoCatalogEntry("sliders", R.string.slider_title) { DemoIcons.Tune },
         DemoCatalogEntry("progress_bar", R.string.progress_bar_title) { DemoIcons.Tune },
+        DemoCatalogEntry("scrollbar", R.string.scrollbar_title) { CouiIcons.Filled.ListFilter },
         DemoCatalogEntry("horizontal_progress", R.string.horizontal_progress_title) { DemoIcons.Tune },
         DemoCatalogEntry("circular_progress", R.string.circular_progress_title) { CouiIcons.Filled.Health },
         DemoCatalogEntry("loading_indicator", R.string.loading_indicator_title) { CouiIcons.Filled.Rings },
         DemoCatalogEntry("badge", R.string.badge_title) { CouiIcons.Filled.Bell },
         DemoCatalogEntry("round_image", R.string.round_image_title) { CouiIcons.Filled.Photo },
+        DemoCatalogEntry("top_tips", R.string.top_tips_title) { CouiIcons.Filled.Bell },
+        DemoCatalogEntry("snackbar", R.string.snackbar_title) { DemoIcons.Dialogs },
+        DemoCatalogEntry("card", R.string.card_title) { DemoIcons.Dialogs },
+        DemoCatalogEntry("shadow_card", R.string.shadow_card_title) { DemoIcons.Dialogs },
         DemoCatalogEntry("empty_state", R.string.empty_state_title) { CouiIcons.Filled.Photo },
         DemoCatalogEntry("sheet_handle", R.string.sheet_handle_title) { DemoIcons.Dialogs },
         DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Filled.ListFilter },
         DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
         DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
         DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
+        DemoCatalogEntry("icon_button", R.string.icon_button_title) { CouiIcons.Filled.Bell },
+        DemoCatalogEntry("loading_button", R.string.loading_button_title) { CouiIcons.Filled.Rings },
+        DemoCatalogEntry("code_input", R.string.code_input_title) { CouiIcons.Filled.BookOpen },
         DemoCatalogEntry("textfield", R.string.catalog_text_field) { CouiIcons.Filled.BookOpen }),
     listOf(DemoCatalogEntry("sheets", R.string.sheet_title) { DemoIcons.Dialogs },
         DemoCatalogEntry("dialogs", R.string.dialog_title) { DemoIcons.Dialogs },
@@ -57,6 +65,8 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("search", R.string.catalog_search) { CouiIcons.Outlined.Search },
         DemoCatalogEntry("navigation", R.string.catalog_navigation) { CouiIcons.Filled.Lab },
         DemoCatalogEntry("single_chip", R.string.chip_title) { CouiIcons.Filled.Grid },
+        DemoCatalogEntry("pager", R.string.pager_title) { CouiIcons.Filled.Grid },
+        DemoCatalogEntry("tab_row", R.string.tab_row_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("chip", R.string.chip_tab_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("fab", R.string.catalog_fab) { CouiIcons.Filled.Add },
         DemoCatalogEntry("floatingtoolbar", R.string.catalog_floating_toolbar) { CouiIcons.Filled.AI }),
@@ -124,9 +134,16 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "tag" -> R.string.intro_tag
     "sliders" -> R.string.intro_sliders
     "progress_bar" -> R.string.intro_progress_bar
+    "pager" -> R.string.intro_pager
+    "tab_row" -> R.string.intro_tab_row
+    "scrollbar" -> R.string.intro_scrollbar
     "horizontal_progress" -> R.string.intro_horizontal_progress
     "circular_progress" -> R.string.intro_circular_progress
     "round_image" -> R.string.intro_round_image
+    "top_tips" -> R.string.intro_top_tips
+    "snackbar" -> R.string.intro_snackbar
+    "card" -> R.string.intro_card
+    "shadow_card" -> R.string.intro_shadow_card
     "empty_state" -> R.string.intro_empty_state
     "sheet_handle" -> R.string.intro_sheet_handle
     "expand_arrow" -> R.string.intro_expand_arrow
@@ -142,6 +159,9 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "navigation" -> R.string.intro_navigation
     "fab" -> R.string.intro_fab
     "button" -> R.string.intro_button
+    "icon_button" -> R.string.intro_icon_button
+    "loading_button" -> R.string.intro_loading_button
+    "code_input" -> R.string.intro_code_input
     "textfield" -> R.string.intro_text_field
     "floatingtoolbar" -> R.string.intro_floating_toolbar
     "wheel" -> R.string.intro_wheel

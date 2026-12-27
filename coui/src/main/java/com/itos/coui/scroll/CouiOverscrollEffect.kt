@@ -66,9 +66,10 @@ private const val COLOR_OS_LONG_SCREENSHOT_TOUCH_SOURCE = 0x10001002
  */
 class CouiOverscrollEffect internal constructor(private val scope: CoroutineScope, private val overscrollDistance: Int,
     private val nominalFrameSeconds: Float, private val view: View,
-    private val hapticFeedbackEnabled: Boolean) : OverscrollEffect {
+    private val hapticFeedbackEnabled: Boolean, private val horizontal: Boolean = false) : OverscrollEffect {
     private var translation by mutableFloatStateOf(0f)
-    private var mappingScreenHeight = overscrollDistance
+    private var mappingScreenSize = overscrollDistance
+    // COUIViewPager2 在切换横向之前安装默认纵向 LayoutManager，安装时写入的倍率仍为 2.15。
     private val physics = CouiScrollPhysics(1, springBackTensionMultiple = 2.15f, scrollView = false)
     private var animation: Job? = null
     private var fling: Job? = null
@@ -81,6 +82,14 @@ class CouiOverscrollEffect internal constructor(private val scope: CoroutineScop
     override val node: DelegatableNode = EdgeNode()
 
     override fun applyToScroll(delta: Offset, source: NestedScrollSource, performScroll: (Offset) -> Offset): Offset {
+        if (!horizontal) return scrollAxis(delta, source, performScroll)
+        return scrollAxis(Offset(delta.y, delta.x), source) {
+            val consumed = performScroll(Offset(it.y, it.x))
+            Offset(consumed.y, consumed.x)
+        }.let { Offset(it.y, it.x) }
+    }
+
+    private fun scrollAxis(delta: Offset, source: NestedScrollSource, performScroll: (Offset) -> Offset): Offset {
         if (disposed || longScreenshotGesture) return performScroll(delta)
         if (source != NestedScrollSource.UserInput) {
             val consumed = performScroll(delta)
@@ -102,11 +111,12 @@ class CouiOverscrollEffect internal constructor(private val scope: CoroutineScop
         var pre = 0f
         // 越界后先恢复边界，再把剩余位移交回内容；不会跨过 0 后吞掉正常滚动。
         if (translation * remaining < 0f) {
-            // RecyclerView 的纵向反向分支用 scrollX；本入口只滚动纵轴，scrollX 为 0。
-            // 先按原厂整数阻尼求到边界所需输入，再交还跨边界的剩余位移。
-            val toEdge = -sign(translation) * ceil(abs(translation) * 5f / 2f)
+            // 原厂两轴反向分支都用 scrollX。纵向容器的 scrollX 为零。
+            val displacement = if (horizontal) translation else 0f
+            val scale = 1f - (abs(displacement) / overscrollDistance).coerceAtMost(1f)
+            val toEdge = -sign(translation) * ceil(abs(translation) * 5f / (2f * scale))
             pre = if (abs(remaining) >= abs(toEdge)) toEdge else remaining
-            translation = if (pre == toEdge) 0f else translation + damp(pre, 0f)
+            translation = if (pre == toEdge) 0f else translation + damp(pre, displacement)
             remaining -= pre
         }
         val consumed = performScroll(Offset(delta.x, remaining))
@@ -118,7 +128,15 @@ class CouiOverscrollEffect internal constructor(private val scope: CoroutineScop
     private fun damp(delta: Float, displacement: Float = translation): Float = ((delta.toInt() *
         (1f - (abs(displacement) / overscrollDistance).coerceAtMost(1f))) / 5f * 2f).toInt().toFloat()
 
-    override suspend fun applyToFling(velocity: Velocity, performFling: suspend (Velocity) -> Velocity) = coroutineScope {
+    override suspend fun applyToFling(velocity: Velocity, performFling: suspend (Velocity) -> Velocity) {
+        if (!horizontal) return flingAxis(velocity, performFling)
+        flingAxis(Velocity(velocity.y, velocity.x)) {
+            val consumed = performFling(Velocity(it.y, it.x))
+            Velocity(consumed.y, consumed.x)
+        }
+    }
+
+    private suspend fun flingAxis(velocity: Velocity, performFling: suspend (Velocity) -> Velocity) = coroutineScope {
         stop()
         val job = coroutineContext.job
         fling = job
@@ -197,7 +215,7 @@ class CouiOverscrollEffect internal constructor(private val scope: CoroutineScop
     }
 
     private fun overFlingTranslation(position: Int): Float {
-        val limit = mappingScreenHeight * .3731f
+        val limit = mappingScreenSize * .3731f
         return -((position * limit).toDouble() / sqrt((position * position + limit * limit).toDouble())).toInt().toFloat()
     }
 
@@ -237,12 +255,16 @@ class CouiOverscrollEffect internal constructor(private val scope: CoroutineScop
         }
         override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
             val child = measurable.measure(constraints)
-            return layout(child.width, child.height) { child.placeWithLayer(0, translation.toInt()) }
+            return layout(child.width, child.height) {
+                if (horizontal) child.placeWithLayer(translation.toInt(), 0)
+                else child.placeWithLayer(0, translation.toInt())
+            }
         }
         override fun onRemeasured(size: IntSize) {
             if (size == lastSize) return
-            // 原厂 onSizeChanged 只更新惯性越界映射高度；拖动距离保持初始化值。
-            mappingScreenHeight = view.resources.displayMetrics.heightPixels.coerceAtLeast(1)
+            // 原厂 onSizeChanged 只更新惯性越界映射尺寸，两轴拖动阻尼都使用初始化屏高。
+            val metrics = view.resources.displayMetrics
+            mappingScreenSize = (if (horizontal) metrics.widthPixels else metrics.heightPixels).coerceAtLeast(1)
             lastSize = size
         }
         override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
@@ -287,14 +309,18 @@ class CouiOverscrollEffect internal constructor(private val scope: CoroutineScop
 
 /** 记住容器独占的回弹；空页和短页通过 couiVerticalScroll 接收完整输入。 */
 @Composable
-fun rememberCouiOverscrollEffect(hapticFeedbackEnabled: Boolean = true): CouiOverscrollEffect {
+fun rememberCouiOverscrollEffect(hapticFeedbackEnabled: Boolean = true): CouiOverscrollEffect =
+    rememberAxisOverscrollEffect(hapticFeedbackEnabled, horizontal = false)
+
+@Composable
+internal fun rememberAxisOverscrollEffect(hapticFeedbackEnabled: Boolean, horizontal: Boolean): CouiOverscrollEffect {
     val scope = rememberCoroutineScope()
     val view = LocalView.current
     val refresh = checkNotNull(view.display).refreshRate
     require(refresh.isFinite() && refresh > 0f)
-    val effect = remember(scope, refresh, view, hapticFeedbackEnabled) {
+    val effect = remember(scope, refresh, view, hapticFeedbackEnabled, horizontal) {
         val height = view.resources.displayMetrics.heightPixels.coerceAtLeast(1)
-        CouiOverscrollEffect(scope, height, 1f / refresh, view, hapticFeedbackEnabled)
+        CouiOverscrollEffect(scope, height, 1f / refresh, view, hapticFeedbackEnabled, horizontal)
     }
     DisposableEffect(effect) { onDispose { effect.dispose() } }
     return effect

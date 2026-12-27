@@ -4,6 +4,18 @@
 
 - **版本规则**：从 `17.0.0` 起，前两位跟随参考的 ColorOS 系统基线（如 `17.0`、`17.1`），第三位为该基线下的库正式版序号（同步发布至 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（仅发布至 JitPack）。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
 
+## [17.0.3-alpha3] - 2026-12-27
+
+### 新增与改进
+
+- 新增[水平进度条](docs/components/horizontal-progress-bar.md)、[空状态](docs/components/empty-state.md)、[步进器](docs/components/stepper.md)和[标签](docs/components/tag.md)。
+- 新增独立的[面板拖动条](docs/components/sheet-drag-handle.md)及按压反馈，隐藏拖动条时面板顶部留出 10 dp。
+- 新增[加载指示器](docs/components/loading-indicator.md)、[消息角标](docs/components/badge.md)、[圆形进度条](docs/components/circular-progress-bar.md)、[圆角图片](docs/components/round-image.md)和[展开箭头](docs/components/expand-arrow.md)。
+
+### 升级说明
+
+- 本分支使用 JitPack 组名 `com.github.mariamjensen42-glitch.COUI-Kit`，三个模块统一使用 `17.0.3-alpha3`。从上游切换时请同步修改仓库过滤规则和依赖坐标。
+
 ## [17.0.3-alpha2] - 2026-12-22
 
 ### 新增与改进

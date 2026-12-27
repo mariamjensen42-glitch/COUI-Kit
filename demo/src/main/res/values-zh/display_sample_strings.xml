@@ -1,4 +1,7 @@
 <resources>
+    <string name="horizontal_progress_title">水平进度条</string>
+    <string name="intro_horizontal_progress">显示任务完成比例。拖动下方滑条可调整百分比。</string>
+    <string name="horizontal_progress_rtl">从右向左填充</string>
     <string name="circular_progress_title">圆形进度条</string>
     <string name="intro_circular_progress">用圆环显示任务完成百分比，支持进度跟随动画。</string>
     <string name="circular_progress_animate">进度跟随动画</string>
@@ -15,4 +18,20 @@
     <string name="expand_arrow_photos">照片和视频</string>
     <string name="expand_arrow_documents">文档</string>
     <string name="expand_arrow_animate">箭头动画</string>
+    <string name="empty_state_title">空状态</string>
+    <string name="intro_empty_state">调整可用高度，观察插图何时隐藏。</string>
+    <string name="empty_state_message">暂无照片</string>
+    <string name="empty_state_hint">添加示例照片，预览列表内容。</string>
+    <string name="empty_state_add">添加示例照片</string>
+    <string name="empty_state_remove">移除示例照片</string>
+    <string name="empty_state_height">可用高度</string>
+    <string name="empty_state_details">显示说明和操作</string>
+    <string name="sheet_handle_title">面板拖动条</string>
+    <string name="intro_sheet_handle">横条提示面板可以拖动，手势由面板处理。</string>
+    <string name="sheet_handle_show">显示拖动条</string>
+    <string name="sheet_handle_open">打开面板</string>
+    <string name="sheet_handle_hint">向下拖动面板即可关闭。</string>
+    <string name="empty_state_large">预览 160% 大字号长文案</string>
+    <string name="empty_state_long_title">这本相册里还没有添加任何照片</string>
+    <string name="empty_state_long_hint">你可以添加一张示例照片，看看相册里有照片时的样子。示例只在当前预览中显示，不会读取或修改设备上的照片。</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stepper_title">步进器</string>
+    <string name="intro_stepper">按固定步长增减有界数值。</string>
+    <string name="stepper_quantity">数量</string>
+    <string name="stepper_range">范围 0–20，步长 %1$d</string>
+    <string name="stepper_unit">步长</string>
+    <string name="stepper_enabled">启用步进器</string>
+</resources>

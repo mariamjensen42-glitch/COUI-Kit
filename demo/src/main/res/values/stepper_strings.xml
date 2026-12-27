@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stepper_title">Stepper</string>
+    <string name="intro_stepper">Decrease or increase a bounded value one step at a time.</string>
+    <string name="stepper_quantity">Quantity</string>
+    <string name="stepper_range">0–20, step %1$d</string>
+    <string name="stepper_unit">Step unit</string>
+    <string name="stepper_enabled">Enable stepper</string>
+</resources>

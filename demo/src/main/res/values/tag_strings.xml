@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tag_title">Tag</string>
+    <string name="intro_tag">Small filled labels for status such as NEW or BETA.</string>
+    <string name="tag_rounded">Rounded corners</string>
+    <string name="tag_outlined">Outlined</string>
+    <string name="tag_icons">Show icons</string>
+    <string name="tag_examples">Tags</string>
+    <string name="tag_new">NEW</string>
+    <string name="tag_beta">BETA</string>
+    <string name="tag_update">Update available</string>
+</resources>

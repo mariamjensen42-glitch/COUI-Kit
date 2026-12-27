@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tag_title">标签</string>
+    <string name="intro_tag">用于 NEW、BETA 等状态的小型填充标签。</string>
+    <string name="tag_rounded">圆角</string>
+    <string name="tag_outlined">描边样式</string>
+    <string name="tag_icons">显示图标</string>
+    <string name="tag_examples">标签示例</string>
+    <string name="tag_new">新</string>
+    <string name="tag_beta">测试版</string>
+    <string name="tag_update">可更新版本</string>
+</resources>

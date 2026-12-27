@@ -1,4 +1,7 @@
 <resources>
+    <string name="horizontal_progress_title">Horizontal progress bar</string>
+    <string name="intro_horizontal_progress">Show task progress. Move the slider to change the percentage.</string>
+    <string name="horizontal_progress_rtl">Fill from right to left</string>
     <string name="circular_progress_title">Circular progress bar</string>
     <string name="intro_circular_progress">Show completion as a percentage with an animated ring.</string>
     <string name="circular_progress_animate">Animate progress changes</string>
@@ -15,4 +18,20 @@
     <string name="expand_arrow_photos">Photos and videos</string>
     <string name="expand_arrow_documents">Documents</string>
     <string name="expand_arrow_animate">Animate the arrow</string>
+    <string name="empty_state_title">Empty state</string>
+    <string name="intro_empty_state">Adjust the available height to see when the illustration disappears.</string>
+    <string name="empty_state_message">No photos yet</string>
+    <string name="empty_state_hint">Add a sample photo to preview the list.</string>
+    <string name="empty_state_add">Add sample photo</string>
+    <string name="empty_state_remove">Remove sample photo</string>
+    <string name="empty_state_height">Available height</string>
+    <string name="empty_state_details">Show description and action</string>
+    <string name="sheet_handle_title">Sheet drag handle</string>
+    <string name="intro_sheet_handle">The handle marks a draggable sheet. The sheet handles the gesture.</string>
+    <string name="sheet_handle_show">Show drag handle</string>
+    <string name="sheet_handle_open">Open sheet</string>
+    <string name="sheet_handle_hint">Drag the sheet down to close it.</string>
+    <string name="empty_state_large">Preview long text at 160%</string>
+    <string name="empty_state_long_title">There are no photos in this album yet</string>
+    <string name="empty_state_long_hint">Add a sample photo to see how this album will look. Only the preview changes. Your photo library stays untouched.</string>
 </resources>

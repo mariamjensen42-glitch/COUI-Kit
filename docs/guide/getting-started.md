@@ -39,22 +39,22 @@
 
 ### JitPack
 
-通过 JitPack 接入 `0.0.1-alpha18` 或更新版本时，在 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中添加：
+接入本分支的 `17.0.3-alpha3` 时，在 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中添加以下仓库。使用上游版本时请保留上游的组名 `com.github.itoseo.coui-kit`。
 
 ~~~kotlin
 maven {
     url = uri("https://jitpack.io")
-    content { includeGroup("com.github.itoseo.coui-kit") }
+    content { includeGroup("com.github.mariamjensen42-glitch.COUI-Kit") }
 }
 ~~~
 
-启用 Compose 后，按需要添加模块。`<version>` 使用[发布工作流](https://github.com/ItosEO/COUI-Kit/actions/workflows/publish-central.yml)的 JitPack 摘要中的版本号。
+启用 Compose 后，按需要添加同版本的模块。
 
 ~~~kotlin
-implementation("com.github.itoseo.coui-kit:coui:<version>")
+implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:17.0.3-alpha3")
 // 按需加入 Material 3 适配和预置图标
-// implementation("com.github.itoseo.coui-kit:coui-material3:<version>")
-// implementation("com.github.itoseo.coui-kit:coui-icons:<version>")
+// implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-material3:17.0.3-alpha3")
+// implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-icons:17.0.3-alpha3")
 ~~~
 
 继续使用 JitPack 的 `0.0.1-alpha17` 或更早版本时，仓库的 `includeGroup` 和模块依赖都使用该版本原有的 `com.github.ItosEO.COUI-Kit`。

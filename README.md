@@ -40,7 +40,7 @@ dependencies {
 
 - **版本规则**：前两位跟随参考的 ColorOS 系统基线（如 `17.0`；同步至 ColorOS 17.1 后升为 `17.1.x`），第三位为该基线下的正式版序号（同步发布 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（如 `17.0.1-alpha1`），仅发布至 JitPack。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
 - 仓库配置、工具链要求及完整上手示例见[快速开始](docs/guide/getting-started.md)。
-- 使用 Alpha 预览版或 JitPack 渠道时，按 [JitPack 接入说明](docs/guide/getting-started.md#jitpack)添加依赖。
+- 本分支的 JitPack 预览版为 `17.0.3-alpha3`，请按 [JitPack 接入说明](docs/guide/getting-started.md#jitpack)添加依赖。
 - 部分高阶材质、模糊与浮动组件需要更高 Android 版本，详见[兼容要求](docs/guide/compatibility.md#效果门槛)。
 - `Icon` 由核心 `coui` 提供；通用图标建议优先考虑 Lucide Icons，底栏状态、ColorOS 特有图形和可选 `coui-icons` 预置图标见[图标](docs/components/icons.md)。
 

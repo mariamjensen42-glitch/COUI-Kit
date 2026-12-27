@@ -149,7 +149,7 @@ fun HostPageWithSheetExample(
 | `dismissDescription` | `stringResource(R.string.coui_sheet_dismiss)` | 遮罩点击与无障碍关闭操作的默认描述文案，可按业务覆盖。 |
 | `dark` | `CouiTheme.isDark` | 控制面板深浅色，并通过 `LocalCouiDarkTheme` 向面板内容提供一致模式。 |
 | `sheetHeight` | `null` | 默认按内容测量，也可传入有限正数 `Dp` 指定目标高度。 |
-| `showDragHandle` | `false` | 设为 `true` 时显示顶部拖动条；手势下拉开关由 `draggable` 控制。 |
+| `showDragHandle` | `false` | 设为 `true` 时显示顶部[拖动条](sheet-drag-handle.md)；手势下拉开关由 `draggable` 控制。 |
 | `draggable` | `true` | 允许下拉关闭面板。 |
 | `nestedScrollEnabled` | `false` | 设为 `true` 后，正文滚动到顶后的继续向下拖动可关闭面板（仅在 `draggable = true` 且 `fullPageOverscroll = false` 时生效）。 |
 | `fullPageOverscroll` | `false` | 设为 `true` 后，留白也可发起回弹，顶部操作区在越界时与正文一起回弹。 |

@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.foundation.hoverable
@@ -124,17 +125,27 @@ fun Modifier.couiToolbarFeedback(
         drawRoundRect(maskColor(focus.value, if (dark) 0x331A8CFF else 0x1F0080FF), topLeft = topLeft,
             size = maskSize, cornerRadius = radius)
     }
-    return if (pressFeedback && enabled) feedback.toolbarRipple(dark, interactionSource, maskInset) else feedback
+    return if (pressFeedback && enabled) feedback.maskRipple(if (dark) 0x33FFFFFF else 0x1F000000, interactionSource, maskInset) else feedback
 }
 
 @Composable
-private fun Modifier.toolbarRipple(
-    dark: Boolean,
+internal fun Modifier.couiTextActionFeedback(source: MutableInteractionSource): Modifier {
+    val dark = CouiTheme.isDark
+    // COUITextViewCompatUtil 使用胶囊遮罩，按系统版本分别读取三种按压色。
+    val tint = when {
+        Build.VERSION.SDK_INT < 34 -> if (dark) 0x1AFFFFFF else 0x1F000000
+        Build.VERSION.SDK_INT == 34 -> if (dark) 0x26FFFFFF else 0x14000000
+        else -> if (dark) 0x33FFFFFF else 0x1F000000
+    }
+    return couiToolbarFeedback(dark, source, enabled = true).maskRipple(tint, source, 0.dp)
+}
+
+@Composable
+private fun Modifier.maskRipple(
+    pressTint: Int,
     interactionSource: MutableInteractionSource,
     maskInset: Dp,
 ): Modifier {
-    // 浅/深色按压 alpha 与已核对的原厂 item press 蒙版一致。
-    val pressTint = if (dark) 0x33FFFFFF else 0x1F000000
     val mask = remember(pressTint) {
         GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE

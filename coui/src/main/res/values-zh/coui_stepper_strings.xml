@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coui_stepper_increase">增加</string>
+    <string name="coui_stepper_decrease">减少</string>
+</resources>

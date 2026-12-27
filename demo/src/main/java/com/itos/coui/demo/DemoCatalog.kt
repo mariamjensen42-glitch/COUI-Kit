@@ -33,13 +33,18 @@ internal val DemoWheelPickerEntries = listOf(
 
 internal val DemoComponentGroups = listOf(
     listOf(DemoCatalogEntry("switch", R.string.switch_title) { DemoIcons.Switch },
+        DemoCatalogEntry("stepper", R.string.stepper_title) { DemoIcons.Switch },
+        DemoCatalogEntry("tag", R.string.tag_title) { DemoIcons.Switch },
         DemoCatalogEntry("segment", R.string.segment_title) { DemoIcons.Switch },
         DemoCatalogEntry("sliders", R.string.slider_title) { DemoIcons.Tune },
         DemoCatalogEntry("progress_bar", R.string.progress_bar_title) { DemoIcons.Tune },
+        DemoCatalogEntry("horizontal_progress", R.string.horizontal_progress_title) { DemoIcons.Tune },
         DemoCatalogEntry("circular_progress", R.string.circular_progress_title) { CouiIcons.Filled.Health },
         DemoCatalogEntry("loading_indicator", R.string.loading_indicator_title) { CouiIcons.Filled.Rings },
         DemoCatalogEntry("badge", R.string.badge_title) { CouiIcons.Filled.Bell },
         DemoCatalogEntry("round_image", R.string.round_image_title) { CouiIcons.Filled.Photo },
+        DemoCatalogEntry("empty_state", R.string.empty_state_title) { CouiIcons.Filled.Photo },
+        DemoCatalogEntry("sheet_handle", R.string.sheet_handle_title) { DemoIcons.Dialogs },
         DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Filled.ListFilter },
         DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
         DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
@@ -115,10 +120,15 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "single_chip" -> R.string.intro_single_chip
     "chip" -> R.string.intro_chip
     "switch" -> R.string.intro_switch
+    "stepper" -> R.string.intro_stepper
+    "tag" -> R.string.intro_tag
     "sliders" -> R.string.intro_sliders
     "progress_bar" -> R.string.intro_progress_bar
+    "horizontal_progress" -> R.string.intro_horizontal_progress
     "circular_progress" -> R.string.intro_circular_progress
     "round_image" -> R.string.intro_round_image
+    "empty_state" -> R.string.intro_empty_state
+    "sheet_handle" -> R.string.intro_sheet_handle
     "expand_arrow" -> R.string.intro_expand_arrow
     "loading_indicator" -> R.string.intro_loading_indicator
     "badge" -> R.string.intro_badge

@@ -1,10 +1,12 @@
 package com.itos.coui.sheet
 
+import android.animation.ValueAnimator
 import android.graphics.drawable.ColorDrawable
 import android.graphics.BlendMode
 import android.graphics.Rect
 import android.os.Build
 import android.view.WindowManager
+import android.view.animation.PathInterpolator
 import android.view.WindowInsetsController
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -458,7 +460,8 @@ fun BottomSheet(
                                         LocalCouiSheetSurfaceBackdrop provides surfaceBackdrop) {
                                         Column(Modifier.fillMaxWidth().then(if (sheetHeight != null) Modifier.fillMaxHeight() else Modifier)
                                             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))) {
-                                            if (showDragHandle) SheetDragHandle(dark)
+                                            if (showDragHandle) SheetDragHandle(dark = dark)
+                                            else Spacer(Modifier.height(10.dp))
                                             SheetContent(
                                                 fixedHeight = sheetHeight != null,
                                                 isVisible = isVisible,
@@ -545,13 +548,67 @@ private fun ColumnScope.SheetContent(
     )
 }
 
+/** 普通面板顶部的拖动提示。只观察按压，拖动和关闭语义仍归父面板。 */
 @Composable
-private fun SheetDragHandle(dark: Boolean) {
-    Canvas(Modifier.fillMaxWidth().height(CouiSheetDefaults.handleHeight)) {
-        val width = 36.dp.toPx()
-        val height = 4.dp.toPx()
+fun SheetDragHandle(modifier: Modifier = Modifier, dark: Boolean = CouiTheme.isDark) {
+    val press = remember { HandlePress() }
+    DisposableEffect(press) { onDispose { press.dispose() } }
+    Canvas(modifier.fillMaxWidth().height(CouiSheetDefaults.handleHeight).pointerInput(press) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            // drag_layout 的可命中高度为 12dp，背景绘制高度为 20dp。
+            val start = (size.width - 70.dp.roundToPx()) / 2
+            if (down.position.x < start || down.position.x >= start + 70.dp.roundToPx() ||
+                down.position.y < 4.dp.roundToPx() || down.position.y >= size.height) return@awaitEachGesture
+            press.start()
+            try {
+                do {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                } while (event.changes.any { it.pressed })
+            } finally {
+                press.release()
+            }
+        }
+    }) {
+        val top = 4.dp.roundToPx().toFloat()
+        val backgroundWidth = 70.dp.roundToPx()
+        val backgroundHeight = 20.dp.roundToPx().toFloat()
+        val left = ((size.width.toInt() - backgroundWidth) / 2).toFloat()
+        if (press.alpha > 0f) {
+            drawRoundRect(Color(if (dark) 0x33FFFFFF else 0x1F000000),
+                Offset(left, top), Size(backgroundWidth.toFloat(), backgroundHeight),
+                CornerRadius(backgroundHeight / 2f), alpha = press.alpha)
+        }
+        val width = 36.dp.roundToPx().toFloat()
+        val height = 4.dp.roundToPx().toFloat()
         drawRoundRect(Color(if (dark) 0x40FFFFFF else 0x29000000),
-            Offset((size.width - width) / 2f, 12.dp.toPx()), Size(width, height), CornerRadius(height / 2f))
+            Offset(left + 17.dp.roundToPx(), top + 8.dp.roundToPx()),
+            Size(width, height), CornerRadius(height / 2f))
+    }
+}
+
+// COUIPanelPressHelper 每次按下从零开始，释放从被中断的当前帧开始。
+private class HandlePress {
+    var alpha by mutableFloatStateOf(0f)
+        private set
+    private val animator = ValueAnimator().apply {
+        duration = 200L
+        interpolator = PathInterpolator(.33f, 0f, .67f, 1f)
+        addUpdateListener { alpha = it.animatedValue as Float }
+    }
+
+    fun start() = animate(0f, 1f)
+    fun release() = animate(alpha, 0f)
+
+    private fun animate(from: Float, to: Float) {
+        animator.cancel()
+        animator.setFloatValues(from, to)
+        animator.start()
+    }
+
+    fun dispose() {
+        animator.cancel()
+        animator.removeAllUpdateListeners()
     }
 }
 

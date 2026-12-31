@@ -19,6 +19,26 @@
 5. 用 `adb -s SERIAL shell am start -W -n com.itos.coui.demo/.MainActivity` 打开 Demo。若旧进程仍使用旧管线，在可中断时加 `-S` 重启 Demo。用 `adb -s SERIAL shell dumpsys gfxinfo com.itos.coui.demo` 确认 `Pipeline=Skia (Vulkan)`
 6. 检查底部导航、悬浮按钮、阴影与模糊，再从目录逐项进入新增页面，验证默认值、边界值、交互和返回重进。记录实际运行环境及未覆盖项。模拟器验收与原厂设备对照分别报告
 
+## 交互性能验收
+
+改动弹窗、滚动、手势或共享绘制效果时，先固定输入序列和对照版本。使用同一设备、系统、实际刷新率、渲染管线、主题、动画缩放和编译状态重复测试。保留 APK 校验和和源码版本。先在模拟器检查场景可重跑，再用真机的 Release 包建立基线。高刷机型单独采集。同一操作在 trace 中可重复超时或对照版本确认退化时，先定位并复测再放行。
+
+### 多选弹窗
+
+使用 Demo 的「多选弹窗」和「多选弹窗（长列表）」。每种窗口配置各跑五轮。每轮重启 Demo 进程，导航到弹窗页，再采集普通多选的首次打开、连续勾选、60 项长列表快滑、普通多选四次快速关开。启动应用和进入弹窗页的耗时不计入场景。脚本核对滚动前后固定操作区位置、连续勾选结果和重开后选中状态。
+
+获准测试时，先按已确认的序列号覆盖安装当前 `:demo:assembleRelease` 产物。在 Android 13 或更新的已解锁目标设备上使用竖屏，保留系统动画，等待系统空闲。安装 Perfetto 的 Python 包后运行以下命令。在 PowerShell 中将 `SERIAL` 换成实际序列号，`--out` 指向尚未创建的输出目录。
+
+~~~powershell
+python -m pip install perfetto
+$perfOut = Join-Path $env:TEMP ('coui-multi-choice-' + [guid]::NewGuid().ToString('N'))
+python -X utf8 demo/tools/multi_choice_perf.py --serial SERIAL --out $perfOut
+~~~
+
+可用 `--capture-only` 和 `--analyze-only` 分开操作。若已有本机 Trace Processor 二进制，用 `--trace-processor` 指定其路径。[测量脚本](../../demo/tools/multi_choice_perf.py)在设备上注入触摸与返回事件，在每段操作前后记录设备时间，再用 trace 的时钟快照对齐。截图、界面树读取和场景之间的导航都在统计窗口外。
+
+用 `summary.json` 对比每轮应用截止时间错过数、连续超时样本与 P95/P99，用 `frames.csv` 和 `.pftrace` 回溯具体帧。帧统计按场景、Demo 进程和显示帧编号聚合，记录应用图层的实际结束时间与期望截止时间之差。可关联输入和显示帧时，首开还记录应用收到抬手到首个弹窗显示帧结束的时间。实机触摸到屏幕发光的延迟需另行测量。模拟器结果用于发现异常，发布结论以真机复测为准。
+
 ## 文档与静态检查
 
 检查 UTF-8 编码、相对链接、章节锚点和目录可达性。示例与当前公开 API 对照，移动页面时检查其他文档、PR 模板、AGENTS 和活跃 Note 的入站链接

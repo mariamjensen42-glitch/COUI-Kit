@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
@@ -13,8 +14,10 @@ import com.itos.coui.dialog.Dialog
 import com.itos.coui.dialog.CouiDialogAction
 import com.itos.coui.dialog.CouiDialogPlacement
 import com.itos.coui.dialog.CouiDialogActionStyle
+import com.itos.coui.dialog.CouiMultiChoiceItem
 import com.itos.coui.dialog.CouiSingleChoiceItem
 import com.itos.coui.dialog.LoadingDialog
+import com.itos.coui.dialog.MultiChoiceDialog
 import com.itos.coui.dialog.SingleChoiceDialog
 import com.itos.coui.icon.Icon
 import com.itos.coui.icons.CouiIcons
@@ -32,12 +35,17 @@ internal fun DialogSample(dark: Boolean, onToggleTheme: (() -> Unit)? = null) {
     val initialDeviceName = stringResource(R.string.dialog_device_name_initial)
     var deviceName by rememberSaveable { mutableStateOf(initialDeviceName) }
     var usbMode by rememberSaveable { mutableIntStateOf(R.string.dialog_usb_charge) }
+    var fileTypes by rememberSaveable { mutableStateOf(intArrayOf(R.string.dialog_filter_documents)) }
+    var longListFileTypes by rememberSaveable { mutableStateOf(intArrayOf(R.string.dialog_filter_documents)) }
+    var draftFileTypes by rememberSaveable { mutableStateOf(intArrayOf()) }
     val windowBackdrop = rememberCouiWindowBackdrop()
     val material = demoDialogMaterial(windowBackdrop)
     val variants = listOf("primary" to R.string.dialog_primary, "confirmation" to R.string.dialog_confirmation,
         "long" to R.string.dialog_long, "three" to R.string.dialog_three, "actionRows" to R.string.dialog_action_rows,
         "disabled" to R.string.dialog_disabled,
         "input" to R.string.dialog_input, "singleChoice" to R.string.dialog_single_choice,
+        "multiChoice" to R.string.dialog_multi_choice,
+        "multiChoiceLong" to R.string.dialog_multi_choice_long,
         "loading" to R.string.dialog_loading) +
         if (onToggleTheme != null) listOf("theme" to R.string.dialog_theme_live) else emptyList()
     Group {
@@ -53,8 +61,18 @@ internal fun DialogSample(dark: Boolean, onToggleTheme: (() -> Unit)? = null) {
         variants.forEachIndexed { index, (key, label) ->
             DemoPreference(
                 title = stringResource(label),
-                summary = if (key == "singleChoice") stringResource(usbMode) else null,
-                onClick = { opened = key; session++; visible = true },
+                summary = when (key) {
+                    "singleChoice" -> stringResource(usbMode)
+                    "multiChoice" -> fileTypes.map { stringResource(it) }.joinToString()
+                    else -> null
+                },
+                onClick = {
+                    if (key == "multiChoice") draftFileTypes = fileTypes
+                    if (key == "multiChoiceLong") draftFileTypes = longListFileTypes
+                    opened = key
+                    session++
+                    visible = true
+                },
             )
             if (index < variants.lastIndex) Divider()
         }
@@ -109,6 +127,48 @@ internal fun DialogSample(dark: Boolean, onToggleTheme: (() -> Unit)? = null) {
                 },
                 onDismissRequest = dismiss,
                 actionRows = listOf(listOf(CouiDialogAction(stringResource(R.string.dialog_cancel), dismiss))),
+                dark = dark,
+                material = dialogMaterial,
+                backdrop = windowBackdrop,
+            )
+        } else if (variant == "multiChoice" || variant == "multiChoiceLong") {
+            val longList = variant == "multiChoiceLong"
+            val additionalType = stringResource(R.string.dialog_filter_additional_type)
+            val items = listOf(
+                CouiMultiChoiceItem(R.string.dialog_filter_documents, stringResource(R.string.dialog_filter_documents),
+                    enabled = false, summary = stringResource(R.string.dialog_filter_documents_summary)),
+                CouiMultiChoiceItem(R.string.dialog_filter_images, stringResource(R.string.dialog_filter_images)),
+                CouiMultiChoiceItem(R.string.dialog_filter_audio, stringResource(R.string.dialog_filter_audio)),
+                CouiMultiChoiceItem(R.string.dialog_filter_video, stringResource(R.string.dialog_filter_video)),
+                CouiMultiChoiceItem(R.string.dialog_filter_archives, stringResource(R.string.dialog_filter_archives)),
+            )
+            val options = if (longList) {
+                items + remember(additionalType) {
+                    List(55) { index ->
+                        val number = index + 1
+                        CouiMultiChoiceItem(-number, "$additionalType $number")
+                    }
+                }
+            } else items
+            MultiChoiceDialog(
+                visible = visible,
+                placement = placement,
+                title = stringResource(R.string.dialog_filter_title),
+                message = stringResource(R.string.dialog_filter_message),
+                items = options,
+                checkedValues = draftFileTypes.toSet(),
+                onItemCheckedChange = { value, checked ->
+                    val values = draftFileTypes.toSet()
+                    draftFileTypes = (if (checked) values + value else values - value).toIntArray()
+                },
+                onDismissRequest = dismiss,
+                actionRows = listOf(listOf(
+                    CouiDialogAction(stringResource(R.string.dialog_cancel), dismiss),
+                    CouiDialogAction(stringResource(R.string.dialog_confirm), {
+                        if (longList) longListFileTypes = draftFileTypes else fileTypes = draftFileTypes
+                        dismiss()
+                    }),
+                )),
                 dark = dark,
                 material = dialogMaterial,
                 backdrop = windowBackdrop,

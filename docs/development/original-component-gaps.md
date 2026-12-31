@@ -70,7 +70,7 @@
 | 状态 | 组件族 | 原厂类及证据 | 库内对照 |
 | --- | --- | --- | --- |
 | 部分 | 列表式底部面板 | `COUIListBottomSheetDialog` PWA·J<br>`COUIBottomSheetChoiceListAdapter` PWA·J | BottomSheet 可放列表，缺选择列表预设 |
-| 部分 | 多选偏好弹窗 | `COUIMultiSelectListPreference` PWA·J<br>`COUIMultiSelectListPreferenceDialogFragment` W | SingleChoiceDialog 仅单选，原厂证据为偏好项场景 |
+| 部分 | 多选偏好弹窗 | `COUIMultiSelectListPreference` PWA·J<br>`COUIMultiSelectListPreferenceDialogFragment` W | [MultiChoiceDialog](../components/dialog.md#多选弹窗) 提供受控多选。设置样本的具体偏好页面和触点跟随分支未验证 |
 | 待核 | 安全提示和旋转弹窗 | `COUISecurityAlertDialogBuilder` W<br>`COUIRotatingDialogBuilder` W | 通用 Dialog 已有，专用行为待查 |
 | 待核 | 选择菜单 | `COUIClickSelectMenu` W | Menu 已支持勾选，需确认专用选择协议 |
 | 缺 | 完整页面声明 | `COUIFullPageStatement` PWA·J·L<br>`COUICheckBoxItemView` PA·J | 缺声明正文、同意项和操作区组合 |

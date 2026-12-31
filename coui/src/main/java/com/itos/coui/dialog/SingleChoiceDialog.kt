@@ -7,10 +7,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -98,38 +96,15 @@ fun <T : Any> SingleChoiceDialog(
         visible = visible,
         themeTint = themeTint,
     ) {
-        Column(Modifier.fillMaxWidth()) {
-            DialogTitle(title, colors.title)
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                if (!message.isNullOrBlank()) {
-                    DialogText(
-                        modifier = Modifier.fillMaxWidth()
-                            .padding(horizontal = CouiDialogDefaults.contentPadding)
-                            .padding(bottom = CouiDialogDefaults.messageBottom),
-                        text = message,
-                        kind = DialogTextKind.Message,
-                        color = colors.message,
-                    )
-                }
-                SingleChoiceList(
-                    items = items,
-                    selectedValue = selectedValue,
-                    onItemSelected = onItemSelected,
-                    interactive = visible,
-                    dark = dark,
-                    colors = colors,
-                )
-            }
-            if (actionRows.isNotEmpty()) {
-                DialogActions(
-                    actionRows = actionRows,
-                    colors = colors,
-                    dark = dark,
-                    material = material != null,
-                    themeTint = themeTint,
-                    interactive = visible,
-                )
-            }
+        ChoiceDialogContent(title, message, actionRows, colors, dark, material != null, themeTint, visible) {
+            SingleChoiceList(
+                items = items,
+                selectedValue = selectedValue,
+                onItemSelected = onItemSelected,
+                interactive = visible,
+                dark = dark,
+                colors = colors,
+            )
         }
     }
 }

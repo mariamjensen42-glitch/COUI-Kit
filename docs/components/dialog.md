@@ -62,7 +62,7 @@ if (visible) {
 
 ## 显示位置
 
-`Dialog` 的两个重载（`confirmAction` 和 `actionRows`）、`SingleChoiceDialog` 和 `InputDialog` 都通过 `placement` 设置窗口位置。COUI-Kit 默认在底部显示弹窗，不会根据设备类型自动切换位置。
+`Dialog` 的两个重载（`confirmAction` 和 `actionRows`）、`SingleChoiceDialog`、`MultiChoiceDialog` 和 `InputDialog` 都通过 `placement` 设置窗口位置。COUI-Kit 默认在底部显示弹窗，不会根据设备类型自动切换位置。
 
 **推荐由 App 自行判断是否为大屏设备。** 大屏设备应传入 `placement = CouiDialogPlacement.Center`，让弹窗居中显示。其他设备沿用默认的 `CouiDialogPlacement.Bottom`。示例中的 `isLargeScreen` 由 App 提供。
 
@@ -177,6 +177,38 @@ SingleChoiceDialog(
 - `actionRows` 可声明 0 至 4 行操作，每行至少一个按钮。默认省略底部操作区。需要点选即保存时，可在 `onItemSelected` 中保存并关闭。
 - `onDismissRequest` 接收返回键和外点关闭请求。底部各按钮由自己的 `onClick` 决定行为，可复用同一个关闭回调。将组件留在组合中，用 `visible` 控制退场。
 - API 33+ 且有窗口背景源时默认启用模糊材质。传 `material = null` 可使用纯色表面。
+
+## 多选弹窗
+
+`MultiChoiceDialog` 的整行都可以切换勾选，说明与选项同区滚动，标题与操作区固定。Demo 的“筛选文件类型”示例可操作多个选项，验证已勾选的禁用项，以及取消后重新打开的状态。
+
+打开前把已保存的值复制到草稿。通过 `onItemCheckedChange` 更新草稿，在确认操作中提交。
+
+~~~kotlin
+val close = { showChoices = false }
+MultiChoiceDialog(
+    visible = showChoices,
+    title = title,
+    items = options,
+    checkedValues = draftValues,
+    onItemCheckedChange = { value, checked ->
+        draftValues = if (checked) draftValues + value else draftValues - value
+    },
+    onDismissRequest = close,
+    actionRows = listOf(listOf(
+        CouiDialogAction(cancelLabel, close),
+        CouiDialogAction(confirmLabel, {
+            currentValues = draftValues
+            close()
+        }),
+    )),
+)
+~~~
+
+- 用 `CouiMultiChoiceItem(value, text)` 定义选项。列表至少有一项，值须唯一且稳定，文案须非空白。可传 `summary` 添加行内说明。禁用项保留原有勾选显示。
+- `checkedValues` 可为空，当前选项以外的值不会显示。可通过 `message` 在标题下方添加整个弹窗的说明。
+- `actionRows` 支持 0 至 4 行操作。底部按钮各自处理点击，返回和外点由 `onDismissRequest` 处理。将组件留在组合中，用 `visible` 控制退场。
+- 默认材质和背景源规则与[单选弹窗](#单选弹窗)相同。传 `material = null` 使用纯色表面。
 
 ## 独立输入框与按钮
 
@@ -375,5 +407,5 @@ fun HostPageWithDialogExample(
 
 ## 源码与完整示例
 
-- **公开入口与预设** [Dialog.kt](../../coui/src/main/java/com/itos/coui/dialog/Dialog.kt)、[SingleChoiceDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/SingleChoiceDialog.kt)、[InputDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/InputDialog.kt)、[LoadingDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/LoadingDialog.kt)、[CouiDialogDefaults.kt](../../coui/src/main/java/com/itos/coui/dialog/CouiDialogDefaults.kt)（独立组件见 [Button.kt](../../coui/src/main/java/com/itos/coui/button/Button.kt)、[UnderlinedTextField.kt](../../coui/src/main/java/com/itos/coui/textfield/UnderlinedTextField.kt)）
+- **公开入口与预设** [Dialog.kt](../../coui/src/main/java/com/itos/coui/dialog/Dialog.kt)、[SingleChoiceDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/SingleChoiceDialog.kt)、[MultiChoiceDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/MultiChoiceDialog.kt)、[InputDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/InputDialog.kt)、[LoadingDialog.kt](../../coui/src/main/java/com/itos/coui/dialog/LoadingDialog.kt)、[CouiDialogDefaults.kt](../../coui/src/main/java/com/itos/coui/dialog/CouiDialogDefaults.kt)（独立组件见 [Button.kt](../../coui/src/main/java/com/itos/coui/button/Button.kt)、[UnderlinedTextField.kt](../../coui/src/main/java/com/itos/coui/textfield/UnderlinedTextField.kt)）
 - **Demo 完整示例**：[DemoDialogSamples.kt](../../demo/src/main/java/com/itos/coui/demo/DemoDialogSamples.kt)、[DemoDialogInputSample.kt](../../demo/src/main/java/com/itos/coui/demo/DemoDialogInputSample.kt)

@@ -9,6 +9,17 @@
     <string name="dialog_primary">Themed confirmation</string>
     <string name="dialog_input">Input dialog: rename device</string>
     <string name="dialog_single_choice">Single-choice dialog</string>
+    <string name="dialog_multi_choice">Multi-choice dialog</string>
+    <string name="dialog_multi_choice_long">Multi-choice dialog (long list)</string>
+    <string name="dialog_filter_title">Filter file types</string>
+    <string name="dialog_filter_message">Choose the file types to show.</string>
+    <string name="dialog_filter_documents">Documents</string>
+    <string name="dialog_filter_documents_summary">Always included</string>
+    <string name="dialog_filter_images">Images</string>
+    <string name="dialog_filter_audio">Audio</string>
+    <string name="dialog_filter_video">Video</string>
+    <string name="dialog_filter_archives">Archives</string>
+    <string name="dialog_filter_additional_type">Other format</string>
     <string name="dialog_usb_title">Use USB for</string>
     <string name="dialog_usb_charge">Charging only</string>
     <string name="dialog_usb_files">File transfer / Android Auto</string>

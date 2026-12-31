@@ -9,6 +9,17 @@
     <string name="dialog_primary">主题色确认弹窗</string>
     <string name="dialog_input">输入型弹窗：重命名设备</string>
     <string name="dialog_single_choice">单选弹窗</string>
+    <string name="dialog_multi_choice">多选弹窗</string>
+    <string name="dialog_multi_choice_long">多选弹窗（长列表）</string>
+    <string name="dialog_filter_title">筛选文件类型</string>
+    <string name="dialog_filter_message">选择要显示的文件类型。</string>
+    <string name="dialog_filter_documents">文档</string>
+    <string name="dialog_filter_documents_summary">始终显示</string>
+    <string name="dialog_filter_images">图片</string>
+    <string name="dialog_filter_audio">音频</string>
+    <string name="dialog_filter_video">视频</string>
+    <string name="dialog_filter_archives">压缩包</string>
+    <string name="dialog_filter_additional_type">其他格式</string>
     <string name="dialog_usb_title">USB 用于</string>
     <string name="dialog_usb_charge">仅充电</string>
     <string name="dialog_usb_files">传输文件 / Android Auto</string>

@@ -2,7 +2,7 @@
 
 本次按原厂类反查 [COUI-Kit 公开组件](../components/README.md)、[基础效果](../effects/README.md) 和 Demo。优先考虑独立分页指示器、侧滑操作、侧边导航和双栏布局。它们有明确的原厂类，且能复用现有分页、列表或页面容器。
 
-共归并 **55 组**，其中 **16 组缺独立入口**、**31 组部分覆盖**、**5 组待核**、**3 组排除**。另有 [待核项核销](#待核项核销) 记录已查清职责的宿主耦合类。同族变体合并计数，待核项不计入确认缺口。
+共归并 **55 组**，其中 **13 组缺独立入口**、**33 组部分覆盖**、**1 组已有独立入口**、**5 组待核**、**3 组排除**。另有 [待核项核销](#待核项核销) 记录已查清职责的宿主耦合类。同族变体合并计数，待核项不计入确认缺口。
 
 ## 样本和口径
 
@@ -29,7 +29,7 @@
 | 部分 | 分页指示器 | `COUIPageIndicator` PWA·J·L<br>`COUIPageIndicator2` PWA·J·L<br>`COUIPageIndicatorKit` PWA·J·L | Banner 内部实现 Kit 分支，未提供独立圆点指示器 |
 | 部分 | 侧滑菜单与删除动画 | `COUISlideView` P·J<br>`COUISlideMenuItem` P·J<br>`COUISlideDeleteAnimation` P·J<br>`COUISlideCollapseAnimation` P·J | DemoRecordSwipeRow 已有录音示例，核心缺通用行及删除收尾 |
 | 部分 | [分组展开列表](#分组展开列表分支核对) | `COUIExpandableListView` P·J<br>`COUIExpandableRecyclerView` P·J·L | [ExpandableList](../components/expandable-list.md) 对应 ListView 分支。清理建议页的 RecyclerView 分支仍独立 |
-| 缺 | 字母触摸索引 | `COUITouchSearchView` A·L | Scrollbar 按位置滚动，缺字符索引与选中提示 |
+| 部分 | [字母触摸索引](#字母触摸索引分支核对) | `COUITouchSearchView` A·L | [TouchIndex](../components/touch-index.md) 对应地区选择页的字符索引和主浮标。次级窗口与逐项禁用待补 |
 | 缺 | 弹簧联动网格 | `COUIGridSpringChain` P·J<br>`COUIGridSpringChainItem` P·J<br>`COUIGridSpringChainScrollView` P·J | 现有回弹作用于滚动边界，缺网格子项联动 |
 | 排除 | 前景列表与触控列表 | `COUIForegroundListView` PWA·J·L<br>`COUITouchListView` PWA·J·L<br>`COUITouchRecyclerView` PWA·J·L | 菜单内部宿主与触控动效容器，不作为独立公开入口，见[待核项核销](#待核项核销) |
 
@@ -53,7 +53,7 @@
 | --- | --- | --- | --- |
 | 缺 | 可编辑标签组 | `COUIChipGroup` PW·J·L<br>`COUIChipGroupEditText` PW·J | Chip 和 ChipTabRow 未提供标签编辑容器 |
 | 部分 | 可勾选布局与组 | `CheckableLayout` PWA·J·L<br>`COUICheckableGroup` W | Item 支持选择，缺独立组控件 |
-| 部分 | 单项和多项卡片输入 | `COUICardSingleInputView` PA·J·L<br>`COUICardMultiInputView` PA·J·L | Card 与 TextField 可组合，未提供整组装配 |
+| 部分 | [单项和多项卡片输入](#多行卡片输入分支核对) | `COUICardSingleInputView` PA·J·L<br>`COUICardMultiInputView` PA·J·L | [CardMultiInput](../components/card-multi-input.md) 提供多行卡，单项卡片仍由 Card 与 TextField 组合 |
 | 部分 | 密码显隐控件 | `COUICheckBoxPwd` PWA·J·L | 输入框可放尾部操作，缺密码专用预设 |
 | 缺 | 锁屏密码输入 | `COUILockScreenPwdInputLayout` PA·J<br>`COUILockScreenPwdInputView` PWA·J·L | CodeInput 面向验证码，未覆盖锁屏密码交互 |
 | 部分 | 滚动输入与错误辅助 | `COUIScrolledEditText` PWA·J<br>`COUIErrorEditTextHelper` W | `COUIScrolledEditText` 仅做多行触摸拦截，无错误反馈；`COUIErrorEditTextHelper` 待 W 样本，见[待核项核销](#待核项核销) |
@@ -81,10 +81,10 @@
 
 | 状态 | 组件族 | 原厂类及证据 | 库内对照 |
 | --- | --- | --- | --- |
-| 缺 | 安装和下载进度操作 | `COUIInstallLoadProgress` PWA·J·L<br>`COUILoadProgress` PWA·J | LoadingButton 与进度条分离，缺组合操作控件 |
+| 部分 | [安装和下载进度操作](#安装与下载进度按钮分支核对) | `COUIInstallLoadProgress` PWA·J·L<br>`COUILoadProgress` PWA·J | [LoadProgressButton](../components/load-progress-button.md) 提供大号胶囊分支。小号文本按钮和圆形图标分支待移植 |
 | 部分 | 带提示的复合进度 | `COUICompProgressIndicator` PWA·J·L | LoadingIndicator 缺加载类型与提示文字组合 |
 | 部分 | Lottie 加载视图 | `COUILottieLoadingView` PA·J·L | [LoadingIndicator](../../coui/src/main/java/com/itos/coui/progressbar/LoadingIndicator.kt) 对齐 `coui_rotating_loading.json` 圆环几何与 1267ms 动画；缺 `EffectiveAnimationView` 资源注入与宽高样式入口，见[加载圆环核对](#加载圆环核对) |
-| 缺 | 小圆弧加载环 | `COUILoadingView` PWA·J·L | 18/26dp 底环 + 1000ms 旋转 60–120° 短弧，用于病毒扫描与问卷页；见[加载圆环核对](#加载圆环核对) |
+| 已有入口 | 短弧加载指示器 | `COUILoadingView` PWA·J·L | [ArcLoadingIndicator](../components/arc-loading-indicator.md) 提供两档尺寸与 1 秒旋转短弧，见[加载圆环核对](#加载圆环核对) |
 | 部分 | 空状态动画 | `EmptyStateAnimView` PA·J·L | EmptyState 支持插图，需核对动画装配 |
 | 待核 | 完成状态视图 | `COUICompleteStateView` A | 仅作为候选，需查完成态含义 |
 | 部分 | 通知型和自定义轻提示 | `COUINotificationSnackBar` PWA·J·L<br>`COUICustomSnackBar` PA·J | 已有 Snackbar，缺独立变体入口 |
@@ -159,6 +159,48 @@
 
 [Pager](../components/pager.md) 的松手目标限制在真实页范围内。直接定时调用 `animateToTab` 无法复现首尾占位页、空闲回跳或逐帧模拟拖动。后续验收应分别覆盖单卡展开、普通模式首轮计时、轻触与取消、动画中接触、首尾双向跨页、RTL、跨 600 dp 切换与重新挂载。空数据、单项自动播放和指示器粘连动画仍需结合开启轮播的实际页面验证。
 
+## 字母触摸索引分支核对
+
+A 的 `classes2.dex` 中，`SelectCountryPanelFragment.initView` 加载 `ac_layout_panel_country_select.xml`。地区列表与索引条在同一容器叠放，索引条宽 22 dp，位于逻辑尾侧，离尾侧 7 dp，上下外边距分别为 25 和 42 dp。
+
+| 核对点 | 账号地区面板的生效路径 |
+| --- | --- |
+| 按键来源 | `initViews` 从 `normal_touchsearch_keys` 取首个收藏项、A 到 Z 和末尾井号，逐个标为启用并传入控件。基础样式的首项采用收藏图形。列表加载时索引隐藏，绑定适配器后且搜索未获焦时才允许显示。 |
+| 命中与定位 | `COUITouchSearchView.j` 根据纵坐标查找普通按键或压缩组内字符，并在同一手势内过滤重复字符。控件回调字符，`SelectCountryPanelFragment.onKey` 用字符查 `indexMap`，命中后让相应列表项以顶部偏移 0 定位。无匹配项时保留原位置。 |
+| 浮标窗口 | 主浮标从选中按键的窗口坐标定位，RTL 镜像到索引的另一侧。浮标显示和退出使用独立动画。抬起或取消后，次级窗口未显示时延迟 1 秒安排结束。列表交互与搜索焦点变化另有主动关闭路径。 |
+| 紧凑与无障碍 | 可用高度低于完整按键所需高度时，`r()` 构造压缩组，`f()` 将组内触点映射回真实按键。原厂用虚拟节点为索引条提供分项语义和操作。 |
+
+常规和紧凑布局共享同一真实字符序列。[TouchIndexLayout](../../coui/src/main/java/com/itos/coui/touchindex/TouchIndexLayout.kt) 对照 `g/h/r` 的高度档位和 `f` 的组内分段。处理宿主自定义字符数时，按实际余数分配组内字符，防止点位溢出可用高度。高度低于最小档位时隐藏索引。主浮标采用 48 dp 圆形，沿选中项定位，显示 350 ms、退出 300 ms，退出前等待 1 秒。等尺寸收藏星形和浮标阴影采用平台绘制。原厂的速度感应线性马达和次级名称窗口在此移植中没有对应入口。紧凑跨组命中、RTL 坐标和读屏节点仍需设备验收。
+
+## 安装与下载进度按钮分支核对
+
+P 的 `DustCleanActivity` 加载 `activity_dust_clean.xml`。底部控件继承链为 `MyCOUIInstallLoadProgress` → `COUIInstallLoadProgress` → `COUILoadProgress`。布局选用 `InstallDownloadLarge`，`couiStyle=bigRoundButton` 对应分支 1，明确传入 296 × 44 dp。自绘标签使用 14 sp 的 `sans-serif-medium`，文字缩放分档由控件的字号策略决定。
+
+| 核对点 | 原厂路径与生效条件 |
+| --- | --- |
+| 初始与进度 | `initView` 初始化状态 0、清灰开始文案和上限 10,000。进入播放时控件为状态 1，任务进度观察者更新百分比文字，并将百分数乘以 100 后截取整数交给控件。 |
+| 点击锁定 | `MyCOUIInstallLoadProgress` 在播放期间用 `setCanPerformClick(false)` 拦截状态请求与点击，继承的按压仍可运行。通话期间的可用性另外由 Activity 设置。 |
+| 通用状态 | `COUILoadProgress.performClick` 先切换状态再调用平台点击入口。状态 0、2、3 请求进入 1，状态 1 请求进入 2。Activity 的回调可以根据业务状态回退。 |
+| 填充与文字 | 分支 1 的状态 0、3 用主色铺满。状态 1、2 先画次色，再按可视进度以整数像素裁剪主色层；标签先按主色完整绘制，再在进度裁剪中绘制白色标签。RTL 使用右侧裁剪路径。 |
+| 按压与弹簧 | 大号按下在 200 ms 内将横纵各边缩进到对应尺寸的 5%，字号缩到 92%，HSL 亮度降到 80%。抬手或取消用 340 ms 回弹，边界内抬手才触发点击。两段使用 `(0.3, 0, 0.1, 1)`。进度以 COUI 弹簧的 1 秒响应周期、阻尼比 1 更新，动画中改目标保留速度。 |
+
+[LoadProgressButton](../components/load-progress-button.md) 采用受控状态请求并复用本库弹簧。原厂 `w6.a.b()` 检查厂商系统版本和圆角动画配置。返回 1 时绘制厂商平滑轮廓，其他分支调用 `COUIShapePath`。移植复用库内同一三段贝塞尔轮廓，半径为绘制高度的一半减 0.5 dp。文字按原厂两次宽度检查截断，无中日韩统一表意文字时优先保留整词，省略符为三个点。按压中断、字体缩放、弹簧收尾和 RTL 仍需设备对照。
+
+三份样本的 `coui_preference_load_progress.xml` 都声明小号文本分支。W 另有小圆形样式声明，现有样本未定位两者的实际业务页及动态覆盖；这两个分支与底图型按钮均待核对。
+
+## 多行卡片输入分支核对
+
+P 的 `FalseReportFeedbackActivity` 加载 `activity_false_report_feedback.xml`，其中多行输入卡关闭控件自带的计数器。原厂已确认有以下两层配置：
+
+| 位置 | 生效行为 |
+| --- | --- |
+| `COUICardMultiInputView` 与 `coui_multi_input_card_view.xml` | 基础输入容器高 152 dp，编辑器从控件左右各缩进 32 dp，卡片绘制从两侧各缩进 16 dp。内部 `COUIEditText` 采用 `Widget.COUI.MultiInput`，15 sp、1.1 倍行距、上内边距 13 dp、无底线。构造器和文本观察者 `edittext/a.java` 在空态使用三行省略，有内容时使用五行且关闭省略。 |
+| `FalseReportFeedbackActivity.setupForm` / `updateInputHeight` | Activity 为编辑器安装 `InputFilter.LengthFilter(300)`，刷新外部计数器和提交按钮，并将输入提示设为当前主题次要标签色。Activity 改写容器高，按五个文本行高、上传说明高度与图片区域额外留白计算，上传区域有图时的留白为 134 dp，无图时为 55 dp。 |
+| `COUICardMultiInputView.l` / `c.afterTextChanged` | 独立计数器仅在宿主启用且上限大于 0 时挂入。该分支按 UTF-16 长度计数，在达到上限时启动 250 ms 计数颜色过渡，并计划在 1 秒后恢复。误报页走自己的计数与过滤路径。 |
+| `COUICardMultiInputView.onInterceptTouchEvent` | 文本行高总和超过内容区高度、按下点处于输入区时，调用 `requestDisallowInterceptTouchEvent(true)`。需用长文验证与父滚动的交接。 |
+
+[CardMultiInput](../components/card-multi-input.md) 复用 [Card](../components/card.md) 轮廓和 [TextField](../components/text-field.md) 的输入配色，用平台编辑器保留原厂的固定视口、行距乘数、选区与输入法行为。计数变化使用平台 `ArgbEvaluator`，底部预留量取实际测量的计数高度。原厂形状另有系统扩展分支，移植使用库内平滑圆角；文本截断保护 UTF-16 代理对，卡片留白在完成点击时聚焦。上传区、外部计数、提交状态和页面高度覆盖由宿主配置。长文触摸交接、RTL、读屏和输入法仍待设备对照。
+
 ## 旋转视图分支核对
 
 `com.coui.appcompat.rotateview.COUIRotateView` 继承 `AppCompatImageView`，由 `supportRotateType` 决定两条互不相同的分支，不能凭类名把它等同于箭头形变。
@@ -216,7 +258,10 @@
 对照 P 样本 `COUILoadingView.java`、`COUILottieLoadingView.smali`、`aapt2 dump resources` 与 APK 内 Lottie JSON，以及 [LoadingIndicator](../../coui/src/main/java/com/itos/coui/progressbar/LoadingIndicator.kt)：
 
 - **Lottie 加载视图（动画 1:1，入口部分）**：`assets/coui_lottie_loading_large.json` 与 `assets/coui_rotating_loading.json` MD5 均为 `CB-1B-55-13-6D-B8-AC-2E-9E-D6-E5-2D-58-3F-6C-A2`；`fr=60`、`ip=0`、`op=76`（1267ms）、画布 `84×84`，椭圆 `26×26` 经组缩放 `300%` 得直径 `78/84`，描边 `2×300%=6/84`，`st.o=85`；Trim Paths 起点 `24→86→24`（贝塞尔 `.167,.167,.833,.833` 与 `.167,.167,.833,0`），偏移 `-90→-41→270`，图层旋转 `90→450`。`coui_lottie_loading_small.json` 画布 `53×53`（`loading_xia`），其余参数一致，对应样式尺寸 16dp / 26dp；`LoadingIndicator` 以 `minDimension` 归一化，传入 `Modifier.size(16.dp)` / `26.dp` 即可覆盖两档。`COUILottieLoadingView` 另提供 `couiLottieLoadingJsonName` 资源注入与 `EffectiveAnimationView` 包装，当前公开 API 不开放。
-- **独立缺口 `COUILoadingView`**：非 Lottie 实现，`onDraw` 先按 `coui_loading_view_default_length=18dp` 画底环，再以 `SystemClock.uptimeMillis() % 1000` 得 `s = 360 * s / 1000`、旋转 `-90°` 后 `drawArc(rectF, s - 30, (2 - |180 - s| / 180) * 60, false, h)`，即 1000ms 周期、弧长 60°–120° 的短弧；描边按 `couiLoadingViewType` 取 `coui_circle_loading_strokewidth=2.67dp`（0）、`medium=2.67dp`（1）、`large=3.33dp`（2），默认尺寸 18dp（large 26dp），默认色 `coui_loading_view_default_color=#ff3de092`、底环 `coui_loading_view_backgroud_circle__default_color=#ffd0f2e2`，`ValueAnimator(480ms)` 仅驱动失效重绘。P 样本 `LoadingFragment`（病毒扫描）与 `QuestionnaireActivity` 实际引用；`LoadingIndicator` 的 Trim Paths 长弧形态不同，故单列一项缺口。
+- **短弧绘制**：P 的 `classes3.dex` 与 JADX 的 `COUILoadingView.onDraw` 均先画底环，再以 `SystemClock.uptimeMillis() % 1000` 换算相位 `s`。画布旋转 −90° 后，绘制从 `s - 30°` 开始、扫过 `(2 - |180 - s| / 180) × 60°` 的圆头描边。480 ms 无限循环的动画器只触发重绘。P 的默认小号尺寸为 18 dp，描边为 2.669983 dp。W 的大号样式显式绑定 26 dp 和 large 类型，P 与 W 的 large 描边资源均为 3.3299866 dp。宽高和描边分别在资源读取时取整。
+- **页面与样式**：P 的病毒扫描页由导航图进入 `LoadingFragment`。它加载 `vd_fragment_loading.xml`，进入时显示加载环和文字，加载完成后切换结果页。布局请求 `?couiLoadingViewLargeStyle`，本地 P 资源表缺少该映射，无法确认设备上的实际尺寸和描边档位。P 基础控件样式使用 `couiColorPrimary` 和 `couiColorSecondary`。扫描 Activity 的 `BaseTheme` 日间对应 `#FF00BD13` / `#2600BD13`，夜间对应 `#FF24B232` / `#4024B232`。
+- **天气问卷**：W 的 `classes4.dex` 确认问卷 Activity 加载 `questionnaire_activity.xml`，并把 `loading_view` 绑定为加载环。传入地址含 `skill` 时，Activity 在加载网页前将它设为 `GONE`。布局覆盖描边类型为 large，宽高从基础样式分别读取 18 dp。在 `classes.dex` 中，`onMeasure` 直接采用这两个宽高字段，`onDraw` 经 `drawBackgroundCircle` 画底环，再按相同相位公式画弧。Demo 增设 18 dp 外径的大号描边，可独立验收这一组合。
+- **移植边界**：[ArcLoadingIndicator](../../coui/src/main/java/com/itos/coui/progressbar/ArcLoadingIndicator.kt) 保留绘制顺序、取整、相位和重绘时钟。两档组合依据 P 的默认样式和 W 的大号尺寸样式。默认颜色由库主题适配，宿主可覆盖弧色和底环。矩形约束下按短边居中。Compose 以不定进度语义公开状态，原厂将本地化的加载描述放在虚拟无障碍节点中。尚未进行原厂窗口与 Demo 的逐帧对照。
 
 ## 圆形进度条核对
 
@@ -245,11 +290,11 @@
 | `COUINumberPicker`、`COUICalendarPicker` | [选择器](../components/pickers.md) 已公开。时间、日期和倒计时见 [Demo 组合](../../demo/src/main/java/com/itos/coui/demo/DemoWheelPresets.kt)，现有契约由宿主装配。 |
 | `COUISeekBar`、`COUISectionSeekBar`、`COUIIntentSeekBar` | 对应[滑块](../components/slider.md)和[播放进度](../components/progress-bar.md)，不因类名不同重复计缺。 |
 | `COUIBottomSheetBehavior` | [BottomSheet](../components/bottom-sheet.md) 已覆盖展开和隐藏，尚无半展开停靠。 |
-| `COUIHintRedDot`、`COUILoadingView`、`COUIEmptyStateView` | 已有 [Badge](../components/badge.md)、[LoadingIndicator](../components/loading-indicator.md)、[EmptyState](../components/empty-state.md)。 |
+| `COUIHintRedDot`、`COUIEmptyStateView` | 已有 [Badge](../components/badge.md)、[EmptyState](../components/empty-state.md)。 |
 | `COUIRotateView` | [ExpandArrow](../components/expand-arrow.md) 覆盖矢量形变分支；整视图旋转分支见[旋转视图分支核对](#旋转视图分支核对)。 |
 | `COUIButton`、`COUIButtonLayout` | [Button](../../coui/src/main/java/com/itos/coui/button/Button.kt) 对齐静态尺寸、三档配色与触摸形变；按钮排布容器由宿主布局装配，见[按钮与圆角图片核对](#按钮与圆角图片核对)。 |
 | `COUIRoundImageView` | [RoundImage](../../coui/src/main/java/com/itos/coui/image/RoundImage.kt) 对齐圆形与圆角矩形裁切及外圈描边；阴影合成类型见[按钮与圆角图片核对](#按钮与圆角图片核对)。 |
-| `COUILottieLoadingView`、`COUILoadingView` | [LoadingIndicator](../../coui/src/main/java/com/itos/coui/progressbar/LoadingIndicator.kt) 对齐 Lottie 圆环动画；1000ms 短弧加载环为独立缺口，见[加载圆环核对](#加载圆环核对)。 |
+| `COUILottieLoadingView`、`COUILoadingView` | 分别对应 [LoadingIndicator](../components/loading-indicator.md) 和 [ArcLoadingIndicator](../components/arc-loading-indicator.md)，见[加载圆环核对](#加载圆环核对)。 |
 | `COUICircularProgressBar`、`COUICircularProgressDrawable` | [CircularProgressBar](../../coui/src/main/java/com/itos/coui/progressbar/CircularProgressBar.kt) 对齐绘制、弹簧、P 样本 40/30dp 档位与三种类型；暂停/错误图标差异见[圆形进度条核对](#圆形进度条核对)。 |
 
 ## 附录一 · 布局定位

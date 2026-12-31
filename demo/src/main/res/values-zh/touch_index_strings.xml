@@ -1,0 +1,7 @@
+<resources>
+    <string name="touch_index_title">字母索引</string>
+    <string name="intro_touch_index">点按或拖动索引可跳转分组。切到紧凑布局可在点位中选择字符。</string>
+    <string name="touch_index_compact">紧凑索引</string>
+    <string name="touch_index_favorites">收藏</string>
+    <string name="touch_index_entry">%1$s · 第 %2$d 项</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="touch_index_title">Letter index</string>
+    <string name="intro_touch_index">Tap or drag on the index to jump to a section. Use the compact layout to try the grouped dots.</string>
+    <string name="touch_index_compact">Compact index</string>
+    <string name="touch_index_favorites">Favorites</string>
+    <string name="touch_index_entry">%1$s · Item %2$d</string>
+</resources>

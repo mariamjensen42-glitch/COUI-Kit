@@ -1,0 +1,9 @@
+<resources>
+    <string name="card_multi_input_title">多行输入卡</string>
+    <string name="intro_card_multi_input">在卡片中输入或粘贴文字，试着滚动长文并达到字数上限。</string>
+    <string name="card_multi_input_hint">写一条便签</string>
+    <string name="card_multi_input_sample_line">一段用于滚动示例的文字</string>
+    <string name="card_multi_input_fill">填入多行示例</string>
+    <string name="card_multi_input_clear">清空文字</string>
+    <string name="card_multi_input_counter">限制为 300 并显示计数</string>
+</resources>

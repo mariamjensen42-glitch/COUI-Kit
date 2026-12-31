@@ -37,7 +37,7 @@ fun SyncItem(syncing: Boolean, status: String) {
 }
 ~~~
 
-需要居中窗口、遮罩和单行提示时，使用[加载弹窗](dialog.md#显示加载弹窗)。它复用同一动画并将圆环设为 36 dp。已知任务完成百分比时可用[圆形进度条](circular-progress-bar.md)，播放位置和缓冲比例可用[进度条](progress-bar.md)展示。
+需要居中窗口、遮罩和单行提示时，使用[加载弹窗](dialog.md#显示加载弹窗)。它复用同一动画并将圆环设为 36 dp。需要带底环的旋转短弧时，使用[短弧加载指示器](arc-loading-indicator.md)。已知任务完成百分比时可用[圆形进度条](circular-progress-bar.md)，播放位置和缓冲比例可用[进度条](progress-bar.md)展示。
 
 ## 源码与示例
 

@@ -15,4 +15,10 @@
     <string name="loading_indicator_synced">Notes synced</string>
     <string name="loading_indicator_simulate">Simulate syncing</string>
     <string name="loading_indicator_size">Indicator size</string>
+    <string name="arc_loading_indicator_title">Arc loading indicator</string>
+    <string name="intro_arc_loading_indicator">Compare the ring sizes and stroke widths, then toggle loading.</string>
+    <string name="arc_loading_indicator_small">Small · 18 dp</string>
+    <string name="arc_loading_indicator_large">Large · 26 dp</string>
+    <string name="arc_loading_indicator_compact_thick">Thick stroke · 18 dp</string>
+    <string name="arc_loading_indicator_show">Show loading</string>
 </resources>

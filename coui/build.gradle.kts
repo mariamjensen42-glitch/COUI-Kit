@@ -107,5 +107,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.dynamicanimation)
+    implementation(libs.androidx.viewpager2)
+    implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.core.ktx)
 }

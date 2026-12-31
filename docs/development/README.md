@@ -6,6 +6,8 @@
 
 | 任务 | 参考 |
 | --- | --- |
+| 确认产品目标、范围、需求生命周期与验收口径 | [产品需求文档（PRD）](product-requirements.md) |
+| 查找尚未移植的原厂组件与样本类名 | [原厂 COUI 组件缺口清单](original-component-gaps.md) |
 | 新增组件、修复行为、判断是否复用基础效果 | [开发流程](workflow.md) |
 | 确认模块职责、状态归属和 Demo 边界 | [架构](architecture.md) |
 | 设计公开接口或调整现有调用 | [API 设计](api-design.md) · [代码规范](coding-style.md) |

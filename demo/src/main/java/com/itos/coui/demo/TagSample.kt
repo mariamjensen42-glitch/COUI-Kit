@@ -56,7 +56,7 @@ internal fun TagSample() {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Tag(text = stringResource(R.string.tag_new), leadingIcon = leading, colors = colors,
+            Tag(text = stringResource(R.string.tag_new), modifier = Modifier.width(56.dp), leadingIcon = leading, colors = colors,
                 shape = shape, strokeWidth = if (outlined) 1.dp else 0.dp)
             Tag(text = stringResource(R.string.tag_beta), trailingIcon = trailing, colors = colors,
                 shape = shape, strokeWidth = if (outlined) 1.dp else 0.dp)

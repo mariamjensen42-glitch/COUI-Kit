@@ -29,3 +29,5 @@ fun SmsCode(
 - `remainingSeconds` 取非负整数。正数时隐藏请求按钮，每逢十秒倍数发送无障碍播报。归零后按 `requestEnabled` 恢复操作。宿主负责计时，建议根据截止时间计算剩余秒数。
 - `placeholder` 和 `requestText` 均须非空白。可用 `autoFocus` 设置初始焦点，用 `onKeyboardAction` 接收键盘完成操作。
 - 对应帐号 EXP_10.01.002 的短信登录页，采用平滑圆角开启且厂商系统版本号大于 37 的分支。输入区不显示计数和清除图标。颜色取自 COUI-Kit 主题。
+
+[组件源码](../../coui/src/main/java/com/itos/coui/textfield/CodeInput.kt) · [Demo 示例](../../demo/src/main/java/com/itos/coui/demo/DemoCodeInput.kt)

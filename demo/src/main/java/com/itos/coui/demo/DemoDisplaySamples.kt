@@ -2,6 +2,7 @@ package com.itos.coui.demo
 
 import android.text.format.Formatter
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -44,6 +45,8 @@ import com.itos.coui.image.RoundImage
 import com.itos.coui.layout.Divider
 import com.itos.coui.layout.Group
 import com.itos.coui.progressbar.CircularProgressBar
+import com.itos.coui.progressbar.CouiCircularProgressBarSize
+import com.itos.coui.progressbar.CouiCircularProgressBarType
 import com.itos.coui.progressbar.HorizontalProgressBar
 import com.itos.coui.sheet.BottomSheet
 import com.itos.coui.sheet.SheetDragHandle
@@ -53,7 +56,7 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun HorizontalProgressSample() {
-    var percent by rememberSaveable { mutableIntStateOf(0) }
+    var percent by rememberSaveable { mutableIntStateOf(40) }
     var rtl by rememberSaveable { mutableStateOf(false) }
     Group {
         Box(Modifier.fillMaxWidth().height(80.dp), contentAlignment = Alignment.Center) {
@@ -86,11 +89,15 @@ internal fun CircularProgressSample() {
     var percent by rememberSaveable { mutableIntStateOf(65) }
     var animated by rememberSaveable { mutableStateOf(true) }
     var green by rememberSaveable { mutableStateOf(false) }
+    var medium by rememberSaveable { mutableStateOf(false) }
+    var followTheme by rememberSaveable { mutableStateOf(false) }
     Group {
         Box(Modifier.fillMaxWidth().height(148.dp), contentAlignment = Alignment.Center) {
             CircularProgressBar(
                 progress = percent,
                 animated = animated,
+                size = if (medium) CouiCircularProgressBarSize.Medium else CouiCircularProgressBarSize.Large,
+                type = if (followTheme) CouiCircularProgressBarType.FollowTheme else CouiCircularProgressBarType.Default,
                 color = if (green) Color(0xFF52D675) else CouiTheme.colorScheme.controlAccent,
             )
         }
@@ -111,6 +118,12 @@ internal fun CircularProgressSample() {
         Divider()
         DemoSwitchPreference(title = stringResource(R.string.circular_progress_green),
             checked = green, onCheckedChange = { green = it })
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.circular_progress_compact),
+            checked = medium, onCheckedChange = { medium = it })
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.circular_progress_follow_theme),
+            checked = followTheme, onCheckedChange = { followTheme = it })
     }
 }
 
@@ -118,15 +131,17 @@ internal fun CircularProgressSample() {
 internal fun RoundImageSample() {
     val image = ImageBitmap.imageResource(R.drawable.about_hero_last_frame)
     var radius by rememberSaveable { mutableIntStateOf(16) }
+    var bordered by rememberSaveable { mutableStateOf(false) }
     Group(title = stringResource(R.string.round_image_compare)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(20.dp),
             horizontalArrangement = Arrangement.spacedBy(20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RoundImage(Modifier.size(72.dp), bitmap = image, contentDescription = null)
+            RoundImage(Modifier.size(72.dp), bitmap = image, contentDescription = null,
+                hasBorder = bordered)
             RoundImage(Modifier.weight(1f).height(96.dp), bitmap = image, contentDescription = null,
-                cornerRadius = radius.dp)
+                cornerRadius = radius.dp, hasBorder = bordered)
         }
         Divider()
         DemoSliderPreference(
@@ -137,6 +152,12 @@ internal fun RoundImageSample() {
             valueRange = 0f..40f,
             steps = 39,
             showTickMarks = false,
+        )
+        Divider()
+        DemoSwitchPreference(
+            title = stringResource(R.string.round_image_border),
+            checked = bordered,
+            onCheckedChange = { bordered = it },
         )
     }
 }
@@ -267,7 +288,9 @@ internal fun IconButtonSample() {
 internal fun ShadowCardSample() {
     var shadow by rememberSaveable { mutableIntStateOf(20) }
     var cover by rememberSaveable { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth().padding(vertical = 40.dp), contentAlignment = Alignment.Center) {
+    // 深色主题的页面是纯黑色，使用主题表面色衬托黑色投影。
+    Box(Modifier.fillMaxWidth().background(CouiTheme.colorScheme.surface).padding(vertical = 40.dp),
+        contentAlignment = Alignment.Center) {
         ShadowCard(Modifier.size(156.dp), shadowSize = shadow.dp) {
             if (cover) {
                 Image(bitmap = ImageBitmap.imageResource(R.drawable.about_hero_last_frame),

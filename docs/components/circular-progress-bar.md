@@ -22,7 +22,29 @@ CircularProgressBar(
 
 ## 尺寸和配色
 
-默认外框为 70 dp，包含圆环四周的留白。圆环按短边居中，描边固定为 3 dp。尺寸不足以容纳留白和描边时不绘制。默认进度色和轨道色分别取主题的 `controlAccent` 和 `outlineVariant`，可用 `color`、`trackColor` 覆盖。
+`size` 对应原厂 `couiCircularProgressBarSize` 两档，默认 `CouiCircularProgressBarSize.Large`：
+
+| 档位 | 外框 | 内容宽高 | 描边 | 圆环外径 | 半径 |
+| --- | --- | --- | --- | --- | --- |
+| `Large` | 48 dp | 40 dp | 5 dp | 32 dp | 13.5 dp |
+| `Medium` | 38 dp | 30 dp | 3 dp | 22 dp | 9.5 dp |
+
+圆环按短边居中等比收缩，保留原厂两重 4 dp 留白（外框四周 4 dp 加内容框四周 4 dp），尺寸不足以容纳留白和描边时不绘制。`modifier` 可覆盖外框尺寸。
+
+~~~kotlin
+CircularProgressBar(
+    progress = percent,
+    size = CouiCircularProgressBarSize.Medium,
+)
+~~~
+
+`type` 对应原厂 `couiCircularProgressBarType`：
+
+- `CouiCircularProgressBarType.Default`：轨道直接使用 `trackColor`。
+- `CouiCircularProgressBarType.OnImage`：图片上的样式，轨道叠加高斯半径 4 dp、纵向偏移 2 dp、色值 `#19000000` 的阴影。
+- `CouiCircularProgressBarType.FollowTheme`：轨道色按 89/255 的 alpha 叠加。
+
+默认进度色和轨道色分别取主题的 `controlAccent` 和 `outlineVariant`，可用 `color`、`trackColor` 覆盖。原厂暂停和错误图标需要额外状态驱动，未包含在此接口中。
 
 组件只展示进度，暂停、继续和取消操作由宿主处理。需要拖动跳转播放位置时使用[进度条](progress-bar.md)。
 

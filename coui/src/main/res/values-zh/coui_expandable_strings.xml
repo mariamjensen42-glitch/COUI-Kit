@@ -1,0 +1,4 @@
+<resources>
+    <string name="coui_group_open">已展开</string>
+    <string name="coui_group_closed">已收起</string>
+</resources>

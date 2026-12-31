@@ -6,10 +6,13 @@
     <string name="intro_circular_progress">Show completion as a percentage with an animated ring.</string>
     <string name="circular_progress_animate">Animate progress changes</string>
     <string name="circular_progress_green">Use Phone Manager green</string>
+    <string name="circular_progress_compact">Compact size (medium)</string>
+    <string name="circular_progress_follow_theme">Follow theme track</string>
     <string name="round_image_title">Rounded image</string>
     <string name="intro_round_image">Center crop a bitmap into a circle or rounded rectangle.</string>
     <string name="round_image_compare">Circle and rounded rectangle</string>
     <string name="round_image_radius">Rectangle corner radius</string>
+    <string name="round_image_border">Show outline</string>
     <string name="expand_arrow_title">Expand arrow</string>
     <string name="intro_expand_arrow">Tap a row to show or hide details and change the arrow direction.</string>
     <string name="expand_arrow_open">Expanded</string>
@@ -101,8 +104,24 @@
     <string name="tab_row_rtl">Right to left</string>
     <string name="tab_row_last">Switch to the last tab</string>
     <string name="pager_title">Pager</string>
+    <string name="banner_title">Banner</string>
+    <string name="intro_banner">Swipe between cards. Touch and hold to pause the timer, then release to restart it.</string>
+    <string name="banner_single">Single card</string>
+    <string name="banner_single_hint">One card in the expanded list. Auto advance and indicators are off.</string>
+    <string name="banner_auto">Auto advance</string>
+    <string name="banner_expand">Expand into a horizontal list</string>
+    <string name="banner_preview">Show adjacent cards</string>
+    <string name="banner_wide">At 600 dp or wider, swipe through the horizontal list manually.</string>
+    <string name="banner_list_hint">Swipe through the expanded list. Auto advance and indicators are off.</string>
+    <string-array name="banner_scenes">
+        <item>Morning mist</item>
+        <item>Forest</item>
+        <item>Sunset</item>
+        <item>Moonlight</item>
+    </string-array>
     <string name="intro_pager">Swipe the color cards or use the controls to change pages.</string>
     <string name="pager_position">Page %1$d of %2$d</string>
+    <string name="pager_edge_haptics">Vibrate at page boundaries</string>
     <string name="pager_swipe">Swipe to turn pages</string>
     <string name="pager_rtl">Right to left</string>
     <string name="pager_first">Go to first page</string>

@@ -36,3 +36,7 @@ fun Gallery(titles: List<String>, content: @Composable (Int) -> Unit) {
 - `userScrollEnabled = false` 关闭手势和无障碍翻页，程序跳页仍可用。此时应提供可点击的翻页操作。
 
 对齐手机管家 17.3.13 应用清理页的 `COUIViewPager2` 默认吸附分支和 `COUITabLayoutMediator` 点击分支，每侧额外布局一页。页面组合、焦点和无障碍由 Compose Foundation 管理。
+
+在 [Demo](../../demo/src/main/java/com/itos/coui/demo/DemoPager.kt) 中，先在首页向外拖动，再切换「翻到边界时振动」重复操作。开关仅控制触觉请求，越界回弹仍保留。关闭手势后可用首末页按钮检查跨四页切换，再打开从右向左布局检查滑动方向。实际振动取决于设备和系统设置。
+
+[组件源码](../../coui/src/main/java/com/itos/coui/pager/Pager.kt)

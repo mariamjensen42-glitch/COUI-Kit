@@ -37,6 +37,7 @@ private val swatches = listOf(
 
 @Composable
 internal fun PagerSample() {
+    var haptics by rememberSaveable { mutableStateOf(true) }
     var swipe by rememberSaveable { mutableStateOf(true) }
     var rtl by rememberSaveable { mutableStateOf(false) }
     val state = rememberPagerState { swatches.size }
@@ -45,7 +46,8 @@ internal fun PagerSample() {
     val current = state.targetPage
     CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
         Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(184.dp)) {
-            Pager(state = state, modifier = Modifier.fillMaxSize(), userScrollEnabled = swipe) { page ->
+            Pager(state = state, modifier = Modifier.fillMaxSize(), userScrollEnabled = swipe,
+                hapticFeedbackEnabled = haptics) { page ->
                 val gradient = Brush.linearGradient(listOf(swatches[page], Color(0xFF141A26)))
                 Box(Modifier.fillMaxSize().background(gradient), contentAlignment = Alignment.Center) {
                     Text(text = stringResource(R.string.pager_position, page + 1, state.pageCount),
@@ -57,6 +59,9 @@ internal fun PagerSample() {
     Group(footer = stringResource(R.string.intro_pager)) {
         DemoSwitchPreference(title = stringResource(R.string.pager_swipe),
             checked = swipe, onCheckedChange = { swipe = it })
+        Divider()
+        DemoSwitchPreference(title = stringResource(R.string.pager_edge_haptics),
+            checked = haptics, onCheckedChange = { haptics = it })
         Divider()
         DemoSwitchPreference(title = stringResource(R.string.pager_rtl),
             checked = rtl, onCheckedChange = { rtl = it })

@@ -26,3 +26,5 @@ fun SubmitAction(
 - 默认宽度为 296 dp，受父容器约束，可用 `Modifier.width` 覆盖。按钮使用主题主色，加载时取 `colors` 的禁用配色。
 - 浅色页面上的默认禁用文字对比度较低。需要突出加载文案时，可用 `CouiLoadingButtonDefaults.colors().copy(disabledContent = …)` 指定文字颜色。
 - 退出加载后恢复当前 `text` 和 `enabled`。组件不启动业务任务，也不设超时。保留加载状态重新进入页面时，动画从头开始。
+
+[组件源码](../../coui/src/main/java/com/itos/coui/button/LoadingButton.kt) · [Demo 示例](../../demo/src/main/java/com/itos/coui/demo/DemoDisplaySamples.kt)

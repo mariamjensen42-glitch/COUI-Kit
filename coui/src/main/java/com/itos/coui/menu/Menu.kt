@@ -86,6 +86,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import com.itos.coui.checkbox.Checkbox
+import com.itos.coui.effect.couiStateMask
 import com.itos.coui.effect.CouiStateProgress
 import com.itos.coui.effect.SpotlightDiagnostic
 import com.itos.coui.icon.Icon
@@ -708,7 +709,7 @@ private fun <T> CouiMenuRow(
                 Modifier
             }
         )
-        .then(couiMenuItemMask(clickInteractionSource, item.enabled && onClick != null, sharedMaskVisible,
+        .then(couiStateMask(clickInteractionSource, item.enabled && onClick != null, sharedMaskVisible,
             dark = LocalCouiMenuStyle.current.isDark))
         .then(
             if (item.checked != null) {

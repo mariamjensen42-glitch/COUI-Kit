@@ -2,12 +2,12 @@ package com.itos.coui.stepper
 
 import android.graphics.Paint
 import android.graphics.Typeface
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,15 +16,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -36,9 +42,16 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.itos.coui.R
+import com.itos.coui.effect.couiStateMask
+import com.itos.coui.input.isCouiTouchCancelled
+import com.itos.coui.motion.couiPressMotion
+import com.itos.coui.motion.rememberCouiPressMotion
 import com.itos.coui.text.couiTextStyle
 import com.itos.coui.theme.CouiTheme
 import kotlin.math.roundToInt
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * 原厂数值步进器：左右各一个 32dp 圆形按钮，中间为 18sp 数值。
@@ -76,7 +89,7 @@ fun Stepper(
         val widthPx = paint.measureText(widest.toString().repeat(digits)).roundToInt()
         with(density) { widthPx.toDp() }
     }
-    val textStyle = remember(density, primary) {
+    val textStyle = remember(density, primary, divider, enabled) {
         val pixels = with(density) { 18.sp.toPx() }
         // COUIStepperViewTextDefStyle 只覆盖字号、颜色和字族，行距保持 TextView 默认。
         couiTextStyle(Typeface.create("sans-serif-medium", Typeface.NORMAL), 500, pixels, 1f,
@@ -88,15 +101,17 @@ fun Stepper(
         val next = (current + delta).coerceIn(minimum, maximum)
         if (next != current) onValueChange(next)
     }
+    val canDecrease = enabled && current > minimum
+    val canIncrease = enabled && current < maximum
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        StepperButton(decrease = true, enabled = enabled && current > minimum,
-            container = container, tint = if (enabled) primary else divider, dark = dark,
+        StepperButton(decrease = true, enabled = canDecrease,
+            container = container, tint = if (canDecrease) primary else divider, dark = dark,
             description = stringResource(R.string.coui_stepper_decrease)) { step(-unit) }
         Spacer(Modifier.width(12.dp))
         BasicText(current.toString(), Modifier.width(indicatorWidth), style = textStyle)
         Spacer(Modifier.width(12.dp))
-        StepperButton(decrease = false, enabled = enabled && current < maximum,
-            container = container, tint = if (enabled) primary else divider, dark = dark,
+        StepperButton(decrease = false, enabled = canIncrease,
+            container = container, tint = if (canIncrease) primary else divider, dark = dark,
             description = stringResource(R.string.coui_stepper_increase)) { step(unit) }
     }
 }
@@ -112,22 +127,86 @@ private fun StepperButton(
     onClick: () -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val feedback by animateFloatAsState(if (pressed && enabled) 1f else 0f, tween(120), label = "stepperPress")
-    Box(Modifier.size(32.dp).semantics { contentDescription = description }.clip(CircleShape)
+    val press = rememberCouiPressMotion()
+    val step = rememberUpdatedState(onClick)
+    Box(Modifier.size(32.dp).semantics { contentDescription = description }
+        .couiPressMotion(press, enabled, cancelOnConsumedMove = true)
+        .graphicsLayer {
+            scaleX = press.scale.value
+            scaleY = press.scale.value
+        }
+        .clip(CircleShape)
         .background(container)
+        .then(couiStateMask(source, enabled, sharedMaskVisible = false, dark = dark))
         .clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
-        .drawBehind {
-            // ?couiColorPress：日间 #1F000000，夜间 #33FFFFFF。
-            if (feedback > 0f) drawCircle(if (dark) Color(0x33FFFFFF) else Color(0x1F000000), alpha = feedback)
-            val scale = size.minDimension / 32f
-            val start = Offset(9.2f * scale, 16f * scale)
-            val end = Offset(22.8f * scale, 16f * scale)
-            val strokeWidth = 1.6f * scale
-            drawLine(tint, start, end, strokeWidth = strokeWidth, cap = StrokeCap.Round)
-            if (!decrease) {
-                drawLine(tint, Offset(16f * scale, 9.2f * scale), Offset(16f * scale, 22.8f * scale),
-                    strokeWidth = strokeWidth, cap = StrokeCap.Round)
+        // 内层先处理指针，外层 clickable 保留键盘和无障碍单步操作。
+        .pointerInput(source, enabled) {
+            if (enabled) coroutineScope {
+                val scope = this
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    down.consume()
+                    val interaction = PressInteraction.Press(down.position)
+                    source.tryEmit(interaction)
+                    var repeated = false
+                    var released = false
+                    val repeat = scope.launch {
+                        delay(viewConfiguration.longPressTimeoutMillis)
+                        repeated = true
+                        while (true) {
+                            step.value()
+                            delay(100L)
+                        }
+                    }
+                    try {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Main)
+                            val change = event.changes.singleOrNull { it.id == down.id } ?: break
+                            if (event.isCouiTouchCancelled() || change.isConsumed || event.changes.size != 1) break
+                            if (!change.pressed) {
+                                change.consume()
+                                released = true
+                                if (!repeated) step.value()
+                                break
+                            }
+                            if (!repeated && (change.position - down.position).getDistance() > viewConfiguration.touchSlop) break
+                            if (awaitPointerEvent(PointerEventPass.Final).changes.any { it.isConsumed }) break
+                        }
+                    } finally {
+                        repeat.cancel()
+                        source.tryEmit(if (released) PressInteraction.Release(interaction)
+                            else PressInteraction.Cancel(interaction))
+                    }
+                }
+            }
+        }
+        .drawWithCache {
+            // 加号是单条闭合路径，避免半透明禁用色在交点叠加。
+            val plus = if (decrease) null else Path().apply {
+                fillType = PathFillType.EvenOdd
+                moveTo(16.799f, 9.2f)
+                cubicTo(16.799f, 8.758f, 16.44f, 8.4f, 15.998f, 8.4f)
+                cubicTo(15.557f, 8.4f, 15.198f, 8.758f, 15.198f, 9.2f)
+                lineTo(15.198f, 15.2f)
+                lineTo(9.198f, 15.2f)
+                cubicTo(8.757f, 15.2f, 8.398f, 15.558f, 8.398f, 16f)
+                cubicTo(8.398f, 16.442f, 8.757f, 16.8f, 9.198f, 16.8f)
+                lineTo(15.198f, 16.8f)
+                lineTo(15.198f, 22.8f)
+                cubicTo(15.198f, 23.242f, 15.557f, 23.6f, 15.998f, 23.6f)
+                cubicTo(16.44f, 23.6f, 16.799f, 23.242f, 16.799f, 22.8f)
+                lineTo(16.799f, 16.8f)
+                lineTo(22.798f, 16.8f)
+                cubicTo(23.24f, 16.8f, 23.598f, 16.442f, 23.598f, 16f)
+                cubicTo(23.598f, 15.558f, 23.24f, 15.2f, 22.798f, 15.2f)
+                lineTo(16.799f, 15.2f)
+                close()
+            }
+            onDrawBehind {
+                scale(size.minDimension / 32f, pivot = Offset.Zero) {
+                    if (plus != null) drawPath(plus, tint)
+                    else drawLine(tint, Offset(9.199f, 16f), Offset(22.799f, 16f), 1.6f, StrokeCap.Round)
+                }
             }
         })
 }

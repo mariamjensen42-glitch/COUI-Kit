@@ -6,10 +6,13 @@
     <string name="intro_circular_progress">用圆环显示任务完成百分比，支持进度跟随动画。</string>
     <string name="circular_progress_animate">进度跟随动画</string>
     <string name="circular_progress_green">使用手机管家绿色</string>
+    <string name="circular_progress_compact">紧凑尺寸（中号）</string>
+    <string name="circular_progress_follow_theme">轨道跟随主题</string>
     <string name="round_image_title">圆角图片</string>
     <string name="intro_round_image">将位图居中裁切为圆形或圆角矩形。</string>
     <string name="round_image_compare">圆形与圆角矩形</string>
     <string name="round_image_radius">矩形圆角半径</string>
+    <string name="round_image_border">显示外圈描边</string>
     <string name="expand_arrow_title">展开箭头</string>
     <string name="intro_expand_arrow">点击列表行展开或收起详情，箭头跟随状态切换方向。</string>
     <string name="expand_arrow_open">已展开</string>
@@ -101,8 +104,24 @@
     <string name="tab_row_rtl">从右向左布局</string>
     <string name="tab_row_last">切到最后一项</string>
     <string name="pager_title">分页器</string>
+    <string name="banner_title">自动轮播</string>
+    <string name="intro_banner">左右滑动切换卡片。按住暂停计时，松开后重新计时。</string>
+    <string name="banner_single">单卡展示</string>
+    <string name="banner_single_hint">展开列表只显示一张卡片，不自动翻页，也不显示指示器。</string>
+    <string name="banner_auto">自动翻页</string>
+    <string name="banner_expand">展开为横向列表</string>
+    <string name="banner_preview">露出相邻卡片</string>
+    <string name="banner_wide">屏幕宽度达到 600 dp 时自动使用横向列表，支持手动滑动。</string>
+    <string name="banner_list_hint">展开模式下可左右滑动浏览，自动翻页和指示器已关闭。</string>
+    <string-array name="banner_scenes">
+        <item>晨雾</item>
+        <item>林海</item>
+        <item>落日</item>
+        <item>月夜</item>
+    </string-array>
     <string name="intro_pager">左右滑动色卡，或用下方的操作切换页面。</string>
     <string name="pager_position">第 %1$d 页，共 %2$d 页</string>
+    <string name="pager_edge_haptics">翻到边界时振动</string>
     <string name="pager_swipe">允许手势翻页</string>
     <string name="pager_rtl">从右向左布局</string>
     <string name="pager_first">跳到首页</string>

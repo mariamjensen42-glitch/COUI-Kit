@@ -1,0 +1,38 @@
+<resources>
+    <string name="expandable_list_title">Expandable list</string>
+    <string name="intro_expandable_list">Tap a heading to expand or collapse it. Tap again during the animation to reverse it. Selected items stay checked when collapsed.</string>
+    <string name="expandable_list_categories">Browse by category</string>
+    <string name="expandable_list_animate">Animate groups</string>
+    <string name="expandable_list_collapse">Collapse all</string>
+    <string name="expandable_list_expand">Expand all</string>
+    <string name="expandable_list_selected">Selected: %1$d</string>
+    <string-array name="expandable_list_groups">
+        <item>Photos</item>
+        <item>Videos</item>
+        <item>Audio</item>
+        <item>Documents</item>
+        <item>Downloads</item>
+    </string-array>
+    <string-array name="expandable_list_children">
+        <item>Camera</item>
+        <item>Screenshots</item>
+        <item>Favorites</item>
+        <item>Recently saved</item>
+        <item>Screen recordings</item>
+        <item>Short videos</item>
+        <item>Camera videos</item>
+        <item>Slow motion</item>
+        <item>Music</item>
+        <item>Recordings</item>
+        <item>Podcasts</item>
+        <item>Audiobooks</item>
+        <item>Books</item>
+        <item>Spreadsheets</item>
+        <item>Presentations</item>
+        <item>Notes</item>
+        <item>Archives</item>
+        <item>Installers</item>
+        <item>Offline maps</item>
+        <item>Other files</item>
+    </string-array>
+</resources>

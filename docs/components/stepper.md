@@ -19,6 +19,7 @@ fun QuantityStepper() {
 ~~~
 
 - `value` 是受控值；每次点击提交夹紧后的新值，宿主应在 `onValueChange` 中更新状态。点击只改变一个 `unit`，越过边界时停在 `minimum` 或 `maximum`。
+- 短按松手时提交一步。按住达到系统长按阈值时立即步进，之后每 100 毫秒重复一次。松手不额外步进，取消、父容器接管滚动或对应按钮禁用时停止。键盘和无障碍点击每次提交一步。
 - `minimum`、`maximum` 沿用原厂范围 `-999..9999` 且 `maximum >= minimum`，否则抛出 `IllegalArgumentException`。外部传入越界的 `value` 仅按边界夹紧显示与步进，不回写宿主的原值；需要规范化时由宿主处理。
 - `unit` 默认为 `1`，可为负数或零（零值点击不提交变化）；步进始终以传入的边界夹紧。
 - `enabled = false` 时两个按钮、文字、图标与按压反馈均禁用；接近边界时仅对应方向的按钮置灰，数值保持可用文字色。
@@ -28,16 +29,19 @@ fun QuantityStepper() {
 
 | 项目 | 行为 |
 | --- | --- |
-| 按钮 | 直径 `32dp` 的圆形底 `couiColorContainer8`，日间 `#14000000`、夜间 `#1AFFFFFF`；加号为 1.6dp 圆头线条交叉、减号为横线，颜色使用 `couiColorPrimaryNeutral` |
+| 按钮 | 直径 `32dp` 的圆形底 `couiColorContainer8`，日间 `#14000000`、夜间 `#1AFFFFFF`；加号按单条闭合路径填充，减号使用 1.6dp 圆头描边，颜色使用 `couiColorPrimaryNeutral` |
 | 禁用色 | 按钮图标与整体禁用时的数值使用 `couiColorDivider`，日间 `#1F000000`、夜间 `#33FFFFFF` |
 | 数值 | `18sp` `sans-serif-medium` 居中显示；可用时使用 `couiColorPrimaryNeutral`（日间 `#E6000000`、夜间 `#E6FFFFFF`），默认行距 |
 | 间距 | 按钮与数值区间水平各 `12dp`；数值宽度按 `maximum` 的十进制位数测量 0–9 中最宽数字并重复计算，使边界变化时数值居中且宽度稳定 |
 | 按压反馈 | 按下时在圆形底上叠加 `couiColorPress`（日间 `#1F000000`、夜间 `#33FFFFFF`），松开淡出 |
 
+加减号按手机管家默认样式的 `coui_stepper_plus`、`coui_stepper_minus` 选择器切换颜色。加号一次填充，禁用时交点不会重复叠色。按钮按下时围绕中心缩放。按压和悬停复用[状态遮罩](../../coui/src/main/java/com/itos/coui/effect/CouiStateMask.kt)，短按释放时保留最低按压进度。
+
+在示例中调大步长，分别点到 0 和 20，检查对应方向的图标置灰，再切换整体启用状态检查数字颜色。按住按钮后纵向滑动列表，检查取消时是否误提交。
+
 ## 已知差异
 
-- 原厂通过 `COUIMaskEffectDrawable` 配合阻尼比 `0.3` 的弹簧绘制按压反馈，并带焦点/悬停图层；本实现保留按压颜色、圆形范围与原厂触感代码，用 `120ms` 的线性补间驱动按压缩放，不含焦点与悬停图层。
-- 原厂加号使用填充路径、减号使用矢量描边；本实现按相同端点坐标和线宽直接画圆头线段，视觉等价但不读取可替换的图标资源或 XML 属性。
+- 尚未移植原厂独立的焦点图层。图标采用固定路径，不读取宿主 XML 的替换资源。
 - 原厂通过 `Observable` 回调向适配器同步旧值；Compose 版本为受控 API，只提交新值。
 
 [组件源码](../../coui/src/main/java/com/itos/coui/stepper/Stepper.kt) · [Demo 示例](../../demo/src/main/java/com/itos/coui/demo/StepperSample.kt)

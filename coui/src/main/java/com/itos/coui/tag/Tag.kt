@@ -75,7 +75,7 @@ fun Tag(
                 if (text.isNotEmpty()) {
                     BasicText(text, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                trailingIcon?.invoke()
+                if (trailingIcon != null) Box(contentAlignment = Alignment.Center) { trailingIcon() }
             },
         ) {
             measurables, constraints ->
@@ -96,7 +96,8 @@ fun Tag(
             val width = contentWidth.coerceIn(constraints.minWidth, constraints.maxWidth)
             val height = contentHeight.coerceIn(constraints.minHeight, constraints.maxHeight)
             layout(width, height) {
-                var x = 0
+                // 原厂横向 LinearLayout 使用 CENTER，固定宽度时整体居中。
+                var x = (width - contentWidth) / 2
                 fun placeVertically(placeable: androidx.compose.ui.layout.Placeable) {
                     placeable.placeRelative(x, (height - placeable.height) / 2)
                     x += placeable.width
@@ -116,12 +117,15 @@ object CouiTagDefaults {
     val TextSize: Dp = 10.dp
     /** 原厂 `couiTagStrokeWidth` 默认值。 */
     val StrokeWidth: Dp = 0.dp
-    /** 本库默认圆角；原厂控件属性默认 0dp，实际取值由宿主样式决定。 */
+    /** 本库默认圆角；原厂 `couiTagCornerRadius` 属性默认 0dp，实际取值由宿主样式决定。 */
     val Shape: Shape = RoundedCornerShape(4.dp)
 
     /**
      * 默认强调色填充、白色文字、透明描边。
-     * 原厂 `?attr/couiColorBackgroundWithTag` 的宿主主题值不在已导出证据中；
+     * 原厂 `COUITagBackgroundView` 通过 `COUIThemeUtils.a` 读取 `?attr/couiColorBackgroundWithTag`
+     * （宿主主题未声明时回退 0 透明），`COUITagView` 文字色默认 `coui_color_white`，
+     * 字号为 `coui_default_tag_textsize` = 10dip 换算成像素后按 COMPLEX_UNIT_PX 设定，
+     * 覆盖 `couiTextTag` 样式的 10sp / 行距 1.0 / sans-serif-medium。
      * 这里采用本库强调色作为可见默认值，需要严格还原宿主时请显式传入 [colors]。
      */
     @Composable

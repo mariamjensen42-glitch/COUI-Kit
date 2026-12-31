@@ -4,6 +4,7 @@
     <string name="badge_icons">Notification dot and count</string>
     <string name="badge_notifications">Notifications</string>
     <string name="badge_show_dot">Show notification dot</string>
+    <string name="badge_outlined">Outlined badge style</string>
     <string name="badge_updates">App updates</string>
     <string name="badge_inbox">Inbox</string>
     <string name="badge_count">Unread count · %1$d</string>

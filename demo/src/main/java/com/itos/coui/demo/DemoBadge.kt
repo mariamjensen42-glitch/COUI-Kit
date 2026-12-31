@@ -32,17 +32,18 @@ import com.itos.coui.text.Text
 internal fun BadgeSample() {
     var showDot by rememberSaveable { mutableStateOf(true) }
     var count by rememberSaveable { mutableIntStateOf(10) }
+    var outlined by rememberSaveable { mutableStateOf(false) }
     Group(title = stringResource(R.string.badge_icons)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Badge(Modifier.semantics(mergeDescendants = true) {}, visible = showDot) {
+            Badge(Modifier.semantics(mergeDescendants = true) {}, visible = showDot, outlined = outlined) {
                 Icon(Modifier.size(24.dp), imageVector = CouiIcons.Filled.Bell,
                     contentDescription = stringResource(R.string.badge_notifications), tint = Color.Unspecified)
             }
-            Badge(Modifier.semantics(mergeDescendants = true) {}, count = count) {
+            Badge(Modifier.semantics(mergeDescendants = true) {}, count = count, outlined = outlined) {
                 Icon(Modifier.size(42.dp), imageVector = CouiIcons.Filled.AppUpdate,
                     contentDescription = stringResource(R.string.badge_updates), tint = Color.Unspecified)
             }
@@ -54,6 +55,12 @@ internal fun BadgeSample() {
             onCheckedChange = { showDot = it },
         )
         Divider()
+        DemoSwitchPreference(
+            title = stringResource(R.string.badge_outlined),
+            checked = outlined,
+            onCheckedChange = { outlined = it },
+        )
+        Divider()
         DemoPreferenceRow(
             modifier = Modifier.semantics(mergeDescendants = true) {},
             title = stringResource(R.string.badge_inbox),
@@ -61,7 +68,7 @@ internal fun BadgeSample() {
             enabled = true,
             icon = null,
         ) {
-            Badge(count = count)
+            Badge(count = count, outlined = outlined)
         }
     }
     Group(

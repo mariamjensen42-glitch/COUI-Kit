@@ -1,4 +1,4 @@
-package com.itos.coui.menu
+package com.itos.coui.effect
 
 import android.animation.ArgbEvaluator
 import androidx.compose.foundation.hoverable
@@ -12,11 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import com.itos.coui.effect.CouiStateProgress
 
-/** 普通菜单项沿用 COUIMaskEffectDrawable 的色值、弹簧和短按最低进度。 */
+/** 菜单项和步进器共用 COUIMaskEffectDrawable 的色值、弹簧和短按最低进度。 */
 @Composable
-internal fun couiMenuItemMask(
+internal fun couiStateMask(
     interactionSource: MutableInteractionSource,
     enabled: Boolean,
     sharedMaskVisible: Boolean,

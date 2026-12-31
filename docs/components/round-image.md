@@ -32,6 +32,21 @@ RoundImage(
 
 半径为 0 时绘制直角矩形。负值、无穷值和 `Dp.Unspecified` 会触发 `IllegalArgumentException`。绘制半径最多取短边的一半。
 
+## 外圈描边
+
+传入 `hasBorder = true` 会在图片轮廓外再画一圈原厂描边，宽 2 物理像素：圆形描边半径比裁切半径小 0.5 px；圆角矩形在四周内缩 1 px 的轮廓上描边，半径同时减 1 px。`borderColor` 省略时使用 `#1a000000`，夜间使用 `#33ffffff`。
+
+~~~kotlin
+RoundImage(
+    modifier = Modifier.size(48.dp),
+    bitmap = photo,
+    contentDescription = null,
+    hasBorder = true,
+)
+~~~
+
+描边与图片使用同一个修饰符尺寸，圆角矩形描边会随 `cornerRadius` 变化。原厂类型 2 的阴影合成需要 ROM 私有阴影资源，未包含在此接口中。
+
 宿主负责加载和管理位图，在显示期间不要回收它。圆角仅影响图片绘制，点击区域由宿主设置。显示矢量图标时可用 [Icon](icons.md)。
 
 ## 源码与示例

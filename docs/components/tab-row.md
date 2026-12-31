@@ -34,3 +34,5 @@ fun Sections(titles: List<String>, page: @Composable (Int) -> Unit) {
 - 按下未选中的标签时请求系统触觉反馈 302。可传入 `hapticFeedbackEnabled = false` 关闭。设备是否响应由系统决定。
 
 参数来自手机管家 17.3.13 应用清理页的 `COUISmallTabLayoutStyle` 和 `COUISlidingTabStrip` 固定模式。使用 COUI-Kit 主题的正文色和次级色。示例通过[分页器](pager.md)处理正文拖动和标签跳页。
+
+[组件源码](../../coui/src/main/java/com/itos/coui/tab/TabRow.kt) · [Demo 示例](../../demo/src/main/java/com/itos/coui/demo/DemoTabRow.kt)

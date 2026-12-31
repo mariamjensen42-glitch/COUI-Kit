@@ -4,6 +4,7 @@
     <string name="badge_icons">红点与数字</string>
     <string name="badge_notifications">通知</string>
     <string name="badge_show_dot">显示通知红点</string>
+    <string name="badge_outlined">描边角标样式</string>
     <string name="badge_updates">应用更新</string>
     <string name="badge_inbox">收件箱</string>
     <string name="badge_count">未读数量 · %1$d</string>

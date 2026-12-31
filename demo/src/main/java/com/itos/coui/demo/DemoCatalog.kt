@@ -51,6 +51,7 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("empty_state", R.string.empty_state_title) { CouiIcons.Filled.Photo },
         DemoCatalogEntry("sheet_handle", R.string.sheet_handle_title) { DemoIcons.Dialogs },
         DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Filled.ListFilter },
+        DemoCatalogEntry("expandable_list", R.string.expandable_list_title) { CouiIcons.Filled.ListFilter },
         DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
         DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
         DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
@@ -66,6 +67,7 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("navigation", R.string.catalog_navigation) { CouiIcons.Filled.Lab },
         DemoCatalogEntry("single_chip", R.string.chip_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("pager", R.string.pager_title) { CouiIcons.Filled.Grid },
+        DemoCatalogEntry("banner", R.string.banner_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("tab_row", R.string.tab_row_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("chip", R.string.chip_tab_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("fab", R.string.catalog_fab) { CouiIcons.Filled.Add },
@@ -135,6 +137,7 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "sliders" -> R.string.intro_sliders
     "progress_bar" -> R.string.intro_progress_bar
     "pager" -> R.string.intro_pager
+    "banner" -> R.string.intro_banner
     "tab_row" -> R.string.intro_tab_row
     "scrollbar" -> R.string.intro_scrollbar
     "horizontal_progress" -> R.string.intro_horizontal_progress
@@ -147,6 +150,7 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "empty_state" -> R.string.intro_empty_state
     "sheet_handle" -> R.string.intro_sheet_handle
     "expand_arrow" -> R.string.intro_expand_arrow
+    "expandable_list" -> R.string.intro_expandable_list
     "loading_indicator" -> R.string.intro_loading_indicator
     "badge" -> R.string.intro_badge
     "segment" -> R.string.intro_segment

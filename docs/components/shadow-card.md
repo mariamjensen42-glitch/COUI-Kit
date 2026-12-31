@@ -22,3 +22,5 @@ fun WidgetPreview(content: @Composable BoxScope.() -> Unit) {
 投影不占布局尺寸。向外渐变的宽度为投影尺寸换算到整像素后的 75%，向上取整，整体向下偏移 7 个物理像素。请为投影预留外边距，避免在卡片边界裁剪。每个实例按尺寸缓存一张投影位图，连续改变卡片大小会重建缓存。
 
 需要平滑圆角且不需要投影时，可使用 [Card](card.md)。
+
+[组件源码](../../coui/src/main/java/com/itos/coui/card/ShadowCard.kt) · [Demo 示例](../../demo/src/main/java/com/itos/coui/demo/DemoDisplaySamples.kt)

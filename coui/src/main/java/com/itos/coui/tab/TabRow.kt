@@ -117,7 +117,7 @@ fun TabRow(
         couiTextStyle(Typeface.DEFAULT, 400, with(density) { 16.dp.roundToPx().toFloat() }, 1f, false, density)
     }
     val selected = remember(density) {
-        couiTextStyle(Typeface.create("sans-serif-medium", 0), 500,
+        couiTextStyle(Typeface.create("sans-serif-medium", Typeface.NORMAL), 500,
             with(density) { 16.dp.roundToPx().toFloat() }, 1f, false, density)
     }
     val window = LocalWindowInfo.current.containerDpSize

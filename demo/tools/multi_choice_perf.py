@@ -139,6 +139,19 @@ def node(tree, labels):
     return match
 
 
+def wait_for_tree(device, labels):
+    deadline = time.monotonic() + 20
+    while True:
+        try:
+            tree = device.tree()
+            node(tree, labels)
+            return tree
+        except RuntimeError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.5)
+
+
 def checkable(tree, labels):
     for row in tree.iter("node"):
         if row.get("checkable") == "true" and find(row, labels) is not None:
@@ -165,9 +178,9 @@ def prepare(device, centered):
     # 每轮重启 Demo 进程。页面导航和动画稳定等待均在采样窗口外。
     launch = device.shell(f"am start -S -W -n {PACKAGE}/.MainActivity")
     require("Error" not in launch, launch)
-    device.act(tap(node(device.tree(), SEARCH)), "sleep 0.5", "cmd input text dialogs")
-    device.act(tap(node(device.tree(), DIALOGS)))
-    tree = device.tree()
+    device.act(tap(node(wait_for_tree(device, SEARCH), SEARCH)), "sleep 0.5", "cmd input text dialogs")
+    device.act(tap(node(wait_for_tree(device, DIALOGS), DIALOGS)))
+    tree = wait_for_tree(device, CENTER)
     center = checkable(tree, CENTER)
     require(center.get("checked") == "false", "弹窗居中开关初始状态不符")
     material = checkable(tree, MATERIAL)

@@ -6,7 +6,15 @@ serial="${ANDROID_SERIAL:?缺少 Android Emulator Runner 提供的序列号}"
 package=com.itos.coui.demo
 apk=demo/build/outputs/apk/release/demo-release.apk
 mkdir -p "$output"
-trap 'adb -s "$serial" logcat -d -t 2000 > "$output/logcat.txt" 2>&1 || true' EXIT
+
+collect_diagnostics() {
+  local status=$?
+  if (( status != 0 )); then
+    adb -s "$serial" exec-out screencap -p > "$output/failure.png" || true
+  fi
+  adb -s "$serial" logcat -d -t 2000 > "$output/logcat.txt" 2>&1 || true
+}
+trap collect_diagnostics EXIT
 
 printf '%s\n' "$GITHUB_SHA" > "$output/commit.txt"
 sha256sum "$apk" > "$output/apk-sha256.txt"

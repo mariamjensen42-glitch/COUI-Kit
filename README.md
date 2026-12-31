@@ -4,8 +4,7 @@
 
 面向 Android Jetpack Compose 的 COUI 组件与视觉效果库
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.itoseo/coui?label=Maven%20Central&color=blue)](https://central.sonatype.com/artifact/io.github.itoseo/coui)
-[![JitPack](https://img.shields.io/jitpack/version/com.github.itoseo/coui-kit?label=JitPack)](https://jitpack.io/#itoseo/coui-kit)
+[![JitPack](https://img.shields.io/jitpack/version/com.github.mariamjensen42-glitch/COUI-Kit?label=JitPack)](https://jitpack.io/#mariamjensen42-glitch/COUI-Kit)
 [![Android API 31+](https://img.shields.io/badge/minSdk-31-3DDC84?logo=android)](docs/guide/compatibility.md)
 [![MPL 2.0](https://img.shields.io/badge/License-MPL--2.0-blue)](LICENSE)
 [![Telegram 讨论群组](https://img.shields.io/badge/Telegram-%E8%AE%A8%E8%AE%BA%E7%BE%A4%E7%BB%84-26A5E4?logo=telegram&logoColor=white)](https://t.me/metric_official/2949)
@@ -30,17 +29,16 @@ COUI-Kit 参考 ColorOS 17 的「凝光视效」，提供背景模糊、材质�
 
 ### 引入依赖
 
-在已启用 Compose 的模块中添加核心依赖（最低支持 Android 12 / API 31，将 `<version>` 替换为上方 Maven Central 徽章显示的版本）：
+本仓库通过 JitPack 发布。按 [JitPack 接入说明](docs/guide/getting-started.md#jitpack)配置仓库后，在启用 Compose 的模块中添加核心依赖。最低支持 Android 12（API 31）。
 
 ~~~kotlin
 dependencies {
-    implementation("io.github.itoseo:coui:<version>")
+    implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:17.0.4-alpha2")
 }
 ~~~
 
-- **版本规则**：前两位跟随参考的 ColorOS 系统基线（如 `17.0`；同步至 ColorOS 17.1 后升为 `17.1.x`），第三位为该基线下的正式版序号（同步发布 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（如 `17.0.1-alpha1`），仅发布至 JitPack。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
+- **版本规则**：前两位跟随参考的 ColorOS 系统基线（如 `17.0`），第三位为该基线下的正式版序号。预览版使用下一正式版的 `-alphaN` 后缀。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
 - 仓库配置、工具链要求及完整上手示例见[快速开始](docs/guide/getting-started.md)。
-- 本分支的 JitPack 预览版为 `17.0.3-alpha4`，请按 [JitPack 接入说明](docs/guide/getting-started.md#jitpack)添加依赖。
 - 部分高阶材质、模糊与浮动组件需要更高 Android 版本，详见[兼容要求](docs/guide/compatibility.md#效果门槛)。
 - `Icon` 由核心 `coui` 提供；通用图标建议优先考虑 Lucide Icons，底栏状态、ColorOS 特有图形和可选 `coui-icons` 预置图标见[图标](docs/components/icons.md)。
 
@@ -51,10 +49,10 @@ dependencies {
 1. **添加适配依赖**（`coui`、`coui-material3` 与 `coui-icons` 采用相同版本并同步发布；`coui-material3` 会传递引入同版本核心库，若显式声明 `coui` 须保持同一版本）：
 
    ~~~kotlin
-   val couiVersion = "<version>"
+   val couiVersion = "17.0.4-alpha2"
 
    dependencies {
-       implementation("io.github.itoseo:coui-material3:$couiVersion")
+       implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-material3:$couiVersion")
    }
    ~~~
 

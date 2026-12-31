@@ -4,13 +4,33 @@
 
 - **最低运行系统**：Android 12（API 31），部分高级效果与浮动组件需要 API 33 或 API 34+。
 - **编译环境基线**。使用 `compileSdk` 37.1、AGP `9.1.0` 及以上，并启用 Jetpack Compose。完整环境要求见[兼容要求](compatibility.md)。
-- **版本规则**：从 `17.0.0` 起前两位跟随参考的 ColorOS 系统基线（如 `17.0`、`17.1`），第三位为该基线下的库正式版序号（同步发布 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（仅发 JitPack），详见 [CHANGELOG](../../CHANGELOG.md)。
+- **版本规则**：从 `17.0.0` 起前两位跟随参考的 ColorOS 系统基线（如 `17.0`、`17.1`），第三位为该基线下的库正式版序号。预览版使用下一正式版的 `-alphaN` 后缀，详见 [CHANGELOG](../../CHANGELOG.md)。
 
 ## 引入 COUI
 
 同一个项目的 COUI 模块使用同一依赖来源和版本，避免重复定义类。
 
-### Maven Central
+### JitPack
+
+接入本仓库的 `17.0.4-alpha2` 时，在 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中添加以下仓库。
+
+~~~kotlin
+maven {
+    url = uri("https://jitpack.io")
+    content { includeGroup("com.github.mariamjensen42-glitch.COUI-Kit") }
+}
+~~~
+
+启用 Compose 后，按需要添加同版本的模块。
+
+~~~kotlin
+implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:17.0.4-alpha2")
+// 按需加入 Material 3 适配和预置图标
+// implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-material3:17.0.4-alpha2")
+// implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-icons:17.0.4-alpha2")
+~~~
+
+### Maven Central（上游发行）
 
 1. 在 `settings.gradle.kts` 确认已启用 Google 与 Maven Central 仓库：
 
@@ -36,28 +56,6 @@
    ~~~
 
    需要自动跟随宿主 `MaterialTheme` 时，可改为引入同版本的 `io.github.itoseo:coui-material3:<version>`，详见[接入 Material 3](../../README.md#接入-material-3)。`Icon` 由核心模块提供，需要 `CouiIcons` 预置图形时额外添加同版本的 `io.github.itoseo:coui-icons:<version>`。用法见[图标](../components/icons.md)。
-
-### JitPack
-
-接入本分支的 `17.0.3-alpha4` 时，在 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中添加以下仓库。使用上游版本时请保留上游的组名 `com.github.itoseo.coui-kit`。
-
-~~~kotlin
-maven {
-    url = uri("https://jitpack.io")
-    content { includeGroup("com.github.mariamjensen42-glitch.COUI-Kit") }
-}
-~~~
-
-启用 Compose 后，按需要添加同版本的模块。
-
-~~~kotlin
-implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui:17.0.3-alpha4")
-// 按需加入 Material 3 适配和预置图标
-// implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-material3:17.0.3-alpha4")
-// implementation("com.github.mariamjensen42-glitch.COUI-Kit:coui-icons:17.0.3-alpha4")
-~~~
-
-继续使用 JitPack 的 `0.0.1-alpha17` 或更早版本时，仓库的 `includeGroup` 和模块依赖都使用该版本原有的 `com.github.ItosEO.COUI-Kit`。
 
 ### GitHub Packages 开发快照
 

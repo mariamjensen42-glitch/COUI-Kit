@@ -4,6 +4,22 @@
 
 - **版本规则**：从 `17.0.0` 起，前两位跟随参考的 ColorOS 系统基线（如 `17.0`、`17.1`），第三位为该基线下的库正式版序号（同步发布至 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（仅发布至 JitPack）。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
 
+## [17.0.4-alpha2] - 2026-12-31
+
+以下为本仓库相对 `17.0.3-alpha4` 的主要变更。
+
+### 新增与改进
+
+- 新增[公历日期与时间滚轮](docs/components/pickers.md)，并支持从月历标题切换到日期滚轮。
+- 新增[自动轮播](docs/components/banner.md)、[分组展开列表](docs/components/expandable-list.md)、[分页指示器](docs/components/page-indicator.md)和[侧滑操作行](docs/components/swipe-reveal.md)。
+- 新增[字母索引](docs/components/touch-index.md)、[短弧加载指示器](docs/components/arc-loading-indicator.md)、[多行输入卡](docs/components/card-multi-input.md)和[进度按钮](docs/components/load-progress-button.md)。
+- 扩充[图标库](docs/components/icons.md)，增加天气、生活与常用操作图标。
+- 合入独立加载指示器、双端滑动条、操作标签以及底部面板的居中显示和拖动改进。
+
+### 升级说明
+
+- 三个模块统一使用 JitPack 组名 `com.github.mariamjensen42-glitch.COUI-Kit` 和版本 `17.0.4-alpha2`。请重新编译使用库的模块，并查阅下方 `17.0.3` 条目中的 API 迁移说明。
+
 ## [17.0.4-alpha1] - 2026-12-30
 
 - 新增独立加载指示器 [LoadingIndicator](docs/components/loading-indicator.md)，支持通过 `Modifier.size` 调整外径、通过 `strokeWidth` 设置圆环线宽。`LoadingDialog` 复用该组件，保留原有接口和默认外观。

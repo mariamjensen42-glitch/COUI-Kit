@@ -1,5 +1,7 @@
 # 分页器
 
+横向分页需要显示圆点时，可将同一个 `PagerState` 交给 [分页指示器](page-indicator.md)。
+
 `Pager` 是横向整页容器，支持 API 31 及以上。宿主使用 Compose 的 `rememberPagerState` 保存位置，可以通过 [TabRow](tab-row.md) 切换分区，也可以使用其他导航入口。
 
 ~~~kotlin

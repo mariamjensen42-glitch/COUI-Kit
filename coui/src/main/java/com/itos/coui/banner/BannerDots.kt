@@ -15,8 +15,13 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-/** 对应 Banner 专用的 COUIPageIndicatorKit。只绘制到达端的粘连路径。 */
-internal class BannerDots(context: Context, private val count: Int, private val rtl: Boolean) : View(context) {
+/** COUIPageIndicatorKit 的到达端粘连绘制，供轮播和独立分页指示器复用。 */
+internal class BannerDots(
+    context: Context,
+    private val count: Int,
+    private val rtl: Boolean,
+    private val looping: Boolean = true,
+) : View(context) {
     private val size = (resources.displayMetrics.density * 6).roundToInt()
     private val gap = (resources.displayMetrics.density * 3).roundToInt()
     private val step = size + 2 * gap
@@ -36,6 +41,9 @@ internal class BannerDots(context: Context, private val count: Int, private val 
     private var targetLeft = 0f
     private var portIndex = -1
     private var canceled = false
+    private var pagerWasMoving = false
+    private var dotColor = 0x4DFFFFFF
+    private var traceColor = 0xE6FFFFFF.toInt()
 
     private fun dotLeft(index: Int): Float =
         ((if (rtl) count - index - 1 else index) * step + gap).toFloat()
@@ -55,6 +63,7 @@ internal class BannerDots(context: Context, private val count: Int, private val 
 
             override fun onAnimationEnd(animation: Animator) {
                 if (!canceled) {
+                    if (!looping) trace.left = targetLeft
                     trace.right = trace.left + size
                     settled = true
                     invalidate()
@@ -77,7 +86,7 @@ internal class BannerDots(context: Context, private val count: Int, private val 
 
     init {
         // 原厂圆点接收触摸，但 Banner 没有安装点击跳页回调。
-        isClickable = true
+        isClickable = looping
         isSoundEffectsEnabled = false
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         snap(0)
@@ -108,6 +117,32 @@ internal class BannerDots(context: Context, private val count: Int, private val 
         if (state == ViewPager2.SCROLL_STATE_DRAGGING) settled = false
     }
 
+    fun updatePager(position: Float, moving: Boolean, inactive: Int, active: Int) {
+        if (dotColor != inactive || traceColor != active) {
+            dotColor = inactive
+            traceColor = active
+            invalidate()
+        }
+        if (moving) {
+            if (!pagerWasMoving) {
+                stop()
+                settled = false
+            }
+            val index = position.toInt()
+            scroll(index, position - index)
+        } else {
+            val index = position.roundToInt()
+            if (pagerWasMoving && index != last) {
+                scroll(index, 0f)
+                select(index)
+            } else if (pagerWasMoving || index != last) {
+                stop()
+                snap(index)
+            }
+        }
+        pagerWasMoving = moving
+    }
+
     fun select(index: Int) {
         if (last == index) return
         settled = false
@@ -115,14 +150,14 @@ internal class BannerDots(context: Context, private val count: Int, private val 
         targetLeft = dotLeft(index)
         removeCallbacks(startTail)
         tail.cancel()
-        tail.duration = if (abs(last - index) == count - 1) 0L else 240L
+        tail.duration = if (looping && abs(last - index) == count - 1) 0L else 240L
         postDelayed(startTail, 100L)
         last = index
     }
 
     fun scroll(index: Int, fraction: Float) {
         val rightward = rtl == (current > index)
-        val wrap = index == count - 1 && (current == index || (current == 0 && fraction != 0f))
+        val wrap = looping && index == count - 1 && (current == index || (current == 0 && fraction != 0f))
         if (wrap) {
             trace.left = dotLeft(current)
             trace.right = trace.left + size
@@ -202,18 +237,29 @@ internal class BannerDots(context: Context, private val count: Int, private val 
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        setMeasuredDimension(span, size)
+        if (looping) {
+            setMeasuredDimension(span, size)
+        } else {
+            setMeasuredDimension(resolveSize(span, widthMeasureSpec), resolveSize(size, heightMeasureSpec))
+        }
     }
 
     override fun onDraw(canvas: Canvas) {
-        paint.color = 0x4DFFFFFF
+        val checkpoint = canvas.save()
+        if (!looping) {
+            val scale = minOf(1f, width.toFloat() / span, height.toFloat() / size)
+            canvas.translate((width - span * scale) * 0.5f, (height - size * scale) * 0.5f)
+            canvas.scale(scale, scale)
+        }
+        paint.color = dotColor
         repeat(count) { index ->
             val left = dotLeft(index)
             canvas.drawRoundRect(left, 0f, left + size, size.toFloat(), corner, corner, paint)
         }
-        paint.color = 0xE6FFFFFF.toInt()
+        paint.color = traceColor
         canvas.drawRoundRect(trace, corner, corner, paint)
         canvas.drawRoundRect(port, corner, corner, paint)
         canvas.drawPath(bridge, paint)
+        canvas.restoreToCount(checkpoint)
     }
 }

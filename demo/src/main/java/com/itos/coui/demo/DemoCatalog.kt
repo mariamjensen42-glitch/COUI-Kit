@@ -48,6 +48,7 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("empty_state", R.string.empty_state_title) { CouiIcons.Filled.Photo },
         DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Outlined.ChevronDown },
         DemoCatalogEntry("expandable_list", R.string.expandable_list_title) { CouiIcons.Filled.ListFilter },
+        DemoCatalogEntry("swipe_reveal", R.string.swipe_reveal_title) { CouiIcons.Filled.ListFilter },
     ),
     DemoCatalogGroup(R.string.catalog_group_controls,
         DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
@@ -73,6 +74,7 @@ internal val DemoComponentGroups = listOf(
     ),
     DemoCatalogGroup(R.string.catalog_group_paging,
         DemoCatalogEntry("pager", R.string.pager_title) { CouiIcons.Outlined.OverlappingSquares },
+        DemoCatalogEntry("page_indicator", R.string.page_indicator_title) { CouiIcons.Filled.Grid },
         DemoCatalogEntry("banner", R.string.banner_title) { CouiIcons.Filled.Photo },
         DemoCatalogEntry("tab_row", R.string.tab_row_title) { CouiIcons.Outlined.LayoutSpliced },
         DemoCatalogEntry("chip", R.string.chip_tab_title) { CouiIcons.Filled.Grid },
@@ -162,6 +164,7 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "sliders" -> R.string.intro_sliders
     "progress_bar" -> R.string.intro_progress_bar
     "pager" -> R.string.intro_pager
+    "page_indicator" -> R.string.intro_page_indicator
     "banner" -> R.string.intro_banner
     "tab_row" -> R.string.intro_tab_row
     "scrollbar" -> R.string.intro_scrollbar
@@ -176,6 +179,7 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "sheet_handle" -> R.string.intro_sheet_handle
     "expand_arrow" -> R.string.intro_expand_arrow
     "expandable_list" -> R.string.intro_expandable_list
+    "swipe_reveal" -> R.string.intro_swipe_reveal
     "loading_indicator" -> R.string.intro_loading_indicator
     "arc_loading_indicator" -> R.string.intro_arc_loading_indicator
     "badge" -> R.string.intro_badge

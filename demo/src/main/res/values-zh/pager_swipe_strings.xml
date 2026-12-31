@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_indicator_title">分页指示器</string>
+    <string name="intro_page_indicator">滑动页面或使用下方按钮，查看圆点的位置变化。</string>
+    <string name="swipe_reveal_title">侧滑操作行</string>
+    <string name="intro_swipe_reveal">将行滑向起始侧可展开操作，反向滑动可收起。</string>
+    <string name="swipe_reveal_item">记录 %1$d</string>
+    <string name="swipe_reveal_mark">标记</string>
+    <string name="swipe_reveal_unmark">取消标记</string>
+    <string name="swipe_reveal_marked">已标记</string>
+</resources>

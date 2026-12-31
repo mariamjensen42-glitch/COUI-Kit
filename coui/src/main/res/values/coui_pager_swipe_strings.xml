@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coui_pager_position">Page %1$d of %2$d</string>
+    <string name="coui_swipe_show_actions">Show row actions</string>
+    <string name="coui_swipe_hide_actions">Hide row actions</string>
+</resources>

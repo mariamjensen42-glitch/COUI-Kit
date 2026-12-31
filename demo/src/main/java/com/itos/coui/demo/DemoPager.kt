@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -26,6 +27,7 @@ import com.itos.coui.card.Card
 import com.itos.coui.layout.Divider
 import com.itos.coui.layout.Group
 import com.itos.coui.pager.Pager
+import com.itos.coui.pager.PageIndicator
 import com.itos.coui.pager.animateToTab
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text
@@ -36,7 +38,7 @@ private val swatches = listOf(
 )
 
 @Composable
-internal fun PagerSample() {
+internal fun PagerSample(showIndicator: Boolean = false) {
     var haptics by rememberSaveable { mutableStateOf(true) }
     var swipe by rememberSaveable { mutableStateOf(true) }
     var rtl by rememberSaveable { mutableStateOf(false) }
@@ -55,8 +57,14 @@ internal fun PagerSample() {
                 }
             }
         }
+        if (showIndicator) {
+            PageIndicator(
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).wrapContentWidth(),
+                state = state,
+            )
+        }
     }
-    Group(footer = stringResource(R.string.intro_pager)) {
+    Group(footer = stringResource(if (showIndicator) R.string.intro_page_indicator else R.string.intro_pager)) {
         DemoSwitchPreference(title = stringResource(R.string.pager_swipe),
             checked = swipe, onCheckedChange = { swipe = it })
         Divider()

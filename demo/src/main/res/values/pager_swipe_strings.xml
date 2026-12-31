@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_indicator_title">Page indicator</string>
+    <string name="intro_page_indicator">Swipe the pages or use the controls below to move the indicator.</string>
+    <string name="swipe_reveal_title">Swipe actions</string>
+    <string name="intro_swipe_reveal">Swipe a row toward the start edge to reveal its action. Swipe back to close it.</string>
+    <string name="swipe_reveal_item">Record %1$d</string>
+    <string name="swipe_reveal_mark">Mark</string>
+    <string name="swipe_reveal_unmark">Unmark</string>
+    <string name="swipe_reveal_marked">Marked</string>
+</resources>

@@ -1,6 +1,6 @@
 # 原厂 COUI 组件缺口清单
 
-本次按原厂类反查 [COUI-Kit 公开组件](../components/README.md)、[基础效果](../effects/README.md) 和 Demo。优先考虑独立分页指示器、侧滑操作、侧边导航和双栏布局。它们有明确的原厂类，且能复用现有分页、列表或页面容器。
+本次按原厂类反查 [COUI-Kit 公开组件](../components/README.md)、[基础效果](../effects/README.md) 和 Demo。独立分页指示器和侧滑操作行已覆盖常用分支。侧边导航轨、侧边导航栏和双窗格布局仍缺公开入口。
 
 共归并 **55 组**，其中 **13 组缺独立入口**、**33 组部分覆盖**、**1 组已有独立入口**、**5 组待核**、**3 组排除**。另有 [待核项核销](#待核项核销) 记录已查清职责的宿主耦合类。同族变体合并计数，待核项不计入确认缺口。
 
@@ -26,8 +26,8 @@
 | 状态 | 组件族 | 原厂类及证据 | 库内对照 |
 | --- | --- | --- | --- |
 | 部分 | [自动轮播](#轮播分支核对) | `COUIBanner` PA·J·L | [Banner](../components/banner.md) 提供普通与展开模式，展开列表滚动物理有差异 |
-| 部分 | 分页指示器 | `COUIPageIndicator` PWA·J·L<br>`COUIPageIndicator2` PWA·J·L<br>`COUIPageIndicatorKit` PWA·J·L | Banner 内部实现 Kit 分支，未提供独立圆点指示器 |
-| 部分 | 侧滑菜单与删除动画 | `COUISlideView` P·J<br>`COUISlideMenuItem` P·J<br>`COUISlideDeleteAnimation` P·J<br>`COUISlideCollapseAnimation` P·J | DemoRecordSwipeRow 已有录音示例，核心缺通用行及删除收尾 |
+| 部分 | 分页指示器 | `COUIPageIndicator` PWA·J·L<br>`COUIPageIndicator2` PWA·J·L<br>`COUIPageIndicatorKit` PWA·J·L | [PageIndicator](../components/page-indicator.md) 复用 Kit 到达端绘制，其余两种变体仍待核对 |
+| 部分 | 侧滑菜单与删除动画 | `COUISlideView` P·J<br>`COUISlideMenuItem` P·J<br>`COUISlideDeleteAnimation` P·J<br>`COUISlideCollapseAnimation` P·J | [SwipeReveal](../components/swipe-reveal.md) 提供普通操作区。快速删除和离场收缩仍缺通用入口 |
 | 部分 | [分组展开列表](#分组展开列表分支核对) | `COUIExpandableListView` P·J<br>`COUIExpandableRecyclerView` P·J·L | [ExpandableList](../components/expandable-list.md) 对应 ListView 分支。清理建议页的 RecyclerView 分支仍独立 |
 | 部分 | [字母触摸索引](#字母触摸索引分支核对) | `COUITouchSearchView` A·L | [TouchIndex](../components/touch-index.md) 对应地区选择页的字符索引和主浮标。次级窗口与逐项禁用待补 |
 | 缺 | 弹簧联动网格 | `COUIGridSpringChain` P·J<br>`COUIGridSpringChainItem` P·J<br>`COUIGridSpringChainScrollView` P·J | 现有回弹作用于滚动边界，缺网格子项联动 |
@@ -158,6 +158,17 @@
 - [ExpandedBanner](../../coui/src/main/java/com/itos/coui/banner/ExpandedBanner.kt) 对照 `COUIRecyclerView`、`x6/a.java` 和 `x6/e.java`，采用 RecyclerView 1.4.0 与公开 OverScroller。保留摩擦系数、起始边定位和末项完整露出时停止校正的规则。公开滚动物理与原厂自定义滚动器的逐帧取整、边缘反馈和触摸打断可能不同。
 
 [Pager](../components/pager.md) 的松手目标限制在真实页范围内。直接定时调用 `animateToTab` 无法复现首尾占位页、空闲回跳或逐帧模拟拖动。后续验收应分别覆盖单卡展开、普通模式首轮计时、轻触与取消、动画中接触、首尾双向跨页、RTL、跨 600 dp 切换与重新挂载。空数据、单项自动播放和指示器粘连动画仍需结合开启轮播的实际页面验证。
+
+### 独立指示器
+
+[`PageIndicator`](../components/page-indicator.md) 从 Compose `PagerState` 读取当前位置。滚动中将 `currentPage + currentPageOffsetFraction` 换算成整页与正向偏移，进入静止时通过同一绘制器收束。该时序由 Compose 状态决定，原厂 `onPageSelected` 可以早于静止事件。库内 Banner 仍由 ViewPager2 监听器驱动，保留首尾占位特例和原有默认颜色。
+
+## 侧滑操作行核对
+
+手机管家 17.3.13 的 `DeleteColorSlideView` 构造时关闭默认删除项，加入 62 dp 的忽略图标项。现有样本未定位该子类的实际页面消费者，因此仅以控件及子类源码为依据。
+
+- `COUISlideView.onTouchEvent` 在快速删除关闭且允许滑动时，按物理 X 速度 ±1000 px/s 或操作区半宽决定停靠。常规释放经 `animationScrollTo` 使用刚度 200、阻尼比 1 的弹簧。
+- [SwipeReveal](../components/swipe-reveal.md) 以 Compose 水平触摸阈值接管输入，速度和位移换算到逻辑方向，结束时由宿主确定展开状态。取消返回宿主当前状态。菜单宽度与内容由调用方指定。原厂滚动阻尼、长拉删除和后续高度收缩仍在本实现覆盖范围之外。
 
 ## 字母触摸索引分支核对
 

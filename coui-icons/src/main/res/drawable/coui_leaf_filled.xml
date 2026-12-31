@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="20.0dp" android:width="20.0dp" android:viewportWidth="20.0" android:viewportHeight="20.0" android:tint="@color/coui_icon_tint_neutral_ff000000_ffffffff" android:name="Leaf">
+    <path android:fillColor="#FF000000" android:pathData="M2,11.735V11.96V16.086L6.564,11.522V7.381C6.564,7.023 6.854,6.734 7.212,6.734C7.569,6.734 7.859,7.023 7.859,7.381V10.227L12.003,6.083C12.255,5.83 12.665,5.83 12.918,6.083C13.171,6.336 13.171,6.746 12.918,6.999L8.81,11.108H11.586C11.944,11.108 12.234,11.397 12.234,11.755C12.234,12.113 11.944,12.403 11.586,12.403H7.515L2.917,17H6.999L7.04,17L7.095,17H7.265V16.997C12.109,16.878 16,12.913 16,8.04V3H10.96C6.087,3 2.122,6.891 2.003,11.735H2Z" android:fillAlpha="0.95" android:fillType="evenOdd" />
+</vector>

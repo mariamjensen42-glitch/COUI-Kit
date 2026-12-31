@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="12.0dp" android:width="12.0dp" android:viewportWidth="12.0" android:viewportHeight="12.0" android:tint="@color/coui_icon_tint_neutral_ff000000_ffffffff" android:name="Droplet">
+    <path android:fillColor="#FF000000" android:pathData="M6.653,10.454C8.194,10.454 9.448,9.248 9.448,7.764C9.448,7.273 9.309,6.791 9.041,6.366L6.844,3.113C6.801,3.049 6.728,3.011 6.651,3.011C6.573,3.011 6.501,3.049 6.458,3.113L4.26,6.374C3.997,6.792 3.858,7.273 3.858,7.764C3.858,9.248 5.112,10.454 6.653,10.454Z" android:fillAlpha="0.2" />
+    <path android:fillColor="#FF000000" android:pathData="M3.053,5.008C3.77,5.008 4.353,4.446 4.353,3.756C4.353,3.528 4.288,3.304 4.163,3.106L3.142,1.593C3.122,1.563 3.088,1.545 3.052,1.545C3.016,1.545 2.982,1.563 2.962,1.593L1.94,3.11C1.818,3.304 1.753,3.528 1.753,3.756C1.753,4.446 2.336,5.008 3.053,5.008Z" android:fillAlpha="0.2" />
+</vector>

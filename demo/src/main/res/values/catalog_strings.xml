@@ -1,4 +1,25 @@
 <resources>
+    <string name="icon_gallery">Icons</string>
+    <string name="icon_search_hint">Search by icon name</string>
+    <string name="icon_group_filled">Filled</string>
+    <string name="icon_group_outlined">Outlined</string>
+    <string name="icon_group_weather">Weather</string>
+    <string name="icon_group_bitmap">Bitmaps</string>
+    <string name="icon_group_count">%1$s · %2$d</string>
+    <plurals name="icon_gallery_hint">
+        <item quantity="one">%1$d icon · Tap to copy the Kotlin reference</item>
+        <item quantity="other">%1$d icons · Tap to copy the Kotlin reference</item>
+    </plurals>
+    <string name="icon_copy_reference">Copy reference</string>
+    <string name="icon_copied">Copied %1$s</string>
+    <string name="catalog_group_navigation">Navigation and layout</string>
+    <string name="catalog_group_lists">Lists and cards</string>
+    <string name="catalog_group_controls">Buttons and selection controls</string>
+    <string name="catalog_group_progress">Progress and loading</string>
+    <string name="catalog_group_paging">Paging and carousels</string>
+    <string name="catalog_group_input">Text input</string>
+    <string name="catalog_group_overlays">Messages and overlays</string>
+    <string name="catalog_group_pickers">Pickers and images</string>
     <string name="sample_press_count">Sample presses: %1$d</string>
     <string name="sample_click">Activate sample</string>
     <string name="intro_switch">Test switch clicks, dragging, loading feedback and disabled states.</string>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="25.0dp" android:width="25.0dp" android:viewportWidth="25.0" android:viewportHeight="25.0" android:tint="@color/coui_icon_tint_neutral_ff000000_ffffffff" android:name="Download">
+    <path android:fillColor="#FF000000" android:pathData="M13.293,14.728L17.178,10.844L18.309,11.975L13.059,17.225C12.747,17.537 12.24,17.537 11.928,17.225L6.678,11.975L7.809,10.844L11.693,14.728V2.659H13.293V14.728ZM3.743,21.834V20.234H21.243V21.834H3.743Z" android:fillAlpha="0.85" android:fillType="evenOdd" />
+</vector>

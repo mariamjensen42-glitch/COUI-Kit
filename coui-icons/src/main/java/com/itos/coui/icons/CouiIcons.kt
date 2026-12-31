@@ -303,6 +303,183 @@ object CouiIcons {
         /** 填实云服务耳机图标的耳罩。 */
         val Headset: ImageVector
             @Composable get() = couiIconResource(R.drawable.coui_headset_filled)
+
+        val PackageDownload: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_package_download_filled)
+
+        val Layers: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_layers_filled)
+
+        val MusicNote: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_music_note_filled)
+
+        val Document: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_document_filled)
+
+        val Files: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_files_filled)
+
+        val Server: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_server_filled)
+
+        val SdCard: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sd_card_filled)
+
+        val VideoCamera: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_video_camera_filled)
+
+        val Widget: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_widget_filled)
+
+        val Briefcase: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_briefcase_filled)
+
+        val AppClock: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_app_clock_filled)
+
+        val Rocket: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_rocket_filled)
+
+        val Broom: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_broom_filled)
+
+        val Refresh: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_refresh_filled)
+
+        val SimCard: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sim_card_filled)
+
+        val Smartphone: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_smartphone_filled)
+
+        val Compass: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_compass_filled)
+
+        val BatteryLeaf: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_battery_leaf_filled)
+
+        val LogSettings: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_log_settings_filled)
+
+        val Cube: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cube_filled)
+
+        val Processor: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_processor_filled)
+
+        val Speedometer: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_speedometer_filled)
+
+        val NetworkBoost: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_network_boost_filled)
+
+        val CloudUpload: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cloud_upload_filled)
+
+        val CloudCode: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cloud_code_filled)
+
+        val CloudSync: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cloud_sync_filled)
+
+        val SignalBlocked: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_signal_blocked_filled)
+
+        val Globe: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_globe_filled)
+
+        val Fingerprint: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_fingerprint_filled)
+
+        val ShieldCode: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_shield_code_filled)
+
+        val EyeLock: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_eye_lock_filled)
+
+        val UserCheck: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_user_check_filled)
+
+        val MessageBlocked: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_message_blocked_filled)
+
+        val Child: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_child_filled)
+
+        val Keyhole: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_keyhole_filled)
+
+        val Safe: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_safe_filled)
+
+        val Warning: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_warning_filled)
+
+        val PhoneSearch: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_phone_search_filled)
+
+        val Toolkit: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_toolkit_filled)
+
+        val EyeOff: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_eye_off_filled)
+
+        val Eye: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_eye_filled)
+
+        val Feedback: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_feedback_filled)
+
+        val Pause: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_pause_filled)
+
+        val Play: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_play_filled)
+
+        val Building: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_building_filled)
+
+        val Thermometer: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_thermometer_filled)
+
+        val Shirt: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_shirt_filled)
+
+        val Fish: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_fish_filled)
+
+        val Bus: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_bus_filled)
+
+        val UmbrellaRain: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_umbrella_rain_filled)
+
+        val Flame: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_flame_filled)
+
+        val Snowflake: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_snowflake_filled)
+
+        val Droplet: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_droplet_filled)
+
+        val Sunrise: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sunrise_filled)
+
+        val Sunset: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sunset_filled)
+
+        val Leaf: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_leaf_filled)
+
+        val Lightbulb: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_lightbulb_filled)
+
+        val AiChip: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_ai_chip_filled)
+
+        val UserGroup: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_user_group_filled)
     }
 
     object Outlined {
@@ -414,6 +591,169 @@ object CouiIcons {
         /** com.oplus.account:drawable/menu_ic_setting_normal。 */
         val Setting: ImageVector
             @Composable get() = couiIconResource(R.drawable.coui_setting_outlined)
+
+        val Sort: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sort_outlined)
+
+        val OverlappingSquares: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_overlapping_squares_outlined)
+
+        val Toolkit: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_toolkit_outlined)
+
+        val ListAdd: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_list_add_outlined)
+
+        val SquareEdit: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_square_edit_outlined)
+
+        val Check: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_check_outlined)
+
+        val Star: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_star_outlined)
+
+        val ChevronDown: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_chevron_down_outlined)
+
+        val MapPin: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_map_pin_outlined)
+
+        val Minus: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_minus_outlined)
+
+        val CloudCheck: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cloud_check_outlined)
+
+        val RainMap: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_rain_map_outlined)
+
+        val Flashlight: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_flashlight_outlined)
+
+        val BoltCircle: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_bolt_circle_outlined)
+
+        val SlidersCircle: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sliders_circle_outlined)
+
+        val WaveformCircle: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_waveform_circle_outlined)
+
+        val GaugeCircle: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_gauge_circle_outlined)
+
+        val PenLine: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_pen_line_outlined)
+
+        val Calendar: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_calendar_outlined)
+
+        val Download: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_download_outlined)
+
+        val NetworkTree: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_network_tree_outlined)
+
+        val SlidersSquare: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sliders_square_outlined)
+
+        val Book: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_book_outlined)
+
+        val VoiceAi: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_voice_ai_outlined)
+
+        val ChartFile: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_chart_file_outlined)
+
+        val FileClock: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_file_clock_outlined)
+
+        val FileQuestion: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_file_question_outlined)
+    }
+
+    /** 逐小时天气图标。使用 Color.Unspecified 保留日夜配色。 */
+    object Weather {
+
+        val SunnyDay: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sunny_day_weather)
+
+        val SunnyNight: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sunny_night_weather)
+
+        val CloudyDay: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cloudy_day_weather)
+
+        val CloudyNight: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_cloudy_night_weather)
+
+        val Overcast: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_overcast_weather)
+
+        val Fog: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_fog_weather)
+
+        val Haze: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_haze_weather)
+
+        val Wind: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_wind_weather)
+
+        val RainShowers: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_rain_showers_weather)
+
+        val RainModerate: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_rain_moderate_weather)
+
+        val RainHeavy: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_rain_heavy_weather)
+
+        val RainStorm: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_rain_storm_weather)
+
+        val FreezingRain: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_freezing_rain_weather)
+
+        val Hail: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_hail_weather)
+
+        val Sleet: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sleet_weather)
+
+        val SnowLight: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_snow_light_weather)
+
+        val SnowHeavy: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_snow_heavy_weather)
+
+        val SnowStorm: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_snow_storm_weather)
+
+        val Thundershower: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_thundershower_weather)
+
+        val ThundershowersWithHail: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_thundershowers_with_hail_weather)
+
+        val Thunderstorm: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_thunderstorm_weather)
+
+        val FloatingDust: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_floating_dust_weather)
+
+        val SandDust: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sand_dust_weather)
+
+        val SandStorm: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_sand_storm_weather)
+
+        val Tornado: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_tornado_weather)
+
+        val Typhoon: ImageVector
+            @Composable get() = couiIconResource(R.drawable.coui_typhoon_weather)
     }
 
     /** 位图原件按 COUI 主题选择日夜资源。 */

@@ -7,6 +7,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -95,40 +96,53 @@ private fun DemoHome(dark: Boolean, preferences: DemoPreferences, onToggleTheme:
     var searching by rememberSaveable { mutableStateOf(false) }
     val rendering = remember { if (Build.VERSION.SDK_INT >= 34) runCatching { DemoRenderers() } else null }
     val renderers = rendering?.getOrNull()
-    val titles = listOf(stringResource(R.string.controls), stringResource(R.string.effects), stringResource(R.string.demo_settings))
-    val navigation = listOf(CouiIcons.Filled.Grid, DemoIcons.Effects, DemoIcons.Settings)
-    val selectedNavigation = listOf(CouiIcons.Filled.Grid, DemoIcons.EffectsSelected, DemoIcons.SettingsSelected)
+    val titles = listOf(stringResource(R.string.controls), stringResource(R.string.effects),
+        stringResource(R.string.icon_gallery), stringResource(R.string.demo_settings))
+    val navigation = listOf(CouiIcons.Filled.Grid, DemoIcons.Effects, CouiIcons.Outlined.Photo, DemoIcons.Settings)
+    val selectedNavigation = listOf(CouiIcons.Filled.Grid, DemoIcons.EffectsSelected, CouiIcons.Filled.Photo,
+        DemoIcons.SettingsSelected)
+    val showIcons = page == 2
+    val searchable = page == 0 || showIcons
     val selectPage: (Int) -> Unit = { target ->
         if (target != page) { page = target; query = ""; searching = false }
     }
     val pageState = rememberSaveableStateHolder()
-    val scrolls = List(3) { rememberScrollState() }
+    val scrolls = List(titles.size) { rememberScrollState() }
     val componentSearchScroll = rememberScrollState()
-    LaunchedEffect(query) { componentSearchScroll.scrollTo(0) }
-    val headers = List(3) { index -> CouiTopAppBarDefaults.exitUntilCollapsedScrollBehavior(scrolls[index]) }
+    val iconGrid = rememberLazyGridState()
+    val iconResults = rememberLazyGridState()
+    val grid = if (query.isBlank()) iconGrid else iconResults
+    LaunchedEffect(page, query) {
+        if (query.isNotBlank()) {
+            if (showIcons) iconResults.scrollToItem(0) else componentSearchScroll.scrollTo(0)
+        }
+    }
+    val headers = List(titles.size) { index ->
+        CouiTopAppBarDefaults.exitUntilCollapsedScrollBehavior(if (index == 2) iconGrid else scrolls[index])
+    }
     val colors = MaterialTheme.colorScheme
     val background = CouiPageDefaults.themeColors(dark).background
     // 源 Activity 在窗口转场中仍可见，导航不拆掉结果行及其按压退场；返回时保留查询。
     val open: (String) -> Unit = openPage
-    BackHandler(page == 0 && searching) { searching = false; query = "" }
+    BackHandler(searchable && searching) { searching = false; query = "" }
     CompositionLocalProvider(LocalCouiContourGlowEnabled provides contour) {
         val contentScroll = if (page == 0 && query.isNotBlank()) componentSearchScroll else scrolls[page]
         val behavior = headers[page]
         val header = behavior.state
-        val search = key(page) { rememberCouiSearchBarState(page == 0 && searching) }
+        val search = key(page) { rememberCouiSearchBarState(searchable && searching) }
         val density = LocalDensity.current
         // 输入法以目标高度通知显隐，让底栏从键盘开始收起的那一帧就在原处回弹。
-        val bottomBarVisible = !(page == 0 && searching && WindowInsets.imeAnimationTarget.getBottom(density) > 0)
+        val bottomBarVisible = !(searchable && searching && WindowInsets.imeAnimationTarget.getBottom(density) > 0)
         val imePadding = if (LocalWindowInfo.current.isWindowFocused) Modifier.imePadding() else Modifier
         Scaffold(modifier = Modifier.fillMaxSize()
             .nestedScroll(behavior.nestedScrollConnection), containerColor = background,
             topBar = {
-                if (page == 0) {
+                if (searchable) {
                     CollapsingTopAppBar(state = header, searchState = search, title = titles[page],
                         color = colors.onSurface, dark = dark) {
                             SearchBar(state = search, query = query, onQueryChange = { query = it },
                                 onExpandedChange = { searching = it; if (!it) query = "" },
-                                placeholder = stringResource(R.string.catalog_search_hint),
+                                placeholder = stringResource(if (showIcons) R.string.icon_search_hint else R.string.catalog_search_hint),
                                 cancelText = stringResource(R.string.catalog_search_cancel),
                                 clearDescription = stringResource(R.string.catalog_search_clear),
                                 dark = dark, shadowProgress = header.collapsedFraction)
@@ -172,8 +186,12 @@ private fun DemoHome(dark: Boolean, preferences: DemoPreferences, onToggleTheme:
             } ) { innerPadding ->
             pageState.SaveableStateProvider(page) {
                 val contentPadding = remember(header, innerPadding, density) { header.contentPadding(innerPadding, density) }
-                Column(Modifier.fillMaxSize().consumeWindowInsets(innerPadding).then(imePadding)
-                    .couiVerticalScroll(contentScroll).padding(contentPadding)
+                val body = Modifier.fillMaxSize().consumeWindowInsets(innerPadding).then(imePadding)
+                if (showIcons) {
+                    DemoIconGallery(query, grid, contentPadding, body, rendering?.exceptionOrNull())
+                    return@SaveableStateProvider
+                }
+                Column(body.couiVerticalScroll(contentScroll).padding(contentPadding)
                     .padding(bottom = 16.dp)) {
                     rendering?.exceptionOrNull()?.let { failure ->
                         Text(stringResource(R.string.renderer_error, failure.message ?: failure.javaClass.simpleName),

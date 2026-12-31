@@ -25,71 +25,92 @@ internal data class DemoCatalogEntry(val page: String, val title: Int, val icon:
 private val CatalogRowMinHeight = 52.dp
 
 internal val DemoWheelPickerEntries = listOf(
-    DemoCatalogEntry("wheel", R.string.picker_number_title) { DemoIcons.Tune },
+    DemoCatalogEntry("wheel", R.string.picker_number_title) { CouiIcons.Outlined.SlidersSquare },
     DemoCatalogEntry("timepicker", R.string.picker_time_title) { CouiIcons.Filled.Health },
     DemoCatalogEntry("countdownpicker", R.string.picker_countdown_title) { CouiIcons.Filled.Battery },
-    DemoCatalogEntry("datepicker", R.string.picker_date_title) { DemoIcons.Date },
+    DemoCatalogEntry("datepicker", R.string.picker_date_title) { CouiIcons.Outlined.Calendar },
 )
 
+internal class DemoCatalogGroup(val title: Int?, vararg val entries: DemoCatalogEntry)
+
 internal val DemoComponentGroups = listOf(
-    listOf(DemoCatalogEntry("switch", R.string.switch_title) { DemoIcons.Switch },
-        DemoCatalogEntry("stepper", R.string.stepper_title) { DemoIcons.Switch },
-        DemoCatalogEntry("tag", R.string.tag_title) { DemoIcons.Switch },
-        DemoCatalogEntry("segment", R.string.segment_title) { DemoIcons.Switch },
-        DemoCatalogEntry("sliders", R.string.slider_title) { DemoIcons.Tune },
-        DemoCatalogEntry("progress_bar", R.string.progress_bar_title) { DemoIcons.Tune },
-        DemoCatalogEntry("scrollbar", R.string.scrollbar_title) { CouiIcons.Filled.ListFilter },
-        DemoCatalogEntry("horizontal_progress", R.string.horizontal_progress_title) { DemoIcons.Tune },
-        DemoCatalogEntry("circular_progress", R.string.circular_progress_title) { CouiIcons.Filled.Health },
-        DemoCatalogEntry("loading_indicator", R.string.loading_indicator_title) { CouiIcons.Filled.Rings },
-        DemoCatalogEntry("badge", R.string.badge_title) { CouiIcons.Filled.Bell },
-        DemoCatalogEntry("round_image", R.string.round_image_title) { CouiIcons.Filled.Photo },
-        DemoCatalogEntry("top_tips", R.string.top_tips_title) { CouiIcons.Filled.Bell },
-        DemoCatalogEntry("snackbar", R.string.snackbar_title) { DemoIcons.Dialogs },
-        DemoCatalogEntry("card", R.string.card_title) { DemoIcons.Dialogs },
-        DemoCatalogEntry("shadow_card", R.string.shadow_card_title) { DemoIcons.Dialogs },
-        DemoCatalogEntry("empty_state", R.string.empty_state_title) { CouiIcons.Filled.Photo },
-        DemoCatalogEntry("sheet_handle", R.string.sheet_handle_title) { DemoIcons.Dialogs },
-        DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Filled.ListFilter },
-        DemoCatalogEntry("expandable_list", R.string.expandable_list_title) { CouiIcons.Filled.ListFilter },
-        DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
-        DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
-        DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
-        DemoCatalogEntry("icon_button", R.string.icon_button_title) { CouiIcons.Filled.Bell },
-        DemoCatalogEntry("loading_button", R.string.loading_button_title) { CouiIcons.Filled.Rings },
-        DemoCatalogEntry("code_input", R.string.code_input_title) { CouiIcons.Filled.BookOpen },
-        DemoCatalogEntry("textfield", R.string.catalog_text_field) { CouiIcons.Filled.BookOpen }),
-    listOf(DemoCatalogEntry("sheets", R.string.sheet_title) { DemoIcons.Dialogs },
-        DemoCatalogEntry("dialogs", R.string.dialog_title) { DemoIcons.Dialogs },
-        DemoCatalogEntry("menu", R.string.menu_title) { CouiIcons.Outlined.Popup }),
-    listOf(DemoCatalogEntry("appbar", R.string.catalog_appbar) { DemoIcons.Title },
+    DemoCatalogGroup(R.string.catalog_group_navigation,
+        DemoCatalogEntry("appbar", R.string.catalog_appbar) { DemoIcons.Title },
         DemoCatalogEntry("search", R.string.catalog_search) { CouiIcons.Outlined.Search },
-        DemoCatalogEntry("navigation", R.string.catalog_navigation) { CouiIcons.Filled.Lab },
-        DemoCatalogEntry("single_chip", R.string.chip_title) { CouiIcons.Filled.Grid },
-        DemoCatalogEntry("pager", R.string.pager_title) { CouiIcons.Filled.Grid },
-        DemoCatalogEntry("banner", R.string.banner_title) { CouiIcons.Filled.Grid },
-        DemoCatalogEntry("tab_row", R.string.tab_row_title) { CouiIcons.Filled.Grid },
-        DemoCatalogEntry("chip", R.string.chip_tab_title) { CouiIcons.Filled.Grid },
+        DemoCatalogEntry("navigation", R.string.catalog_navigation) { CouiIcons.Filled.Compass },
         DemoCatalogEntry("fab", R.string.catalog_fab) { CouiIcons.Filled.Add },
-        DemoCatalogEntry("floatingtoolbar", R.string.catalog_floating_toolbar) { CouiIcons.Filled.AI }),
-    listOf(DemoCatalogEntry("wheel", R.string.catalog_wheel) { DemoIcons.Tune },
-        DemoCatalogEntry("calendar", R.string.picker_calendar_title) { CouiIcons.Filled.Health }),
+        DemoCatalogEntry("floatingtoolbar", R.string.catalog_floating_toolbar) { CouiIcons.Filled.Briefcase },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_lists,
+        DemoCatalogEntry("card", R.string.card_title) { CouiIcons.Filled.Widget },
+        DemoCatalogEntry("shadow_card", R.string.shadow_card_title) { CouiIcons.Filled.Layers },
+        DemoCatalogEntry("badge", R.string.badge_title) { CouiIcons.Filled.Bell },
+        DemoCatalogEntry("empty_state", R.string.empty_state_title) { CouiIcons.Filled.Photo },
+        DemoCatalogEntry("expand_arrow", R.string.expand_arrow_title) { CouiIcons.Outlined.ChevronDown },
+        DemoCatalogEntry("expandable_list", R.string.expandable_list_title) { CouiIcons.Filled.ListFilter },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_controls,
+        DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
+        DemoCatalogEntry("icon_button", R.string.icon_button_title) { CouiIcons.Outlined.Star },
+        DemoCatalogEntry("loading_button", R.string.loading_button_title) { CouiIcons.Filled.Refresh },
+        DemoCatalogEntry("switch", R.string.switch_title) { DemoIcons.Switch },
+        DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
+        DemoCatalogEntry("stepper", R.string.stepper_title) { CouiIcons.Outlined.ListAdd },
+        DemoCatalogEntry("sliders", R.string.slider_title) { CouiIcons.Outlined.SlidersCircle },
+        DemoCatalogEntry("tag", R.string.tag_title) { DemoIcons.Switch },
+        DemoCatalogEntry("single_chip", R.string.chip_title) { CouiIcons.Filled.Grid },
+        DemoCatalogEntry("segment", R.string.segment_title) { DemoIcons.Switch },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_progress,
+        DemoCatalogEntry("progress_bar", R.string.progress_bar_title) { CouiIcons.Filled.MusicNote },
+        DemoCatalogEntry("horizontal_progress", R.string.horizontal_progress_title) { DemoIcons.Tune },
+        DemoCatalogEntry("circular_progress", R.string.circular_progress_title) { CouiIcons.Filled.Speedometer },
+        DemoCatalogEntry("loading_indicator", R.string.loading_indicator_title) { CouiIcons.Filled.Rings },
+        DemoCatalogEntry("scrollbar", R.string.scrollbar_title) { CouiIcons.Filled.ListFilter },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_paging,
+        DemoCatalogEntry("pager", R.string.pager_title) { CouiIcons.Outlined.OverlappingSquares },
+        DemoCatalogEntry("banner", R.string.banner_title) { CouiIcons.Filled.Photo },
+        DemoCatalogEntry("tab_row", R.string.tab_row_title) { CouiIcons.Outlined.LayoutSpliced },
+        DemoCatalogEntry("chip", R.string.chip_tab_title) { CouiIcons.Filled.Grid },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_input,
+        DemoCatalogEntry("textfield", R.string.catalog_text_field) { CouiIcons.Filled.Pen },
+        DemoCatalogEntry("code_input", R.string.code_input_title) { CouiIcons.Filled.ShieldCode },
+        DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_overlays,
+        DemoCatalogEntry("top_tips", R.string.top_tips_title) { CouiIcons.Filled.Info },
+        DemoCatalogEntry("snackbar", R.string.snackbar_title) { DemoIcons.Dialogs },
+        DemoCatalogEntry("menu", R.string.menu_title) { CouiIcons.Outlined.Popup },
+        DemoCatalogEntry("dialogs", R.string.dialog_title) { DemoIcons.Dialogs },
+        DemoCatalogEntry("sheets", R.string.sheet_title) { CouiIcons.Filled.Document },
+        DemoCatalogEntry("sheet_handle", R.string.sheet_handle_title) { CouiIcons.Outlined.Minus },
+    ),
+    DemoCatalogGroup(R.string.catalog_group_pickers,
+        DemoCatalogEntry("wheel", R.string.catalog_wheel) { CouiIcons.Outlined.SlidersSquare },
+        DemoCatalogEntry("calendar", R.string.picker_calendar_title) { CouiIcons.Outlined.Calendar },
+        DemoCatalogEntry("round_image", R.string.round_image_title) { CouiIcons.Filled.Photo },
+    ),
 )
 
 internal val DemoEffectGroups = listOf(
-    listOf(DemoCatalogEntry("effect_shadow", R.string.shadow_title) { CouiIcons.Filled.Rings },
+    DemoCatalogGroup(null,
+        DemoCatalogEntry("effect_shadow", R.string.shadow_title) { CouiIcons.Filled.Rings },
         DemoCatalogEntry("effect_fusion", R.string.fusion_title) { CouiIcons.Filled.Add },
         DemoCatalogEntry("effect_backdrop", R.string.backdrop_title) { CouiIcons.Filled.Radar },
         DemoCatalogEntry("effect_material", R.string.material_title) { DemoIcons.Switch },
-        DemoCatalogEntry("effect_floating_panel", R.string.floating_panel_title) { CouiIcons.Filled.Radar }),
+        DemoCatalogEntry("effect_floating_panel", R.string.floating_panel_title) { CouiIcons.Filled.Radar },
+    ),
 )
 
 @Composable
-internal fun DemoCatalog(groups: List<List<DemoCatalogEntry>>, open: (String) -> Unit, enabled: Boolean = true,
+internal fun DemoCatalog(groups: List<DemoCatalogGroup>, open: (String) -> Unit, enabled: Boolean = true,
     query: String = "") {
     val needle = query.trim()
     var hasMatches = false
-    groups.forEach { entries ->
+    groups.forEach { group ->
+        val entries = group.entries
         val matches = entries.mapNotNull { entry ->
             if (catalogSearchMatches(entry, needle)) entry to entry.page
             else if (entry.page == "wheel") {
@@ -99,7 +120,7 @@ internal fun DemoCatalog(groups: List<List<DemoCatalogEntry>>, open: (String) ->
         if (matches.isNotEmpty()) {
             hasMatches = true
             key(entries.first().page) {
-                Group {
+                Group(title = group.title?.let { stringResource(it) }) {
                     matches.forEachIndexed { index, (entry, route) -> key(entry.page) {
                         DemoPreference(Modifier.heightIn(min = CatalogRowMinHeight),
                             title = stringResource(entry.title), enabled = enabled, onClick = { open(route) }, icon = {

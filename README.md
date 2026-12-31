@@ -107,6 +107,7 @@ dependencies {
 
 | 文档                                                      | 说明                                                           |
 |-----------------------------------------------------------|----------------------------------------------------------------|
+| [产品需求文档（PRD）](docs/development/product-requirements.md) | 产品目标、范围、质量要求与需求维护流程                           |
 | [快速开始](docs/guide/getting-started.md)                 | 依赖配置、第一个组件、背景源与常见问题                         |
 | [组件目录](docs/components/README.md)                     | 布局容器、顶栏/底栏、搜索、开关、滑条、弹窗、分段选择器与图标  |
 | [Nav3 页面转场](docs/components/predictive-back.md)       | 为现有返回栈选用 AOSP 或 ChatGPT 转场预设                      |

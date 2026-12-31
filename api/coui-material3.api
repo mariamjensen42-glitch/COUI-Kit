@@ -1,0 +1,13 @@
+public final class com/itos/coui/material3/CouiMaterial3Style : com/itos/coui/theme/CouiStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun ProvideContent-KTwxG1Y (JLandroidx/compose/ui/text/TextStyle;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public fun minimumInteractiveComponentSize (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public fun themeDefaults (ZLandroidx/compose/runtime/Composer;I)Lcom/itos/coui/theme/CouiThemeDefaults;
+}
+
+public final class com/itos/coui/material3/HctColorKt {
+	public static final fun enhanceHctColor-DxMtmZc (JD)J
+}

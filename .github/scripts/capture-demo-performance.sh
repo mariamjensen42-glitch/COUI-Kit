@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+output="$RUNNER_TEMP/coui-demo-performance"
+serial="${ANDROID_SERIAL:?缺少 Android Emulator Runner 提供的序列号}"
+package=com.itos.coui.demo
+apk=demo/build/outputs/apk/release/demo-release.apk
+mkdir -p "$output"
+trap 'adb -s "$serial" logcat -d -t 2000 > "$output/logcat.txt" 2>&1 || true' EXIT
+
+printf '%s\n' "$GITHUB_SHA" > "$output/commit.txt"
+sha256sum "$apk" > "$output/apk-sha256.txt"
+[[ "$serial" == emulator-* ]]
+[[ "$(adb -s "$serial" shell getprop ro.kernel.qemu)" == 1 ]]
+adb -s "$serial" install -r "$apk"
+adb -s "$serial" shell wm dismiss-keyguard
+adb -s "$serial" shell cmd window user-rotation lock 0
+adb -s "$serial" shell settings put global window_animation_scale 1
+adb -s "$serial" shell settings put global transition_animation_scale 1
+adb -s "$serial" shell settings put global animator_duration_scale 1
+adb -s "$serial" shell setprop debug.hwui.renderer skiavk
+adb -s "$serial" shell am start -S -W -n "$package/.MainActivity"
+adb -s "$serial" shell dumpsys gfxinfo "$package" > "$output/gfxinfo.txt"
+grep -F 'Pipeline=Skia (Vulkan)' "$output/gfxinfo.txt"
+
+"$RUNNER_TEMP/coui-perf-venv/bin/python" demo/tools/multi_choice_perf.py \
+  --serial "$serial" --out "$output/measurements" --runs 1 --capture-only

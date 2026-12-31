@@ -11,7 +11,8 @@
 | Actions 手动运行 Demo 打包   | 构建所选受信任分支，日常使用 main                                                              |
 | 发布 GitHub Release     | 从该 Release 的 Tag 构建固定签名 Demo，验签后将 APK 附到对应 Release                              |
 | Actions 手动选择发行 Tag 运行 Demo 打包 | 为已有 Release 补发该 Tag 的签名 APK，同名附件须与新构建的校验和一致 |
-| 指向 main 的 PR           | 自动执行 Note、库与 Demo Lint、Demo debug/release 与库发行构建，Android 检查通过后上传 Demo Release APK   |
+| 指向 main 的 PR           | 自动执行 Note、Lint、Demo debug/release、库发行文件和 ABI 检查，保留 Compose 编译报告，Android 检查通过后保留 Demo Release APK |
+| Actions 手动运行 Demo 多选弹窗帧时间采集 | 在独立模拟器运行多选弹窗场景，保留 Perfetto trace、帧统计和设备信息 |
 | Actions 手动运行发布库预览版     | 构建并检查库产物，上传 GitHub Packages；见[发布指南](publishing.md)                               |
 | 推送发行 Tag               | 正式版和 Alpha 的发布渠道见[发布指南](publishing.md#渠道与版本来源) |
 
@@ -49,6 +50,9 @@ Demo 工作流将密钥放在 Runner 临时目录，仅在签名步骤传入同�
 - [Note 工作流](../../.github/workflows/verify-notes.yml)检查目录、格式、链接与归档封印，归档比较使用 PR base SHA。
 - [Demo 打包工作流](../../.github/workflows/demo-ci.yml)签名并验证 APK，再由独立 job 将发行 Tag 的 APK 附到已有 Release。构建 job 持有只读权限，上传 job 持有 `contents: write`。
 - PR Android 检查对 `coui`、`coui-material3` 与 `coui-icons` 分别执行 Lint，生成同版本的本地 Maven 产物及源码、API 文档，并运行共用的[发行检查脚本](../../.github/scripts/verify-maven-artifacts.cjs)。检查覆盖独立坐标、非空归档、模块依赖边界、许可及核心动画依赖版本声明。Maven 产物仅用于本地检查；[预览发布](publishing.md)独立手动触发。
+- `:dumpPublishedAbi` 使用与项目 Kotlin 对应的 Kotlin ABI Tools，从三个本地发行 AAR 的 `classes.jar` 生成 JVM ABI。PR 将结果与根目录 `api/` 对比。新增、移除或改变签名都会显示差异。确认兼容性和公开契约后，将改动涉及的 `.api` 文件随 PR 一起更新。ABI 检查覆盖 JVM 签名，组件行为、资源和源码兼容性仍按实际调用方验证。
+- PR 在库和 Demo 的 release 构建中通过 `-Pcoui.composeCompilerReports=true` 生成稳定性报告与汇总指标。Debug 构建单独执行，避免共用输出目录的文本报告被覆盖。诊断时用同一工具链的 release 报告定位到具体函数和参数。PR 不按全库比例或 `unstable` 总数设阈值。
+- [多选弹窗帧时间工作流](../../.github/workflows/demo-performance.yml)仅手动触发，使用无发行凭据的 Demo Release 和 API 36 x86_64 模拟器，确认 Skia Vulkan 后每种窗口配置采集一轮。结果用于检查脚本、交互和 trace，真机基线及发布验收条件见[交互性能验收](validation.md#交互性能验收)。
 
 Demo 分支构建与 PR 检查的新任务取消同一分支的旧任务。同一 Tag 的 Demo 发行串行执行，进行中的任务会继续运行。库发布也保留正在上传的任务并串行执行。失败时查看 Actions 中的报错与诊断附件，修复原因；不关闭 Lint、R8 或增加整包 keep 来使检查表面通过。Lint 警告按其实际影响处理，不新增历史问题 baseline。
 

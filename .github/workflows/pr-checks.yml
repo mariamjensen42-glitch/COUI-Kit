@@ -47,14 +47,24 @@ jobs:
         run: git diff --check "$BASE_SHA" HEAD
       - name: 检查发行 Tag 版本与渠道
         run: node .github/scripts/central-release-version.cjs --self-check
-      - name: 执行 Lint、Demo 构建与库发行构建
+      - name: 执行 Lint、Demo 构建和发行 ABI 提取
         run: |
           set -euo pipefail
-          ./gradlew :coui:lintDebug :coui-material3:lintDebug :coui-icons:lintDebug :demo:lintRelease :demo:assembleDebug :demo:assembleRelease \
-            :coui:publishAllPublicationsToLocalRepository :coui-material3:publishAllPublicationsToLocalRepository :coui-icons:publishAllPublicationsToLocalRepository \
-            --stacktrace 2>&1 | tee "$RUNNER_TEMP/coui-pr-build.log"
+          ./gradlew :demo:lintRelease :demo:assembleRelease :dumpPublishedAbi \
+            -Pcoui.composeCompilerReports=true --stacktrace 2>&1 | tee "$RUNNER_TEMP/coui-pr-build.log"
+          ./gradlew :coui:lintDebug :coui-material3:lintDebug :coui-icons:lintDebug :demo:assembleDebug \
+            --stacktrace 2>&1 | tee -a "$RUNNER_TEMP/coui-pr-build.log"
       - name: 检查三个库的发行文件与依赖
         run: node .github/scripts/verify-maven-artifacts.cjs
+      - name: 比较三个库的发行 ABI
+        run: git diff --no-index -- api build/reports/published-abi
+      - name: 上传 Compose 编译报告
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: compose-compiler-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: '*/build/reports/compose-compiler/**'
+          retention-days: 14
       - name: 上传 Demo Release APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -69,5 +79,7 @@ jobs:
           name: pr-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/coui-pr-build.log
-            **/build/reports/**
+            build/reports/**
+            */build/reports/**
+            !*/build/reports/compose-compiler/**
           retention-days: 14

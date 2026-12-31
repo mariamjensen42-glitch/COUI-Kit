@@ -39,6 +39,8 @@ python -X utf8 demo/tools/multi_choice_perf.py --serial SERIAL --out $perfOut
 
 用 `summary.json` 对比每轮应用截止时间错过数、连续超时样本与 P95/P99，用 `frames.csv` 和 `.pftrace` 回溯具体帧。帧统计按场景、Demo 进程和显示帧编号聚合，记录应用图层的实际结束时间与期望截止时间之差。可关联输入和显示帧时，首开还记录应用收到抬手到首个弹窗显示帧结束的时间。实机触摸到屏幕发光的延迟需另行测量。模拟器结果用于发现异常，发布结论以真机复测为准。
 
+也可在 Actions 手动运行「Demo 多选弹窗帧时间采集」。模拟器每种窗口配置采集一轮。下载 `demo-performance-*` 中的 `measurements`、提交 SHA、APK 校验和和渲染信息，核对场景及采样完整性。
+
 ## 文档与静态检查
 
 检查 UTF-8 编码、相对链接、章节锚点和目录可达性。示例与当前公开 API 对照，移动页面时检查其他文档、PR 模板、AGENTS 和活跃 Note 的入站链接
@@ -59,12 +61,15 @@ Note 检查只覆盖目录、格式、链接和归档封印。检查整个分支
 
 ~~~sh
 node .github/scripts/central-release-version.cjs --self-check
-./gradlew :coui:lintDebug :coui-material3:lintDebug :coui-icons:lintDebug :demo:lintRelease :demo:assembleDebug :demo:assembleRelease \
-  :coui:publishAllPublicationsToLocalRepository :coui-material3:publishAllPublicationsToLocalRepository :coui-icons:publishAllPublicationsToLocalRepository
+./gradlew :demo:lintRelease :demo:assembleRelease :dumpPublishedAbi -Pcoui.composeCompilerReports=true
+./gradlew :coui:lintDebug :coui-material3:lintDebug :coui-icons:lintDebug :demo:assembleDebug
 node .github/scripts/verify-maven-artifacts.cjs
+git diff --no-index -- api build/reports/published-abi
 ~~~
 
-本地 Maven 产物仅用于检查，未上传。自动检查不含单测或设备测试，详见 [CI 与 PR 检查](ci.md)。固定签名与[发布](publishing.md)由维护者负责，带凭据的 Gradle 任务使用 `--no-configuration-cache`
+仅更新 ABI 基线时，运行 `./gradlew :dumpPublishedAbi`，检查差异后从 `build/reports/published-abi` 复制有意更新的 `.api` 文件到根目录 `api/`。Compose 编译报告位于各模块的 `build/reports/compose-compiler/`。
+
+本地 Maven 产物仅用于检查，未上传。PR 自动检查不含单测或设备测试，详见 [CI 与 PR 检查](ci.md)。固定签名与[发布](publishing.md)由维护者负责，带凭据的 Gradle 任务使用 `--no-configuration-cache`
 
 自动化行为测试的选择与建设顺序见[测试建议](testing-plan.md)。
 

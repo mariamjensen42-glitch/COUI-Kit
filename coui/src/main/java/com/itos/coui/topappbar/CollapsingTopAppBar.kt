@@ -1,11 +1,12 @@
 package com.itos.coui.topappbar
 
-import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicText
@@ -19,7 +20,6 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -64,17 +64,11 @@ fun CollapsingTopAppBar(
         couiTextStyle(typeface, 700, with(density) { CouiCollapsingAppBarDefaults.expandedTitleSize.toPx() },
             1f, includeFontPadding = false, density = density)
     }
-    val descent = remember(titleStyle, density) { Paint().apply {
-        typeface = Typeface.create(Typeface.create("sans-serif-semibold", Typeface.NORMAL),
-            titleStyle.fontWeight?.weight ?: 700, false)
-        textSize = with(density) { titleStyle.fontSize.toPx() }
-    }.fontMetrics.descent }
     val titleHeight = with(density) {
         (if (hasSearchBar) CouiCollapsingAppBarDefaults.titleHeight else CouiCollapsingAppBarDefaults.titleOnlyHeight)
             .roundToPx().toFloat()
     }
     val collapsedHeight = with(density) { CouiCollapsingAppBarDefaults.collapsedTitleHeight.roundToPx().toFloat() }
-    val titleBottom = with(density) { CouiCollapsingAppBarDefaults.titleBottom.toPx().toInt().toFloat() }
     val start = with(density) {
         (if (hasSearchBar) CouiCollapsingAppBarDefaults.titleStart else CouiCollapsingAppBarDefaults.titleOnlyStart)
             .toPx().toInt().toFloat()
@@ -101,7 +95,9 @@ fun CollapsingTopAppBar(
         backgroundAlpha = if (!hasSearchBar) 1f else
             maxOf((state.contentOffsetPx / (30 * density.density)).coerceIn(0f, 1f), p),
         topExtension = { with(density) { offset.toDp() } }, useCouiBlur = useCouiBlur) {
-        Layout(modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars.withMultiWindowStatusBar()), content = {
+        val topInsets = if (hasSearchBar) CouiTopAppBarDefaults.windowInsets.only(WindowInsetsSides.Top)
+            else WindowInsets.statusBars.withMultiWindowStatusBar()
+        Layout(modifier = Modifier.windowInsetsPadding(topInsets), content = {
             BasicText(title, Modifier.semantics { heading() }.graphicsLayer {
                 alpha = if (hasSearchBar) (1f - f) * searchState.contentAlpha else 1f
                 scaleX = (1f - (1f - collapsedScale) * titleFraction) *
@@ -113,14 +109,18 @@ fun CollapsingTopAppBar(
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (searchBar != null) Box(propagateMinConstraints = true) { searchBar() }
         }) { children, constraints ->
-            val titleNode = children[0].measure(constraints.copy(minWidth = 0, minHeight = 0,
+            // 搜索标题区额外的高度留在标题下方，展开位置和大字号避让与普通大标题一致。
+            val expanded = CouiTopAppBarDefaults.expandedHeight.roundToPx()
+            val titleMaxHeight = if (hasSearchBar) minOf(expanded, constraints.maxHeight) else constraints.maxHeight
+            val titleNode = children[0].measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = titleMaxHeight,
                 maxWidth = (constraints.maxWidth - 2 * start.roundToInt()).coerceAtLeast(0)))
+            val expandedY = if (hasSearchBar) {
+                expandedTitleTopPx(expanded).coerceIn(0f, (titleMaxHeight - titleNode.height).toFloat())
+            } else CouiCollapsingAppBarDefaults.titleOnlyTop.toPx()
             val search = children.getOrNull(1)?.measure(constraints.copy(minWidth = constraints.maxWidth, minHeight = 0))
             val remainingTitle = (titleHeight - offset).coerceAtLeast(if (hasSearchBar) 0f else collapsedHeight)
             val searchY = remainingTitle
             layout(constraints.maxWidth, (searchY + (search?.height ?: 0)).roundToInt()) {
-                val expandedY = if (hasSearchBar) titleHeight - titleBottom - titleNode.height + descent
-                    else with(density) { CouiCollapsingAppBarDefaults.titleOnlyTop.toPx() }
                 val collapsedY = titleHeight - collapsedHeight +
                     (collapsedHeight - titleNode.height * (if (hasSearchBar) 1f else collapsedScale)) / 2
                 val titleY = expandedY + (collapsedY - expandedY) * titleFraction - offset

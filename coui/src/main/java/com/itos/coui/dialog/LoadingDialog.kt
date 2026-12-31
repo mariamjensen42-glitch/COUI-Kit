@@ -13,7 +13,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,12 +82,16 @@ fun LoadingDialog(
                 .heightIn(min = LoadingDialogDefaults.minHeight)
                 .padding(horizontal = LoadingDialogDefaults.horizontalPadding, vertical = LoadingDialogDefaults.verticalPadding)
                 .semantics(mergeDescendants = true) {
+                    progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
                     liveRegion = LiveRegionMode.Polite
                 },
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(LoadingDialogDefaults.spacing, Alignment.CenterVertically),
         ) {
-            LoadingIndicator(Modifier.size(LoadingDialogDefaults.indicatorSize), dark = dark)
+            LoadingIndicator(
+                modifier = Modifier.size(LoadingDialogDefaults.indicatorSize).clearAndSetSemantics {},
+                dark = dark,
+            )
             BasicText(
                 text = message,
                 style = rememberDialogTextStyle(DialogTextKind.Loading).copy(color = colors.message, textAlign = TextAlign.Center),

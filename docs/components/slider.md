@@ -1,6 +1,6 @@
-# Slider 滑动选择条
+# Slider 与 RangeSlider 滑动选择条
 
-`Slider` 用于调节音量、亮度等连续数值，也支持固定档位的分段选择。组件位于 `com.itos.coui.slider`，逻辑值与保存时机由宿主持有。
+`Slider` 调节单个数值，`RangeSlider` 用两个滑块选择区间。两者位于 `com.itos.coui.slider`，都支持连续调节和分段选择。宿主持有数值并决定保存时机。
 
 - **系统版本要求**：支持库最低系统版本（API 31+）。
 - **核心特性**：支持连续调节与分段吸附（`steps` / `showTickMarks`）、区分实时回调（`onValueChange`）与结束提交回调（`onValueChangeFinished`）、支持横向惯性与键盘方向键；不依赖背景采样源。
@@ -32,6 +32,30 @@ fun VolumeSliderExample(
 省略 `colors` 时（例如最小调用 `Slider(value = value, onValueChange = onValueChange)`），滑条按当前 `dark`、`enabled` 与 `CouiTheme` 自动生成配色；`shape` 默认使用胶囊形 `CouiCapsuleShape`（外观规则详见[外观与预设](../guide/appearance.md)）。
 
 请在 `onValueChange` 中立即更新传给滑条的内存值：若设置来自 DataStore 等异步来源，用已保存的值初始化内存状态；拖动期间若较早的保存结果回传给 `value`，滑条会将其视为外部修改并结束当前手势。需要在调整结束后保存时，通过 `onValueChangeFinished` 提交最新内存值。
+
+## 双端区间选择
+
+下面的滑条初始选中 20 到 80，两个滑块至少相隔 10 个数值单位。每次调整任一端，`onValueChange` 都会返回完整的 `ClosedFloatingPointRange<Float>`。
+
+~~~kotlin
+@Composable
+fun RangeSliderExample() {
+    var selection by remember { mutableStateOf(20f..80f) }
+    RangeSlider(
+        modifier = Modifier.fillMaxWidth(),
+        value = selection,
+        onValueChange = { selection = it },
+        valueRange = 0f..100f,
+        minSeparation = 10f,
+    )
+}
+~~~
+
+- 点击轨道时，最近的滑块移动到点击位置。只有按住滑块才能拖动，拖动中间的高亮区域不会平移区间。
+- 两端不能交叉。默认允许重合，重合后向数值减小的方向拖动下限，向数值增大的方向拖动上限。键盘和无障碍可分别聚焦两端。
+- 连续拖动松手后，惯性在可到达的边界停止。分段选择始终按整个 `valueRange` 等分。例如在 `0f..100f` 上设置 `steps = 9` 和 `minSeparation = 15f`，下限为 20 时，上限最低为 40。
+- 当 `minSeparation > 0f` 时，达到最小间距后继续向内拖动，阻力会逐渐增大。额外位移最多为设定间距的一半，且不超过有效轨道长度的 1/5。越界期间不吸附刻度，选中值保持在合法边界。松手后滑块回到该边界，回弹结束时调用 `onValueChangeFinished`。上例中上限最多可再向内移动 7.5 个单位，选中区间仍为 `20f..40f`。
+- `value` 的两端必须在 `valueRange` 内且有序，间距须满足 `minSeparation`。最小间距必须有限，范围为 0 到滑条跨度。违反约束会抛出 `IllegalArgumentException`。最小间距等于跨度时不能调整。
 
 ## 分段选择与结束提交
 
@@ -113,8 +137,9 @@ fun ScrollableSliderPageExample(
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
 | `modifier` | `Modifier` | 外层修饰符（内置最小尺寸 `144.dp × 48.dp`）。 |
-| `value` | 必填 | 受控当前数值，必须为有限浮点值。 |
-| `onValueChange` | 必填 | 数值变化时的实时回调。 |
+| `value` | 必填 | 单端传入 `Float`，双端传入 `ClosedFloatingPointRange<Float>`。 |
+| `onValueChange` | 必填 | 实时返回与 `value` 类型相同的新值。 |
+| `minSeparation` | `0f` | 仅 `RangeSlider` 支持，使用与 `valueRange` 相同的数值单位。 |
 | `colors` | `null` | 轨道、拇指与刻度配色；为 `null` 时按 `dark`、`enabled` 与主题自动生成。 |
 | `dark` | `CouiTheme.isDark` | 控制深浅色与按压光效模式。 |
 | `shape` | `CouiCapsuleShape` | 轨道裁剪轮廓，可按需覆盖。 |

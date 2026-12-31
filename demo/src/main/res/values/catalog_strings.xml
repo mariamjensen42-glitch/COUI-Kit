@@ -2,7 +2,7 @@
     <string name="sample_press_count">Sample presses: %1$d</string>
     <string name="sample_click">Activate sample</string>
     <string name="intro_switch">Test switch clicks, dragging, loading feedback and disabled states.</string>
-    <string name="intro_sliders">Compare continuous, stepped and unmarked value adjustment.</string>
+    <string name="intro_sliders">Adjust a value or range with continuous or stepped sliders.</string>
     <string name="intro_checkbox">Check radio buttons, standalone and whole-row checkboxes, including disabled states.</string>
     <string name="intro_dialogs">Compare bottom and center dialogs, actions, input and material.</string>
     <string name="intro_menu">Open list menus to test checks, submenus and scrolling.</string>
@@ -74,7 +74,7 @@
     <string name="settings_about">About this example</string>
     <string name="about_hero_brand" translatable="false">ColorOS</string>
     <string name="settings_coui_version">COUI version</string>
-    <string name="style_reference_version" translatable="false">17.0.1</string>
+    <string name="style_reference_version" translatable="false">17.0.3</string>
     <string name="settings_local">Local example</string>
     <string name="settings_demo_only">Choices apply only to this demo and do not change system settings.</string>
     <string name="settings_switch_drag">Tap or drag the switch</string>

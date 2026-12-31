@@ -74,8 +74,10 @@ internal class CouiSliderRenderer(
         val centerY = (height.toInt() / 2).toFloat()
         val start = 14f * density
         val length = motion.length
-        val fraction = motion.visualFraction
-        val thumbX = start + length * if (rtl) 1f - fraction else fraction
+        val startFraction = motion.visualStart
+        val endFraction = motion.visualEnd
+        val startX = start + length * if (rtl) 1f - startFraction else startFraction
+        val endX = start + length * if (rtl) 1f - endFraction else endFraction
         val trackRadius = 10f * density
         val backgroundRadius = backgroundHeight(motion) / 2f
         backgroundRect.set(start - backgroundRadius, centerY - backgroundRadius,
@@ -83,25 +85,29 @@ internal class CouiSliderRenderer(
         updateTrackPath(backgroundPath, backgroundBounds, backgroundRect)
         paint.color = colors.inactiveTrack.toArgb()
         canvas.drawPath(backgroundPath, paint)
-        val originX = if (rtl) start + length else start
-        rect.set(min(originX, thumbX) - trackRadius, centerY - trackRadius,
-            max(originX, thumbX) + trackRadius, centerY + trackRadius)
+        rect.set(min(startX, endX) - trackRadius, centerY - trackRadius,
+            max(startX, endX) + trackRadius, centerY + trackRadius)
         updateTrackPath(progressPath, progressBounds, rect)
         paint.color = colors.activeTrack.toArgb()
         canvas.drawPath(progressPath, paint)
-        val thumbRadius = motion.thumbRadius.value * density
+        val activeX = if (motion.activeStart) startX else endX
+        val otherX = if (motion.activeStart) endX else startX
+        val activeRadius = motion.thumbRadius.value * density
+        val otherRadius = CouiSliderMotion.RestThumbRadius * density
         if (tickCount > 0) {
             for (index in 0..tickCount) {
                 val markFraction = index.toFloat() / tickCount
                 val x = start + length * if (rtl) 1f - markFraction else markFraction
                 val markRadius = 3f * density
-                if (abs(x - thumbX) + markRadius > thumbRadius) {
-                    paint.color = if (markFraction <= fraction) colors.activeTick.toArgb() else colors.inactiveTick.toArgb()
-                    canvas.drawCircle(x, centerY, markRadius, paint)
-                }
+                if (abs(x - activeX) + markRadius <= activeRadius ||
+                    motion.isRange && abs(x - otherX) + markRadius <= otherRadius) continue
+                paint.color = if (markFraction >= startFraction && markFraction <= endFraction)
+                    colors.activeTick.toArgb() else colors.inactiveTick.toArgb()
+                canvas.drawCircle(x, centerY, markRadius, paint)
             }
         }
-        drawThumb(canvas, thumbX, centerY, thumbRadius, motion, colors, enabled)
+        if (motion.isRange) drawThumb(canvas, otherX, centerY, otherRadius, null, colors, enabled)
+        drawThumb(canvas, activeX, centerY, activeRadius, motion, colors, enabled)
         val glitterAlpha = (255.0 * (1.0 - exp(-ln(85.0) / 360.0 * motion.glitter.value.coerceAtLeast(0f)))).roundToInt()
         if (glitterAlpha > 0) {
             matrix.setScale(if (rtl) -rect.width() else rect.width(), 1f)
@@ -139,10 +145,10 @@ internal class CouiSliderRenderer(
 
     private fun drawThumb(
         canvas: Canvas, x: Float, y: Float, radius: Float,
-        motion: CouiSliderMotion, colors: CouiSliderColors, enabled: Boolean,
+        motion: CouiSliderMotion?, colors: CouiSliderColors, enabled: Boolean,
     ) {
-        val textureAlpha = (motion.texture.value * 2.55f).toInt().coerceIn(0, 255)
-        if (!enabled || textureAlpha <= 0) {
+        val textureAlpha = ((motion?.texture?.value ?: 0f) * 2.55f).toInt().coerceIn(0, 255)
+        if (motion == null || !enabled || textureAlpha <= 0) {
             paint.color = colors.thumb.toArgb()
             if (enabled) paint.setShadowLayer(4f * density, 0f, 2f * density, colors.thumbShadow.toArgb())
             canvas.drawCircle(x, y, radius, paint)

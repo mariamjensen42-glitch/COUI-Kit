@@ -4,6 +4,31 @@
 
 - **版本规则**：从 `17.0.0` 起，前两位跟随参考的 ColorOS 系统基线（如 `17.0`、`17.1`），第三位为该基线下的库正式版序号（同步发布至 Maven Central 与 JitPack）；正式版之间的高频预览使用下一正式版的 `-alphaN` 后缀（仅发布至 JitPack）。`coui`、`coui-material3` 与 `coui-icons` 始终同版本同步发布。
 
+## [17.0.4-alpha1] - 2026-12-30
+
+- 新增独立加载指示器 [LoadingIndicator](docs/components/loading-indicator.md)，支持通过 `Modifier.size` 调整外径、通过 `strokeWidth` 设置圆环线宽。`LoadingDialog` 复用该组件，保留原有接口和默认外观。
+
+## [17.0.3] - 2026-12-30
+
+以下为相对 `17.0.2` 的全部库模块变更。
+
+### 新增与改进
+
+- 新增独立文字标签 `Chip`，支持前置图标、自定义内容、形状及拖动回弹。
+- 新增 `CouiTextKind.Chip`，与 `ChipTab` 共用文字预设。
+- 新增双端滑动条 `RangeSlider`，支持连续调节、分段吸附、惯性滑动、最小间距及越界回弹。
+- 新增 `BottomSheet` 居中显示模式，支持通过 `placement = CouiDialogPlacement.Center` 适配大屏设备。
+- 优化 `BottomSheet` 下拉关闭手势，下移距离不足面板高度的 20% 时松手自动回弹，避免短距离甩动误关。
+- 优化 `SegmentedControl` 普通填色模式的底轨配色，使其跟随当前主题。
+- 统一 `CollapsingTopAppBar` 搜索式顶栏与 `LargeTopAppBar` 的展开标题位置。
+- 修复拖动按钮及悬浮控件时，停顿或松手可能带动页面滚动的问题。
+
+### 升级说明
+
+- 对 `CouiTextKind` 使用穷举 `when` 的调用方需补充 `Chip` 分支。
+- 请重新编译调用 `BottomSheet` 的模块。原先在括号内按位置传入末尾 `content` 的调用，请改用具名参数或尾随 Lambda。
+- `17.0.3` 通过 Maven Central 与 JitPack 同步发布，核心库坐标分别为 `io.github.itoseo:coui:17.0.3` 与 `com.github.itoseo.coui-kit:coui:17.0.3`，请将使用的 COUI 模块统一升级至同一渠道的 `17.0.3`。
+
 ## [17.0.3-alpha4] - 2026-12-27
 
 ### 新增与改进

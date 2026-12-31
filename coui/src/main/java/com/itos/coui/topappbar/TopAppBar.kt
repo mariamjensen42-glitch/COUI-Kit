@@ -219,8 +219,7 @@ private fun AppBarLayout(
             navigation.placeRelative(padding, navigationY, zIndex = 1f)
             action.placeRelative(width - padding - action.width, (toolbarHeight - action.height) / 2, zIndex = 1f)
             val titleY = if (large) {
-                val expandedY = expanded - (CouiTopAppBarDefaults.expandedHeight -
-                    CouiCollapsingAppBarDefaults.titleOnlyTop).toPx()
+                val expandedY = expandedTitleTopPx(expanded)
                 val collapsedY = (collapsed - titleNode.height * scale) / 2f
                 if (curvedTitle) {
                     val verticalProgress = progress - arcOffset
@@ -240,6 +239,9 @@ private fun AppBarLayout(
         }
     }
 }
+
+internal fun Density.expandedTitleTopPx(expandedHeightPx: Int): Float =
+    expandedHeightPx - (CouiTopAppBarDefaults.expandedHeight - CouiCollapsingAppBarDefaults.titleOnlyTop).toPx()
 
 private fun TextStyle.withTitleOverrides(
     overrides: TextStyle,

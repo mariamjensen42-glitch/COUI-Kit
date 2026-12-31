@@ -181,18 +181,18 @@ class CouiTouchMotion(
         return max(1.03f, 1.03f + (1.2f - 1.03f) * (1f - decay))
     }
 
-    private fun rubber(distance: Float, ratio: Float, maximum: Float): Float =
-        if (maximum <= 0f) 0f else
-            sign(distance) * (1f - 1f / (abs(distance) * ratio / maximum + 1f)) * maximum
-
-    private fun inverseRubber(value: Float, ratio: Float, maximum: Float): Float {
-        if (maximum <= 0f) return value
-        val magnitude = abs(value)
-        if (magnitude >= maximum || ratio <= 0f) return sign(value) * maximum
-        return sign(value) * magnitude * maximum / (ratio * (maximum - magnitude))
-    }
-
     private companion object {
         val HandUpAreaInterpolator = PathInterpolator(0.55026454f, 0f, 0.8915344f, 0.18783069f)
     }
+}
+
+internal fun rubber(distance: Float, ratio: Float, maximum: Float): Float =
+    if (maximum <= 0f) 0f else
+        sign(distance) * (1f - 1f / (abs(distance) * ratio / maximum + 1f)) * maximum
+
+internal fun inverseRubber(value: Float, ratio: Float, maximum: Float): Float {
+    if (maximum <= 0f) return value
+    val magnitude = abs(value)
+    if (magnitude >= maximum || ratio <= 0f) return sign(value) * maximum
+    return sign(value) * magnitude * maximum / (ratio * (maximum - magnitude))
 }

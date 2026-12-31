@@ -6,6 +6,10 @@ COUI-Kit 以 ColorOS 17 组件为参考，同时保留以下视觉与交互微�
 
 ## 顶栏与搜索
 
+### 搜索式大标题对齐
+
+带常驻搜索的 `CollapsingTopAppBar` 与默认无导航按钮的 `LargeTopAppBar` 共用展开标题的顶部位置。ColorOS 17 设置首页按标题区底部和字体度量定位，库内把搜索标题区多出的高度留在标题下方，方便相邻页面的标题在侧滑时对齐。搜索框的停靠位置和折叠行程保持不变。见[折叠顶栏](../components/collapsing-app-bar.md)。
+
 ### 搜索展开按钮的融球效果
 
 - `TopAppBarSearch` 提供外侧 `action` 时，按钮通过融球效果从搜索胶囊中分离；收起时沿同一路径重新融合，支持文字、图标或自定义内容。
@@ -58,7 +62,7 @@ Demo 二级页统一使用 `LargeTopAppBar`（参考的原厂设置二级页使�
 | [Chip](../components/chip.md) | 沿用设置搜索历史的按压蒙层，最小高度调整为 32 dp，文字采用 ChipTab 的中等字重，支持按钮式拖动和回弹。 | 单个标签达到拖动阈值后接管手势。`ChipTabRow` 仍由分类栏处理横向滚动。 |
 | `ChipTab` | 投影复用库内顶栏胶囊按钮预设并随选中进度变化，减轻浅色背景上的底部亮带。 | 仅代表投影预设选择，不表示分类间距、滚动或边缘渐隐属于主动视觉定制。见 [CouiChipTabDefaults](../../coui/src/main/java/com/itos/coui/chip/CouiChipTabDefaults.kt) 与[装配依据](../../.agents/notes/implemented/feature/2026-10-24-chip-tab.md)。 |
 | [分段选择器](../components/segmented-control.md) | 亮色透明模式下，胶囊外轮廓沿用本库菜单的颜色处理（过亮描边按比例压低，内晕按透明度与模糊底色混合，减轻边缘泛白）。 | 混色属于本库定制，轮廓形状沿用原厂分段选择器的胶囊预设。见[分段选择器依据](../../.agents/notes/implemented/feature/2026-11-07-coui-segmented-control.md)。 |
-| `Slider` | 默认轨道采用 G2 平滑胶囊轮廓，背景、进度与光效共用同一 `Shape`；拇指保持圆形。 | 宿主可覆盖 `Shape`；平滑轨道不称为原厂默认。见 [Slider](../../coui/src/main/java/com/itos/coui/slider/Slider.kt) 与[滑条依据](../../.agents/notes/implemented/feature/2026-10-21-coui-slider.md)。 |
+| `Slider`、`RangeSlider` | 默认轨道采用 G2 平滑胶囊轮廓，背景、进度与光效共用同一 `Shape`，滑块保持圆形。双端选择是基于单端滑条的项目扩展。 | 宿主可覆盖 `Shape`。原厂对照覆盖字体设置页的单端滑条。见 [Slider](../../coui/src/main/java/com/itos/coui/slider/Slider.kt) 与[滑条依据](../../.agents/notes/implemented/feature/2026-10-21-coui-slider.md)。 |
 | `Switch` | 轨道和滑块采用平滑胶囊轮廓，滑块拉伸时保持平滑几何。 | 参考实现的滑块使用普通 `drawRoundRect`。见[开关依据](../../.agents/notes/implemented/feature/2026-10-27-coui-switch.md)。 |
 | `Switch` | 触摸取消（`CANCEL`）时不提交候选值，恢复宿主提供的 `checked`。 | 参考实现的 `CompoundButton` 在 `CANCEL` 后可能吸附并改变值；本库采用受控状态约定。见[开关依据](../../.agents/notes/implemented/feature/2026-10-27-coui-switch.md)。 |
 | `CalendarPicker` | 新选中日期的数字与选中圆同步放大，文字不额外淡入淡出。 | Calendar 17.3.70 的参考绘制仅改变圆半径和透明度，数字字号固定。见[月历依据](../../.agents/notes/implemented/feature/2026-11-01-coui-pickers.md)。 |

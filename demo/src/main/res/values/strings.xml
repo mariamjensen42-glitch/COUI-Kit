@@ -61,6 +61,8 @@
     <string name="continuous_slider">Continuous slider</string>
     <string name="section_slider">Slider with visible steps</string>
     <string name="implicit_slider">Stepped slider without tick marks</string>
+    <string name="range_slider">Continuous range slider</string>
+    <string name="section_range_slider">Stepped range with a minimum gap of 15</string>
     <string name="menu_scrollable">Long scrolling menu</string>
     <string name="menu_item_number">Item %1$d</string>
     <string name="left_accessory_toggle">Show left accessory</string>

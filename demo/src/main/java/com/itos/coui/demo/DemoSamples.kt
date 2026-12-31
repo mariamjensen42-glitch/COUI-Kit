@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.itos.coui.layout.Divider
 import com.itos.coui.layout.Group
+import com.itos.coui.slider.RangeSlider
 import kotlin.math.roundToInt
 
 @Composable
@@ -99,6 +100,32 @@ private fun SliderSample() {
             value = implicitStep, onValueChange = { implicitStep = it }, valueText = implicitStep.roundToInt().toString(),
             valueRange = 0f..10f, steps = 9, showTickMarks = false, enabled = enabled)
     }
+    Group {
+        RangeSliderSample(title = stringResource(R.string.range_slider), enabled = enabled)
+        Divider()
+        RangeSliderSample(title = stringResource(R.string.section_range_slider), enabled = enabled,
+            steps = 9, minSeparation = 15f)
+    }
+}
+
+@Composable
+private fun RangeSliderSample(title: String, enabled: Boolean, steps: Int = 0, minSeparation: Float = 0f) {
+    var lower by rememberSaveable { mutableFloatStateOf(20f) }
+    var upper by rememberSaveable { mutableFloatStateOf(80f) }
+    DemoPreference(title = title, enabled = enabled, value = "${lower.roundToInt()} – ${upper.roundToInt()}")
+    RangeSlider(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 8.dp),
+        value = lower..upper,
+        onValueChange = {
+            lower = it.start
+            upper = it.endInclusive
+        },
+        valueRange = 0f..100f,
+        minSeparation = minSeparation,
+        steps = steps,
+        showTickMarks = steps > 0,
+        enabled = enabled,
+    )
 }
 
 @Composable

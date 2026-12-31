@@ -185,11 +185,13 @@ Item(Modifier.couiButtonFeedback(CouiTheme.isDark, source, enabled, list = true)
 // RadioButton: 改用 selectable(selected, source, null, enabled, Role.RadioButton, onSelect)
 ```
 
-## Slider
+## Slider 与 RangeSlider
 
 拖动更新状态用 `onValueChange`，松手/键盘调节后持久化用 `onValueChangeFinished`：`Slider(Modifier.semantics { contentDescription = title }, value = level, onValueChange = { level = it }, valueRange = 0f..4f, steps = 3, showTickMarks = true, onValueChangeFinished = { onSave(level) })`。
 
 传入 `hapticEnabled = false` 可关闭滑条的内置触感反馈。
+
+双端选择用 `RangeSlider(value = selection, onValueChange = { selection = it }, valueRange = 0f..100f, minSeparation = 10f)`。宿主持有完整区间，例如 `20f..80f`。最小间距与取值范围单位相同，默认允许重合。
 
 - **避坑**：`steps` 只计端点**之间**点数（`0f..4f` 要 5 档传 `steps = 3`）；隐藏刻度设 `showTickMarks = false` 并保留 `steps`，删 `steps` 会失量化步进。
 

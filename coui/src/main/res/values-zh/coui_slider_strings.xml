@@ -1,0 +1,4 @@
+<resources>
+    <string name="coui_slider_lower">下限</string>
+    <string name="coui_slider_upper">上限</string>
+</resources>

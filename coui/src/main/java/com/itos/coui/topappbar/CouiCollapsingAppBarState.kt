@@ -37,6 +37,7 @@ object CouiCollapsingAppBarDefaults {
     val titleOnlyStart = 16.dp
     val titleOnlyTop = 54.dp
     val titleStart = 24.dp
+    /** 原厂搜索标题的底部边距。库内搜索标题与普通大标题共用顶部位置。 */
     val titleBottom = 18.dp
     val resultsStartOffset = 108.dp
     internal val titleOnlyBlurExtension = 8.dp

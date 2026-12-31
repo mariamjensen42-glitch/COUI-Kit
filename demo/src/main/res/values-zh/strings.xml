@@ -61,6 +61,8 @@
     <string name="continuous_slider">连续滑动选择条</string>
     <string name="section_slider">显示点位的分段选择条</string>
     <string name="implicit_slider">隐藏点位的步进选择条</string>
+    <string name="range_slider">连续双端滑动条</string>
+    <string name="section_range_slider">分段双端滑动条（最小间距 15）</string>
     <string name="menu_scrollable">可滚动长菜单</string>
     <string name="menu_item_number">第 %1$d 项</string>
     <string name="left_accessory_toggle">显示左侧附件</string>

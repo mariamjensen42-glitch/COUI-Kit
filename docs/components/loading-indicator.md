@@ -14,6 +14,8 @@ if (isLoading) {
 
 圆环默认大小为 40 dp，浅色模式用黑色，深色模式用白色。传入 `color` 可覆盖默认颜色，绘制时仍会叠加圆环的描边透明度。用 `Modifier.size` 调整大小，非正方形区域内的圆环按短边等比缩放并居中；原厂 `COUILottieLoadingView` 的 small / large 两档（16 dp / 26 dp）复用同一圆环动画，也可直接通过 `Modifier.size` 覆盖。
 
+用 `strokeWidth` 单独设置线宽。例如 `LoadingIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)`。省略线宽或传入 `Dp.Unspecified` 时，线宽为外径的 1/14。指定线宽须为有限正值，绘制时最大为半径，外径保持不变。
+
 ## 放在列表行末尾
 
 下面的示例由宿主传入当前状态文案。圆环自带不定进度语义，整行合并语义后，读屏服务可以一起读出任务和进度状态。

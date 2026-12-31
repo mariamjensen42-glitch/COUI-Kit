@@ -28,4 +28,4 @@ description: 在 Android Jetpack Compose 应用接入或使用 COUI-Kit（组件
 | 正文/窗口源、模糊、阴影、浮动表面、反馈、回弹、融球 | [backdrop-and-effects.md](references/backdrop-and-effects.md) |
 | `Scaffold`、顶栏/折叠/自定义、`NavigationBar`、`FloatingToolbar`、`Fab`、搜索、输入栏、`Pager`/`TabRow`、`couiScrollbar` | [bars-and-scaffold.md](references/bars-and-scaffold.md) |
 | `Menu`（行/按钮锚点）、`Dialog` 系列、`BottomSheet`、`Snackbar`、`TopTips` | [overlays.md](references/overlays.md) |
-| `Group`/`Item`/`Divider`、`Card`/`ShadowCard`、`Badge`、`RoundImage`、`ExpandArrow`、`Button`、`IconButton`、`LoadingButton`、`TextField`/`UnderlinedTextField`、`CodeInput`、`Switch`、`Checkbox`/`RadioButton`、`Slider`、`LoadingIndicator`、`CircularProgressBar`、`ProgressBar`、`Chip`、`ChipTabRow`、`SegmentedControl`、选择器 | [list-and-controls.md](references/list-and-controls.md) |
+| `Group`/`Item`/`Divider`、`Card`/`ShadowCard`、`Badge`、`RoundImage`、`ExpandArrow`、`Button`、`IconButton`、`LoadingButton`、`TextField`/`UnderlinedTextField`、`CodeInput`、`Switch`、`Checkbox`/`RadioButton`、`Slider`/`RangeSlider`、`LoadingIndicator`、`CircularProgressBar`、`ProgressBar`、`Chip`、`ChipTabRow`、`SegmentedControl`、选择器 | [list-and-controls.md](references/list-and-controls.md) |

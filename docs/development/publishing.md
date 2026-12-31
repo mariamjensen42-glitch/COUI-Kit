@@ -43,6 +43,8 @@ Packages 按分支、公开发行按 Tag 串行执行，不取消正在上传的
 
 发行使用 Alpha 和正式版。按版本类型创建 GitHub Release 草稿，手写正文。正式版使用不带预览后缀的版本，并取消 GitHub 的 Pre-release 标记。GitHub Release 可在正文就绪后公开，依赖可用状态按远端产物报告。
 
+公开 Release 会触发 [Demo 打包](ci.md#触发与产物)，验签通过后自动添加该 Tag 的 APK。发行页的 APK 状态以这次 Actions 运行结果为准。
+
 Release 正文按 `demo` 和实际有改动的库模块分组。每条以“新增”“优化”“重构”“移除”“调整”或其他符合变更的动词开头。`CHANGELOG.md` 的版本条目只记录库模块的变更及升级说明。
 
 推送一个 Tag 即可启动发布。

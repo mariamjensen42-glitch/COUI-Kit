@@ -24,6 +24,8 @@ Demo 的 versionCode 在 Gradle 中直接读取当前 HEAD 的 Git 提交总数�
 
 ## Consequences
 
+[Demo 签名 APK 自动上传 Release](2026-12-31-demo-release-attachment.md)补充发行触发与写权限范围，分支按需打包和固定签名决定仍适用。
+
 [库预览发布](2026-10-25-github-packages-preview.md)增加独立手动 GitHub Packages 上传及 PR 本地库发行构建，本篇继续持有 Demo 签名、按需打包和无单测边界。
 
 切换证书后，旧测试包需要卸载一次。GitHub 的提交标题判断发生在 job 条件，普通 push 可能保留 skipped 记录。GPU 效果与原厂一致性仍需设备验收。固定测试密钥仅用于 Demo，不复用其他 App 或 Maven GPG 密钥。

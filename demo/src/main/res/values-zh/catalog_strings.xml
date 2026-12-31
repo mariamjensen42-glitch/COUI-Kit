@@ -1,4 +1,24 @@
 <resources>
+    <string name="icon_gallery">图标</string>
+    <string name="icon_search_hint">搜索图标名称</string>
+    <string name="icon_group_filled">实心</string>
+    <string name="icon_group_outlined">描边</string>
+    <string name="icon_group_weather">天气</string>
+    <string name="icon_group_bitmap">位图</string>
+    <string name="icon_group_count">%1$s · %2$d</string>
+    <plurals name="icon_gallery_hint">
+        <item quantity="other">共 %1$d 个图标，点击复制 Kotlin 引用</item>
+    </plurals>
+    <string name="icon_copy_reference">复制引用</string>
+    <string name="icon_copied">已复制 %1$s</string>
+    <string name="catalog_group_navigation">导航与布局</string>
+    <string name="catalog_group_lists">列表与卡片</string>
+    <string name="catalog_group_controls">按钮与选择控件</string>
+    <string name="catalog_group_progress">进度与加载</string>
+    <string name="catalog_group_paging">分页与轮播</string>
+    <string name="catalog_group_input">文本输入</string>
+    <string name="catalog_group_overlays">提示与浮层</string>
+    <string name="catalog_group_pickers">选择器与图像</string>
     <string name="sample_press_count">已点击示例 %1$d 次</string>
     <string name="sample_click">点击示例</string>
     <string name="intro_switch">查看开关点击、拖动吸附、加载反馈与不可用状态。</string>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="32.0dp" android:width="32.0dp" android:viewportWidth="32.0" android:viewportHeight="32.0" android:tint="@color/coui_icon_tint_neutral_ff000000_ffffffff" android:name="Minus">
+    <path android:pathData="M9.199,16H22.799" android:strokeColor="#FF000000" android:strokeWidth="1.6" android:strokeLineCap="round" />
+</vector>

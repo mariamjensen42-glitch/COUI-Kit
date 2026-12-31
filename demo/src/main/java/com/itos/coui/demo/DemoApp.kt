@@ -7,6 +7,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -61,7 +62,8 @@ import kotlinx.coroutines.launch
 
 private const val ComponentsPage = 0
 private const val EffectsPage = 1
-private const val SettingsPage = 2
+private const val IconsPage = 2
+private const val SettingsPage = 3
 
 @RequiresApi(34)
 private class DemoRenderers {
@@ -99,11 +101,14 @@ private fun DemoHome(dark: Boolean, preferences: DemoPreferences, onToggleTheme:
     var rightAccessory by rememberSaveable { mutableStateOf(true) }
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
+    var searchPage by rememberSaveable { mutableIntStateOf(ComponentsPage) }
     val rendering = remember { if (Build.VERSION.SDK_INT >= 34) runCatching { DemoRenderers() } else null }
     val renderers = rendering?.getOrNull()
-    val titles = listOf(stringResource(R.string.controls), stringResource(R.string.effects), stringResource(R.string.demo_settings))
-    val navigation = listOf(CouiIcons.Filled.Grid, DemoIcons.Effects, DemoIcons.Settings)
-    val selectedNavigation = listOf(CouiIcons.Filled.Grid, DemoIcons.EffectsSelected, DemoIcons.SettingsSelected)
+    val titles = listOf(stringResource(R.string.controls), stringResource(R.string.effects),
+        stringResource(R.string.icon_gallery), stringResource(R.string.demo_settings))
+    val navigation = listOf(CouiIcons.Filled.Grid, DemoIcons.Effects, CouiIcons.Outlined.Photo, DemoIcons.Settings)
+    val selectedNavigation = listOf(CouiIcons.Filled.Grid, DemoIcons.EffectsSelected, CouiIcons.Filled.Photo,
+        DemoIcons.SettingsSelected)
     val pager = rememberPagerState { titles.size }
     val scope = rememberCoroutineScope()
     var selectedPage by remember { mutableIntStateOf(pager.currentPage) }
@@ -126,19 +131,27 @@ private fun DemoHome(dark: Boolean, preferences: DemoPreferences, onToggleTheme:
     }
     // 侧滑中途折返时保留查询和搜索结果的滚动位置。
     LaunchedEffect(pager.settledPage) {
-        if (pager.settledPage != ComponentsPage) closeSearch()
+        if (pager.settledPage != searchPage) closeSearch()
     }
     BackHandler(atRoot && (pager.currentPage != ComponentsPage || searching)) {
-        if (pager.currentPage == ComponentsPage) closeSearch() else selectPage(ComponentsPage)
+        if (searching && pager.currentPage == searchPage) closeSearch() else selectPage(ComponentsPage)
     }
     val componentSearchScroll = rememberScrollState()
-    LaunchedEffect(query) { componentSearchScroll.scrollTo(0) }
+    val iconGrid = rememberLazyGridState()
+    val iconResults = rememberLazyGridState()
+    LaunchedEffect(query, searchPage) {
+        if (searchPage == IconsPage) {
+            if (query.isNotBlank()) iconResults.scrollToItem(0)
+        } else {
+            componentSearchScroll.scrollTo(0)
+        }
+    }
     val colors = MaterialTheme.colorScheme
     val background = CouiPageDefaults.themeColors(dark).background
     CompositionLocalProvider(LocalCouiContourGlowEnabled provides contour) {
         val density = LocalDensity.current
         // 输入法以目标高度通知显隐，让底栏从键盘开始收起的那一帧就在原处回弹。
-        val bottomBarVisible = !(pager.currentPage == ComponentsPage && searching &&
+        val bottomBarVisible = !(pager.currentPage == searchPage && searching &&
             WindowInsets.imeAnimationTarget.getBottom(density) > 0)
         val imePadding = if (LocalWindowInfo.current.isWindowFocused) Modifier.imePadding() else Modifier
         Scaffold(modifier = Modifier.fillMaxSize(), containerColor = background,
@@ -183,20 +196,27 @@ private fun DemoHome(dark: Boolean, preferences: DemoPreferences, onToggleTheme:
                 userScrollEnabled = atRoot,
             ) { page ->
                 val scroll = rememberScrollState()
-                val behavior = CouiTopAppBarDefaults.exitUntilCollapsedScrollBehavior(scroll)
-                val contentScroll = if (page == ComponentsPage && query.isNotBlank()) componentSearchScroll else scroll
+                val showIcons = page == IconsPage
+                val pageQuery = if (page == searchPage) query else ""
+                val behavior = CouiTopAppBarDefaults.exitUntilCollapsedScrollBehavior(if (showIcons) iconGrid else scroll)
+                val contentScroll = if (page == ComponentsPage && pageQuery.isNotBlank()) componentSearchScroll else scroll
                 // 顶栏随本页移动，只采样本页正文。外层只负责常驻底栏。
                 Scaffold(
                     modifier = Modifier.fillMaxSize().clipToBounds().nestedScroll(behavior.nestedScrollConnection),
                     containerColor = background,
                     topBar = {
-                        if (page == ComponentsPage) {
-                            val search = rememberCouiSearchBarState(searching)
+                        if (page == ComponentsPage || showIcons) {
+                            val search = rememberCouiSearchBarState(searching && page == searchPage)
                             CollapsingTopAppBar(state = behavior.state, searchState = search, title = titles[page],
                                 color = colors.onSurface, dark = dark) {
-                                SearchBar(state = search, query = query, onQueryChange = { query = it },
-                                    onExpandedChange = { if (it) searching = true else closeSearch() },
-                                    placeholder = stringResource(R.string.catalog_search_hint),
+                                SearchBar(state = search, query = pageQuery, onQueryChange = { query = it },
+                                    onExpandedChange = { expanded ->
+                                        if (expanded) {
+                                            searchPage = page
+                                            searching = true
+                                        } else if (page == searchPage) closeSearch()
+                                    },
+                                    placeholder = stringResource(if (showIcons) R.string.icon_search_hint else R.string.catalog_search_hint),
                                     cancelText = stringResource(R.string.catalog_search_cancel),
                                     clearDescription = stringResource(R.string.catalog_search_clear),
                                     dark = dark, shadowProgress = behavior.state.collapsedFraction)
@@ -214,14 +234,17 @@ private fun DemoHome(dark: Boolean, preferences: DemoPreferences, onToggleTheme:
                         }
                     }
                     val contentPadding = remember(behavior, padding, density) { behavior.state.contentPadding(padding, density) }
-                    Column(Modifier.fillMaxSize().consumeWindowInsets(padding).then(imePadding)
-                        .couiVerticalScroll(contentScroll).padding(contentPadding).padding(bottom = 16.dp)) {
+                    val body = Modifier.fillMaxSize().consumeWindowInsets(padding).then(imePadding)
+                    if (showIcons) {
+                        val grid = if (pageQuery.isBlank()) iconGrid else iconResults
+                        DemoIconGallery(pageQuery, grid, contentPadding, body, rendering?.exceptionOrNull())
+                    } else Column(body.couiVerticalScroll(contentScroll).padding(contentPadding).padding(bottom = 16.dp)) {
                         rendering?.exceptionOrNull()?.let { failure ->
                             Text(stringResource(R.string.renderer_error, failure.message ?: failure.javaClass.simpleName),
                                 Modifier.padding(32.dp), color = colors.error)
                         }
                         when (page) {
-                            ComponentsPage -> DemoCatalog(DemoComponentGroups, openPage, query = query)
+                            ComponentsPage -> DemoCatalog(DemoComponentGroups, openPage, query = pageQuery)
                             EffectsPage -> EffectsCatalog(dark, preferences, openEffect)
                             SettingsPage -> SettingsDemo(dark, preferences, leftAccessory, { leftAccessory = it },
                                 rightAccessory, { rightAccessory = it }, onAbout = { openPage("about") },

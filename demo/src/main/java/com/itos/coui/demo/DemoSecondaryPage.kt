@@ -31,7 +31,9 @@ internal fun DemoSecondaryPage(page: String, dark: Boolean, preferences: DemoPre
     var fabPreset by rememberSaveable { mutableStateOf(CouiFabColor.Notes) }
     var roundedFab by rememberSaveable { mutableStateOf(false) }
     val catalogPage = if (DemoWheelPickerEntries.any { it.page == page }) "wheel" else page
-    val entry = (DemoComponentGroups + DemoEffectGroups).flatten().firstOrNull { it.page == catalogPage }
+    val entry = (DemoComponentGroups + DemoEffectGroups).firstNotNullOfOrNull { group ->
+        group.entries.firstOrNull { it.page == catalogPage }
+    }
     val title = entry?.title ?: R.string.settings_about
     if (page == "snackbar") {
         CompositionLocalProvider(LocalCouiContourGlowEnabled provides preferences.contour) {

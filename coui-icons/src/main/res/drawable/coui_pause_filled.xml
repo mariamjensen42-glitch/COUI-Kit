@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24.0dp" android:width="24.0dp" android:viewportWidth="72.0" android:viewportHeight="72.0" android:tint="@color/coui_icon_tint_neutral_ff000000_ffffffff" android:name="Pause">
+    <path android:fillColor="#FF000000" android:pathData="M23,17C21.8954,17 21,17.8954 21,19V53C21,54.1046 21.8954,55 23,55H28C29.1046,55 30,54.1046 30,53V19C30,17.8954 29.1046,17 28,17H23ZM44,17C42.8954,17 42,17.8954 42,19V53C42,54.1046 42.8954,55 44,55H49C50.1046,55 51,54.1046 51,53V19C51,17.8954 50.1046,17 49,17H44Z" android:fillType="evenOdd" />
+</vector>

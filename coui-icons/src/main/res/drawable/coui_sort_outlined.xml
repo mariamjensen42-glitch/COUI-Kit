@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24.0dp" android:width="24.0dp" android:viewportWidth="24.0" android:viewportHeight="24.0" android:name="Sort" android:tint="@color/coui_icon_tint_neutral_ff000000_ffffffff">
+    <path android:fillColor="#FF000000" android:pathData="M19.4245,5V15.254L20.6988,14.0447L21.8002,15.2053L19.1752,17.6964L17.8245,18.9782V17.1161V5H19.4245ZM15.9245,5.0216V6.8837V18.9999H14.3245V8.7458L13.0502,9.9551L11.9488,8.7946L14.5738,6.3034L15.9245,5.0216ZM8.9995,8.425H1.9995V6.825H8.9995V8.425ZM9.8745,12.8H1.9995V11.2H9.8745V12.8ZM1.9995,17.175H10.7495V15.575H1.9995V17.175Z" android:fillType="evenOdd" />
+</vector>

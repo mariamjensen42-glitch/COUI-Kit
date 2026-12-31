@@ -4,6 +4,8 @@
 
 图标需要显示通知红点或未读数量时，将 `Icon` 放入[消息角标](badge.md)的 `anchor` 槽。
 
+在 Demo 底部导航打开「图标」，可按实心、描边、天气和位图浏览。搜索名称或完整引用（如 `CouiIcons.Weather.CloudyDay`），点击图标即可复制 Kotlin 引用。
+
 ## 基本显示
 
 导入 `com.itos.coui.icon.Icon`，按图形源使用具名参数 `imageVector`、`painter` 或 `bitmap` 传入宿主提供的 `ImageVector`、`Painter` 或 `ImageBitmap`。单色图标省略 `tint` 即可继承 `CouiTheme.contentColor`（读取 `LocalCouiContentColor`，外层未提供时回退 `CouiTheme.colorScheme.onSurface`）：
@@ -56,9 +58,49 @@ Icon(
 | 变体与规则 | 说明 |
 | --- | --- |
 | `CouiIcons.Filled` / `CouiIcons.Outlined` | 矢量图标按实心与描边两套提供；部分单色图形（如 `Back`、`Next`、`Popup`、`Close`、`Add` 等）在两套样式中共用同一图形，另有仅提供单一风格的图标（如 `Search`、`Keyboard`、`Translate` 等仅提供 `Outlined`），完整清单见 [CouiIcons.kt](../../coui-icons/src/main/java/com/itos/coui/icons/CouiIcons.kt)。 |
-| 默认配色与 RTL 镜像 | 图标按原厂日夜配色提供中性黑白、半透明中性或功能色（蓝/绿/黄/橙/红）；仅 `Back` 与 `Next` 支持 RTL 自动镜像。 |
+| 默认配色与 RTL 镜像 | 图标按原厂日夜配色提供中性黑白、半透明中性或功能色（蓝/绿/黄/橙/红）；`Back`、`Next`、`Lightbulb`、`ListAdd`、`VoiceAi` 支持 RTL 自动镜像。 |
 | `Search` / `Back` / `Next` 等单色图标边界 | `Search`、`Back`、`Next`、`Close`、`Add`、`DarkLight`、`CloudData`、`Album` 与 `WandSpark` 的可见图形均为不透明单色；底栏状态透明度由 `NavigationBar` 自动应用，独立 `Fab` 默认以不透明白色染色（可通过 `contentColor` 覆盖）。 |
 | 传统 View 引用 | 矢量图形保存在 VectorDrawable 资源中（如 `@drawable/coui_wifi_filled`），传统 View 可直接引用并按 Android 日夜配置自动切换。 |
+
+## 手机管家图标
+
+下表未标变体的名称均位于 `CouiIcons.Filled`，例如 `CouiIcons.Filled.MusicNote`。使用 `tint = Color.Unspecified` 保留日夜配色。[原始资源对照表](../../coui/ICON_SOURCES.md#手机管家)列出了每个图标的来源。
+
+| 场景 | 图标 |
+| --- | --- |
+| 文件与媒体 | `PackageDownload`、`Layers`、`MusicNote`、`Document`、`Files`、`Server`、`SdCard`、`VideoCamera`、`Widget`、`Briefcase` |
+| 设备与工具 | `AppClock`、`Rocket`、`Broom`、`Refresh`、`SimCard`、`Smartphone`、`Compass`、`BatteryLeaf`、`LogSettings`、`Cube`、`Processor`、`Speedometer` |
+| 网络与云服务 | `NetworkBoost`、`CloudUpload`、`CloudCode`、`CloudSync`、`SignalBlocked`、`Globe` |
+| 隐私与安全 | `Fingerprint`、`ShieldCode`、`EyeLock`、`UserCheck`、`MessageBlocked`、`Child`、`Keyhole`、`Safe`、`Warning`、`PhoneSearch` |
+| 操作与布局 | `Outlined.Sort`、`Outlined.OverlappingSquares`、`Outlined.Toolkit`、`Filled.Toolkit` |
+
+## 天气、生活与操作图标
+
+逐小时天气图标通过 `CouiIcons.Weather` 访问。使用 `Color.Unspecified` 保留云层、日月与闪电的原色。资源保留各自的固有尺寸，在列表中可指定统一的显示区域。
+
+~~~kotlin
+Icon(
+    imageVector = CouiIcons.Weather.CloudyDay,
+    modifier = Modifier.size(28.dp),
+    contentDescription = weatherLabel,
+    tint = Color.Unspecified,
+)
+~~~
+
+以下名称位于对应的 `CouiIcons` 分组内，来源见[补充资源表](../../coui/ICON_SOURCES.md#天气生活与操作)。
+
+| 分组 | 图标 |
+| --- | --- |
+| `Filled` | `EyeOff`、`Eye`、`Feedback`、`Pause`、`Play`、`Building`、`Thermometer`、`Shirt` |
+| `Filled` | `Fish`、`Bus`、`UmbrellaRain`、`Flame`、`Snowflake`、`Droplet`、`Sunrise`、`Sunset` |
+| `Filled` | `Leaf`、`Lightbulb`、`AiChip`、`UserGroup` |
+| `Outlined` | `ListAdd`、`SquareEdit`、`Check`、`Star`、`ChevronDown`、`MapPin`、`Minus`、`CloudCheck` |
+| `Outlined` | `RainMap`、`Flashlight`、`BoltCircle`、`SlidersCircle`、`WaveformCircle`、`GaugeCircle`、`PenLine`、`Calendar` |
+| `Outlined` | `Download`、`NetworkTree`、`SlidersSquare`、`Book`、`VoiceAi`、`ChartFile`、`FileClock`、`FileQuestion` |
+| `Weather` | `SunnyDay`、`SunnyNight`、`CloudyDay`、`CloudyNight`、`Overcast`、`Fog`、`Haze`、`Wind` |
+| `Weather` | `RainShowers`、`RainModerate`、`RainHeavy`、`RainStorm`、`FreezingRain`、`Hail`、`Sleet`、`SnowLight` |
+| `Weather` | `SnowHeavy`、`SnowStorm`、`Thundershower`、`ThundershowersWithHail`、`Thunderstorm`、`FloatingDust`、`SandDust`、`SandStorm` |
+| `Weather` | `Tornado`、`Typhoon` |
 
 ## 显示位图
 

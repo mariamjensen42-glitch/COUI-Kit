@@ -138,15 +138,14 @@ private fun PickerBody(page: String, value: Long, onValueChange: (Long) -> Unit,
                 valueRange = 0..12, label = stringResource(R.string.picker_wheel_label),
                 wrap = wrap, enabled = enabled, formatter = { String.format(locale, "%02d", it) })
         }
-        "timepicker" -> DemoTimePicker(value = DemoTime(seconds / 3600, seconds / 60 % 60),
-            onValueChange = { onValueChange((it.hour * 3600 + it.minute * 60).toLong()) },
-            hourLabel = hour, minuteLabel = minute, is24Hour = is24Hour)
+        "timepicker" -> TimePicker(value = LocalTime.ofSecondOfDay(value),
+            onValueChange = { onValueChange(it.toSecondOfDay().toLong()) },
+            is24Hour = is24Hour, dark = dark)
         "countdownpicker" -> DemoCountdownPicker(value = DemoDuration(seconds / 3600, seconds / 60 % 60, seconds % 60),
             onValueChange = { onValueChange(it.totalSeconds.toLong()) }, hourLabel = hour,
             minuteLabel = minute, secondLabel = stringResource(R.string.picker_second))
-        "datepicker" -> DemoDatePicker(value = LocalDate.ofEpochDay(value), onValueChange = { onValueChange(it.toEpochDay()) },
-            yearLabel = stringResource(R.string.picker_year), monthLabel = stringResource(R.string.picker_month),
-            dayLabel = stringResource(R.string.picker_day), minDate = minDate, maxDate = maxDate)
+        "datepicker" -> DatePicker(value = LocalDate.ofEpochDay(value),
+            onValueChange = { onValueChange(it.toEpochDay()) }, minDate = minDate, maxDate = maxDate, dark = dark)
         "calendar" -> CalendarPicker(value = LocalDate.ofEpochDay(value), onValueChange = { onValueChange(it.toEpochDay()) },
             dark = dark, minDate = minDate, maxDate = maxDate)
     }

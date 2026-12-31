@@ -5,4 +5,7 @@
     <string name="coui_picker_calendar_year">年</string>
     <string name="coui_picker_calendar_month">月</string>
     <string name="coui_picker_calendar_day">日</string>
+    <string name="coui_picker_hour">小时</string>
+    <string name="coui_picker_minute">分钟</string>
+    <string name="coui_picker_period">上午或下午</string>
 </resources>

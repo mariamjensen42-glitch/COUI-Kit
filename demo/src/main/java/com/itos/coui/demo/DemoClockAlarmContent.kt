@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import com.itos.coui.chip.CouiChipTabItem
 import com.itos.coui.chip.ChipTabRow
 import com.itos.coui.layout.Divider
+import com.itos.coui.picker.TimePicker
 import com.itos.coui.text.Text as CouiText
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.rememberCouiTextStyle
@@ -52,10 +53,9 @@ internal fun DemoClockAlarmContent(
         stringResource(R.string.sheet_alarm_until, remaining / 60, remaining % 60),
         CouiTextKind.GroupFooter, summary, textAlign = TextAlign.Center)
     DemoSheetCard(dark = dark) {
-        DemoTimePicker(Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
-            DemoTime(time / 60, time % 60), { onTimeChange(it.hour * 60 + it.minute) },
-            stringResource(R.string.picker_hour), stringResource(R.string.picker_minute),
-            fillColumns = true, twoDigitHours = true)
+        TimePicker(Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+            LocalTime.of(time / 60, time % 60), { onTimeChange(it.hour * 60 + it.minute) },
+            is24Hour = true, fillColumns = true, twoDigitHours = true, dark = dark)
     }
     Spacer(Modifier.height(8.dp))
     AlarmTypeChoices(options.type, { onOptionsChange(options.copy(type = it)) }, dark)

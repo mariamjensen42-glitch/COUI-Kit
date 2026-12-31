@@ -61,9 +61,9 @@
 | 部分 | 可点击文本片段 | `COUIClickableSpan` W | 可借助 Compose 文本标注，缺独立 COUI 预设 |
 | 缺 | 竖向滑动条 | `COUIVerticalSeekBar` P·J | Slider 只有横向入口 |
 | 缺 | 图标滑动条 | `COUIIconSeekBar` PA·J | 缺配套图标滑动控件 |
-| 部分 | 公历日期滚轮 | `COUIDatePicker` PA·J·L | CalendarPicker 内置年月日编辑，独立滚轮在 Demo |
+| 部分 | 公历日期滚轮 | `COUIDatePicker` PA·J·L | [DatePicker](../components/pickers.md#公历日期滚轮datepicker) 公开年月日滚轮并供 CalendarPicker 共用，原厂可忽略年份与内联编辑分支待核 |
 | 缺 | 农历日期选择 | `COUILunarDatePicker` PA·J | CalendarPicker 仅公历 |
-| 部分 | 时间选择 | `COUITimePicker` PA·J<br>`COUITimeLimitPicker` PWA·J·L | DemoTimePicker 组合 WheelPicker，限制规则需单独核实 |
+| 部分 | 时间选择 | `COUITimePicker` PA·J<br>`COUITimeLimitPicker` PWA·J·L | [TimePicker](../components/pickers.md#时间滚轮timepicker) 公开 12/24 小时时间滚轮，原厂日期联动及 TimeLimitPicker 限时规则待核 |
 
 ## 弹窗、面板与声明
 
@@ -298,7 +298,7 @@ P 的 `FalseReportFeedbackActivity` 加载 `activity_false_report_feedback.xml`�
 | `COUIBanner`、`COUIPageIndicatorKit` | [Banner](../components/banner.md) 提供定时翻页和指示器，未开放任意页面变换器。 |
 | `COUISlideView` | [录音侧滑行](../../demo/src/main/java/com/itos/coui/demo/DemoRecordSwipeRow.kt) 由 DemoRecordSamples 调用。原厂另有 addItem、shrink、startDeleteAnimation。 |
 | `COUIExpandableRecyclerView` | [展开箭头](../components/expand-arrow.md) 只负责指示。原厂区分组点击、子项点击和组展开回调。 |
-| `COUINumberPicker`、`COUICalendarPicker` | [选择器](../components/pickers.md) 已公开。时间、日期和倒计时见 [Demo 组合](../../demo/src/main/java/com/itos/coui/demo/DemoWheelPresets.kt)，现有契约由宿主装配。 |
+| `COUINumberPicker`、`COUICalendarPicker` | [选择器](../components/pickers.md) 已公开。日期和时间滚轮已有独立入口，倒计时见 [Demo 组合](../../demo/src/main/java/com/itos/coui/demo/DemoWheelPresets.kt)。 |
 | `COUISeekBar`、`COUISectionSeekBar`、`COUIIntentSeekBar` | 对应[滑块](../components/slider.md)和[播放进度](../components/progress-bar.md)，不因类名不同重复计缺。 |
 | `COUIBottomSheetBehavior` | [BottomSheet](../components/bottom-sheet.md) 已覆盖展开和隐藏，尚无半展开停靠。 |
 | `COUIHintRedDot`、`COUIEmptyStateView` | 已有 [Badge](../components/badge.md)、[EmptyState](../components/empty-state.md)。 |

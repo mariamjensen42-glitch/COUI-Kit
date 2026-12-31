@@ -1,9 +1,9 @@
 # 选择器
 
-`WheelPicker` 提供受控的整数滚轮，`CalendarPicker` 提供受控的公历月历（支持点击标题切换内置年/月/日三列滚轮）。两者均由宿主持有当前值并在回调中更新，可直接放入页面或嵌入[弹窗](dialog.md)。
+`WheelPicker` 提供受控的整数滚轮，`CalendarPicker` 提供受控的公历月历（支持点击标题切换内置年/月/日三列滚轮）。另有 `DatePicker` 公历年月日滚轮和 `TimePicker` 小时与分钟滚轮。当前值均由宿主持有并通过回调更新，可直接放入页面或嵌入[弹窗](dialog.md)。
 
 - **平台版本门槛**：支持库的最低系统版本（API 31+），选择器本身无需宿主窗口背景源（`backdrop`）。
-- **公开范围**：库公开 `WheelPicker`、`CalendarPicker` 与整组选择线修饰符 `couiPickerSelectionLines`；时间、倒计时、AM/PM 多列组合与选择弹窗由宿主按需装配，不作为额外内置 Picker API 提供。
+- **公开范围**：库公开 `WheelPicker`、`DatePicker`、`TimePicker`、`CalendarPicker` 与整组选择线修饰符 `couiPickerSelectionLines`。倒计时与选择弹窗由宿主装配。
 
 ## 整数滚轮（`WheelPicker`）
 
@@ -73,6 +73,33 @@ fun TimeWheelExample(
   - `verticalFading = true` 开启上下边缘渐隐（会额外使用离屏合成）；`clockTypeface = true` 使用时钟数字字体（实际字形受设备字体支持情况影响）。
 - **选择线留白顺序**：`couiPickerSelectionLines(color, horizontalInset)` 绘制在内容后方，不改变高度、裁剪与输入。对称的垂直留白应放在 `couiPickerSelectionLines` 内侧，非对称留白放在外侧；大字号与较大 `diffusion` 的倒计时组合不适用这组标准选择线。
 
+## 公历日期滚轮（`DatePicker`）
+
+~~~kotlin
+DatePicker(
+    value = selectedDate,
+    onValueChange = onDateChange,
+    minDate = LocalDate.of(2026, 1, 15),
+    maxDate = LocalDate.of(2026, 12, 20),
+)
+~~~
+
+年月日列按当前地区格式排序。范围为闭区间，默认覆盖 1900-01-01 至 2100-12-31。宿主须确保 `minDate <= maxDate` 且当前值在范围内。切换年月会按实际月长和上下限修正日期，例如从 1 月 31 日切到平年 2 月得到 2 月 28 日。整月和完整日范围允许循环，受限范围在两端停止。月历内的编辑器共用此实现。
+
+## 时间滚轮（`TimePicker`）
+
+~~~kotlin
+TimePicker(
+    value = selectedTime,
+    onValueChange = onTimeChange,
+    is24Hour = false,
+)
+~~~
+
+默认采用系统小时制，也可显式指定。12 小时制按地区放置上午/下午列，小时从 11 滚到 12 或反向经过这两档时切换时段。分钟独立循环。切换小时制保留同一个 `LocalTime`，回调保留输入的秒和纳秒。使用 `fillColumns` 可让两列向中线靠拢并扩大触摸宽度，`twoDigitHours` 可补齐小时的前导零。
+
+两种滚轮都在跨刻度时请求更新，支持 `enabled`、`colors`、`dividerColor` 和默认中英文无障碍标签。确认后提交的场景由弹窗管理草稿。
+
 ## 公历月历（`CalendarPicker`）
 
 最小调用只需传入当前日期 `LocalDate` 与更新回调：
@@ -114,7 +141,7 @@ fun CalendarExample(
 
 ## 在弹窗中装配选择器
 
-将 `CalendarPicker` 或 `WheelPicker` 直接放入 `Dialog` 的 `content` 槽位即可实现弹窗选日期/时间，由弹窗持有草稿并在点击确认后提交：
+将所需的选择器直接放入 `Dialog` 的 `content` 槽位即可实现弹窗选日期/时间，由弹窗持有草稿并在点击确认后提交：
 
 ~~~kotlin
 @Composable
@@ -155,7 +182,7 @@ fun DatePickerDialogExample(
 
 ## 颜色与主题覆盖
 
-省略 `dark` 时默认读取 `CouiTheme.isDark`；省略 `colors` 时，`WheelPicker` 使用 `CouiPickerDefaults.wheelColors(dark)`，`CalendarPicker` 使用 `CouiCalendarDefaults.colors(dark)`，通用主题接入见[外观与预设](../guide/appearance.md)。
+省略 `dark` 时默认读取 `CouiTheme.isDark`；省略 `colors` 时，三种滚轮选择器使用 `CouiPickerDefaults.wheelColors(dark)`，`CalendarPicker` 使用 `CouiCalendarDefaults.colors(dark)`，通用主题接入见[外观与预设](../guide/appearance.md)。
 
 可通过 `copy(...)` 覆盖局部色彩角色，其中月历的 `accent` 为独立参数：
 
@@ -191,5 +218,5 @@ CalendarPicker(
 
 ## 源码与完整示例
 
-- **公开入口与预设**：[WheelPicker.kt](../../coui/src/main/java/com/itos/coui/picker/WheelPicker.kt)、[CalendarPicker.kt](../../coui/src/main/java/com/itos/coui/picker/CalendarPicker.kt)、[CouiCalendarDefaults.kt](../../coui/src/main/java/com/itos/coui/picker/CouiCalendarDefaults.kt)、[CouiPickerSelectionLines.kt](../../coui/src/main/java/com/itos/coui/picker/CouiPickerSelectionLines.kt)
+- **公开入口与预设**：[WheelPicker.kt](../../coui/src/main/java/com/itos/coui/picker/WheelPicker.kt)、[DatePicker.kt](../../coui/src/main/java/com/itos/coui/picker/DatePicker.kt)、[TimePicker.kt](../../coui/src/main/java/com/itos/coui/picker/TimePicker.kt)、[CalendarPicker.kt](../../coui/src/main/java/com/itos/coui/picker/CalendarPicker.kt)、[CouiCalendarDefaults.kt](../../coui/src/main/java/com/itos/coui/picker/CouiCalendarDefaults.kt)、[CouiPickerSelectionLines.kt](../../coui/src/main/java/com/itos/coui/picker/CouiPickerSelectionLines.kt)
 - **Demo 完整示例**：[DemoWheelPresets.kt](../../demo/src/main/java/com/itos/coui/demo/DemoWheelPresets.kt)、[DemoPickerDialog.kt](../../demo/src/main/java/com/itos/coui/demo/DemoPickerDialog.kt)、[DemoPickerSamples.kt](../../demo/src/main/java/com/itos/coui/demo/DemoPickerSamples.kt)

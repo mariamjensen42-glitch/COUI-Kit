@@ -8,6 +8,8 @@ Status: implemented
 
 ## Decision
 
+独立日期和时间入口的后续决定见[日期与时间滚轮公开契约](2026-12-31-date-time-pickers.md)。此处保留滚轮运动、月历和当时的公开范围依据。
+
 外部高度与多列选择线的当前装配见 [Modifier 与 Picker 布局](../architecture/2026-11-02-modifier-contracts-and-picker-layout.md)；本记录继续持有原厂运动、状态与视觉特化依据。
 
 公开 WheelPicker 与 CalendarPicker，组合预设和草稿留在 Demo。滚轮使用两路 Scroller、整数位移和原厂像素取整；跨项提交当前候选值。CANCEL 先终止旧帧任务，再吸附已有位移，不追加点击；普通长按 UP 保留已开始的单步，DOWN 先结算剩余位移，再检查新方向。禁用、移除停止动画；宿主拒绝候选时稳定后回到受控值。步长来自真实测量高度，区间基数以 Long 计算，避免每帧遍历 IntRange。

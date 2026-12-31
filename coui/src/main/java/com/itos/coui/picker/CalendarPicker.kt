@@ -25,13 +25,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.DisposableEffect
@@ -60,7 +58,6 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -70,7 +67,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.itos.coui.theme.CouiTheme
@@ -79,7 +75,6 @@ import com.itos.coui.icon.Icon
 import com.itos.coui.shape.CouiCapsuleShape
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.text.DateFormatSymbols
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -295,17 +290,17 @@ fun CalendarPicker(
         ) { editing ->
             if (editing) {
                 Box(Modifier.fillMaxWidth().height(CalendarBodyHeight), contentAlignment = Alignment.Center) {
-                    CalendarDateEditor(
-                        date = value,
+                    DatePicker(
+                        value = value,
                         minDate = minDate,
                         maxDate = maxDate,
-                        locale = locale,
                         yearLabel = yearLabel,
                         monthLabel = monthLabel,
                         dayLabel = dayLabel,
                         dark = dark,
-                        colors = colors,
-                        onChange = onValueChange,
+                        colors = CouiWheelColors(colors.hint, colors.foreground),
+                        dividerColor = colors.divider,
+                        onValueChange = onValueChange,
                     )
                 }
             } else {
@@ -529,124 +524,6 @@ private fun CalendarDayCell(
                 ),
                 maxLines = 1,
             )
-        }
-    }
-}
-
-@Composable
-private fun CalendarDateEditor(
-    date: LocalDate,
-    minDate: LocalDate,
-    maxDate: LocalDate,
-    locale: Locale,
-    yearLabel: String,
-    monthLabel: String,
-    dayLabel: String,
-    dark: Boolean,
-    colors: CouiCalendarColors,
-    onChange: (LocalDate) -> Unit,
-) {
-    val layoutDirection = LocalLayoutDirection.current
-    val pattern = remember(locale) { DateFormat.getBestDateTimePattern(locale, "yyyyMMMMdd") }
-    val order = remember(pattern, layoutDirection) {
-        val forward = pattern.toList().filter { it in "yMd" }.distinct()
-        if (layoutDirection == LayoutDirection.Rtl) forward.reversed() else forward
-    }
-    val chinese = locale.language == "zh"
-    val months = remember(locale) { DateFormatSymbols.getInstance(locale).shortMonths }
-    var pendingDate by remember { mutableStateOf(date) }
-    // 每次重组与外部已接受日期对账；同一帧的多列回调先在本地合成。
-    SideEffect { if (pendingDate != date) pendingDate = date }
-    val year = date.year
-    val month = date.monthValue
-    val minMonth = if (year == minDate.year) minDate.monthValue else 1
-    val maxMonth = if (year == maxDate.year) maxDate.monthValue else 12
-    val minDay = if (year == minDate.year && month == minDate.monthValue) minDate.dayOfMonth else 1
-    val maxDay = if (year == maxDate.year && month == maxDate.monthValue) {
-        maxDate.dayOfMonth
-    } else {
-        YearMonth.of(year, month).lengthOfMonth()
-    }
-
-    fun submit(next: LocalDate) {
-        val candidate = next.coerceIn(minDate, maxDate)
-        pendingDate = candidate
-        onChange(candidate)
-    }
-
-    fun submitYear(nextYear: Int) {
-        val base = pendingDate
-        val y = nextYear.coerceIn(minDate.year, maxDate.year)
-        val m = base.monthValue.coerceIn(
-            if (y == minDate.year) minDate.monthValue else 1,
-            if (y == maxDate.year) maxDate.monthValue else 12,
-        )
-        val d = base.dayOfMonth.coerceAtMost(YearMonth.of(y, m).lengthOfMonth())
-        submit(LocalDate.of(y, m, d))
-    }
-
-    fun submitMonth(nextMonth: Int) {
-        val base = pendingDate
-        val m = nextMonth.coerceIn(1, 12)
-        val d = base.dayOfMonth.coerceAtMost(YearMonth.of(base.year, m).lengthOfMonth())
-        submit(LocalDate.of(base.year, m, d))
-    }
-
-    fun submitDay(nextDay: Int) {
-        val base = pendingDate
-        submit(base.withDayOfMonth(nextDay.coerceIn(1, base.lengthOfMonth())))
-    }
-
-    Box(
-        Modifier.fillMaxWidth().height(CouiPickerDefaults.height + CouiPickerDefaults.padding * 2)
-            .couiPickerSelectionLines(colors.divider),
-    ) {
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            Row(
-                Modifier.fillMaxWidth().fillMaxHeight().padding(vertical = CouiPickerDefaults.padding),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                for (kind in order) {
-                    when (kind) {
-                        'y' -> WheelPicker(
-                            Modifier.width(CouiPickerDefaults.dateYearWidth),
-                            year,
-                            ::submitYear,
-                            minDate.year..maxDate.year,
-                            yearLabel,
-                            dark,
-                            colors = CouiWheelColors(colors.hint, colors.foreground),
-                            repeatIntervalMillis = 100,
-                            formatter = { if (chinese) "$it$yearLabel" else String.format(locale, "%d", it) },
-                        )
-                        'M' -> WheelPicker(
-                            Modifier.width(CouiPickerDefaults.dateMonthWidth),
-                            month,
-                            ::submitMonth,
-                            minMonth..maxMonth,
-                            monthLabel,
-                            dark,
-                            colors = CouiWheelColors(colors.hint, colors.foreground),
-                            wrap = minMonth == 1 && maxMonth == 12,
-                            repeatIntervalMillis = 200,
-                            formatter = { months[it - 1] },
-                        )
-                        'd' -> WheelPicker(
-                            Modifier.width(CouiPickerDefaults.columnWidth),
-                            date.dayOfMonth,
-                            ::submitDay,
-                            minDay..maxDay,
-                            dayLabel,
-                            dark,
-                            colors = CouiWheelColors(colors.hint, colors.foreground),
-                            wrap = minDay == 1 && maxDay == date.lengthOfMonth(),
-                            repeatIntervalMillis = 100,
-                            formatter = { if (chinese) "$it$dayLabel" else String.format(locale, "%02d", it) },
-                        )
-                    }
-                }
-            }
         }
     }
 }

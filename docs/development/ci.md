@@ -7,7 +7,7 @@
 | 操作                     | 结果                                                                               |
 |------------------------|----------------------------------------------------------------------------------|
 | main 普通 push           | Demo job 跳过，不占用 Android 构建 Runner                                                |
-| main 最新提交标题以 `[ci]` 开头 | 构建 itos 签名的 release，上传 APK 与对应 mapping                                           |
+| main 最新提交标题以 `[ci]` 开头 | 构建使用本仓库固定证书签名的 release，上传 APK 与对应 mapping                                 |
 | Actions 手动运行 Demo 打包   | 构建所选受信任分支，日常使用 main                                                              |
 | 指向 main 的 PR           | 自动执行 Note、库与 Demo Lint、Demo debug/release 与库发行构建，Android 检查通过后上传 Demo Release APK   |
 | Actions 手动运行发布库预览版     | 构建并检查库产物，上传 GitHub Packages；见[发布指南](publishing.md)                               |
@@ -19,19 +19,19 @@ Demo 下载位于对应 Actions run 的 Artifacts。本地与 CI 的 versionName
 
 ## 签名凭据
 
-本地配置见 [Demo 签名](../guide/demo.md#本地签名)。CI 与维护者本地构建使用同一把 `itos` 密钥，在仓库 Actions Secrets 配置：
+本地配置见 [Demo 签名](../guide/demo.md#本地签名)。CI 与维护者本地发行构建使用同一把 fork 专用密钥，在本仓库的 Actions Secrets 配置：
 
 | Secret                  | 内容                        |
 |-------------------------|---------------------------|
-| KEYSTORE                | itos keystore 的 Base64 内容 |
+| KEYSTORE                | Demo keystore 的 Base64 内容 |
 | KEYSTORE_PASSWORD       | keystore 密码               |
-| KEYSTORE_ALIAS          | `itos`                    |
+| KEYSTORE_ALIAS          | keystore 中的签名别名         |
 | KEYSTORE_ALIAS_PASSWORD | key 密码                    |
 
 例如由维护者上传仓库外的已有密钥，命令中的路径替换为实际路径，不将 Base64 写入终端输出或 Git：
 
 ~~~sh
-base64 < /path/to/itos.jks | gh secret set KEYSTORE --repo ItosEO/COUI-Kit
+base64 < /path/to/coui-demo.jks | gh secret set KEYSTORE --repo mariamjensen42-glitch/COUI-Kit
 ~~~
 
 其他三个字段通过 GitHub Settings → Secrets and variables → Actions 填写。PR 不注入这些凭据，使用 Runner 默认测试签名；包括 fork PR 在内，都不需要维护者密钥。构建代码通过 pull_request 执行，不使用 pull_request_target 执行贡献者代码。

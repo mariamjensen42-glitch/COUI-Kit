@@ -13,6 +13,8 @@
 
 COUI-Kit 参考 ColorOS 17 的「凝光视效」，提供背景模糊、材质混色、轮廓光、跟手动效以及常用组件。
 
+[项目网站](https://mariamjensen42-glitch.github.io/COUI-Kit/) · [图标浏览](https://mariamjensen42-glitch.github.io/COUI-Kit/icons/)
+
 ## 特点
 
 - **按需组合**：组件和效果既可独立取用，也可组合装配；可与 Material 3、Miuix 或自有设计体系混搭，无需替换宿主的 `Scaffold`、主题与导航。

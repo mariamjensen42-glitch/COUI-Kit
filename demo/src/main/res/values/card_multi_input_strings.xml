@@ -1,0 +1,9 @@
+<resources>
+    <string name="card_multi_input_title">Multiline input card</string>
+    <string name="intro_card_multi_input">Type or paste into the card. Try scrolling the text and reaching the character limit.</string>
+    <string name="card_multi_input_hint">Write a note</string>
+    <string name="card_multi_input_sample_line">An example paragraph</string>
+    <string name="card_multi_input_fill">Insert sample text</string>
+    <string name="card_multi_input_clear">Clear text</string>
+    <string name="card_multi_input_counter">Limit to 300 and show count</string>
+</resources>

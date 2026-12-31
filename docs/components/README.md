@@ -46,9 +46,11 @@
 | [滑动选择条](slider.md) | 单值与区间选择、连续调节、分段吸附和隐藏刻度 |
 | [进度条](progress-bar.md) | 显示播放和缓冲进度，支持自定义轨道粗细、按压背景、播放锥光、触摸跟手光和播放位置跳转 |
 | [滚动条](scrollbar.md) | 垂直滚动位置、滑块拖动和闲置淡出 |
+| [字母索引](touch-index.md) | 按字符定位列表项，支持紧凑点位和浮标 |
 | [水平进度条](horizontal-progress-bar.md) | 只读任务进度，按布局方向即时填充 |
 | [圆形进度条](circular-progress-bar.md) | 显示 0 到 100 的任务进度，支持弹簧跟随和立即复位 |
 | [加载指示器](loading-indicator.md) | 在页面或列表行内显示不定进度圆环，支持调整外径、线宽和颜色 |
+| [短弧加载指示器](arc-loading-indicator.md) | 带底环的旋转短弧，提供 18 dp 与 26 dp 两种尺寸 |
 | [Chip](chip.md) | 支持前置图标的操作标签，适用于搜索历史等场景 |
 | [分页器](pager.md) | 水平整页滑动、松手吸附和标签跳页 |
 | [自动轮播](banner.md) | 首尾循环、触摸暂停、粘连指示器与宽屏展开列表 |
@@ -59,9 +61,11 @@
 | [底部轻提示](snackbar.md) | 消息与可选操作，支持定时关闭和多行排版 |
 | [图标按钮](icon-button.md) | 圆形单图标操作，支持按压缩放与拖动形变 |
 | [加载按钮](loading-button.md) | 加载时禁用提交，显示带动态省略号的文字或三个圆点 |
+| [进度按钮](load-progress-button.md) | 同一胶囊内显示任务进度，支持开始、暂停、继续和重试 |
 | [按钮](button.md) | `Button` 胶囊操作按钮，支持文字、图标与自定义内容槽，提供主/次/透明三档、按压形变、跟手光与 API 34+ 自身背景模糊材质 |
 | [验证码输入](code-input.md) | 六位数字、获取操作与倒计时 |
 | [输入框](text-field.md) | `TextField` 无边框输入行、`TextFieldSelector` 前置选择器与 `UnderlinedTextField` 焦点下划线输入框 |
+| [多行输入卡](card-multi-input.md) | 固定视口、长文滚动与可选字数限制反馈 |
 | [消息输入栏](message-input-bar.md) | `MessageInputBar` 消息编辑、操作与底部渐变遮罩 |
 
 ## 浮层、选择器与图标

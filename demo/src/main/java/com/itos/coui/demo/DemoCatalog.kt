@@ -53,6 +53,7 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("button", R.string.catalog_button) { CouiIcons.Filled.AddCircle },
         DemoCatalogEntry("icon_button", R.string.icon_button_title) { CouiIcons.Outlined.Star },
         DemoCatalogEntry("loading_button", R.string.loading_button_title) { CouiIcons.Filled.Refresh },
+        DemoCatalogEntry("load_progress_button", R.string.load_progress_title) { CouiIcons.Filled.Rings },
         DemoCatalogEntry("switch", R.string.switch_title) { DemoIcons.Switch },
         DemoCatalogEntry("checkbox", R.string.checkbox_title) { DemoIcons.Checkbox },
         DemoCatalogEntry("stepper", R.string.stepper_title) { CouiIcons.Outlined.ListAdd },
@@ -66,7 +67,9 @@ internal val DemoComponentGroups = listOf(
         DemoCatalogEntry("horizontal_progress", R.string.horizontal_progress_title) { DemoIcons.Tune },
         DemoCatalogEntry("circular_progress", R.string.circular_progress_title) { CouiIcons.Filled.Speedometer },
         DemoCatalogEntry("loading_indicator", R.string.loading_indicator_title) { CouiIcons.Filled.Rings },
+        DemoCatalogEntry("arc_loading_indicator", R.string.arc_loading_indicator_title) { CouiIcons.Filled.Rings },
         DemoCatalogEntry("scrollbar", R.string.scrollbar_title) { CouiIcons.Filled.ListFilter },
+        DemoCatalogEntry("touch_index", R.string.touch_index_title) { CouiIcons.Filled.ListFilter },
     ),
     DemoCatalogGroup(R.string.catalog_group_paging,
         DemoCatalogEntry("pager", R.string.pager_title) { CouiIcons.Outlined.OverlappingSquares },
@@ -76,6 +79,7 @@ internal val DemoComponentGroups = listOf(
     ),
     DemoCatalogGroup(R.string.catalog_group_input,
         DemoCatalogEntry("textfield", R.string.catalog_text_field) { CouiIcons.Filled.Pen },
+        DemoCatalogEntry("card_multi_input", R.string.card_multi_input_title) { CouiIcons.Outlined.Keyboard },
         DemoCatalogEntry("code_input", R.string.code_input_title) { CouiIcons.Filled.ShieldCode },
         DemoCatalogEntry("message_input", R.string.message_input_title) { CouiIcons.Outlined.Keyboard },
     ),
@@ -173,6 +177,7 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "expand_arrow" -> R.string.intro_expand_arrow
     "expandable_list" -> R.string.intro_expandable_list
     "loading_indicator" -> R.string.intro_loading_indicator
+    "arc_loading_indicator" -> R.string.intro_arc_loading_indicator
     "badge" -> R.string.intro_badge
     "segment" -> R.string.intro_segment
     "message_input" -> R.string.intro_message_input
@@ -188,6 +193,9 @@ internal fun catalogDescription(page: String): Int = when (page) {
     "loading_button" -> R.string.intro_loading_button
     "code_input" -> R.string.intro_code_input
     "textfield" -> R.string.intro_text_field
+    "card_multi_input" -> R.string.intro_card_multi_input
+    "load_progress_button" -> R.string.intro_load_progress
+    "touch_index" -> R.string.intro_touch_index
     "floatingtoolbar" -> R.string.intro_floating_toolbar
     "wheel" -> R.string.intro_wheel
     "timepicker" -> R.string.intro_timepicker

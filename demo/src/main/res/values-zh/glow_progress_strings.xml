@@ -15,4 +15,10 @@
     <string name="loading_indicator_synced">便签已同步</string>
     <string name="loading_indicator_simulate">模拟同步</string>
     <string name="loading_indicator_size">圆环尺寸</string>
+    <string name="arc_loading_indicator_title">短弧加载指示器</string>
+    <string name="intro_arc_loading_indicator">比较圆环的尺寸和描边宽度，切换加载状态查看显隐。</string>
+    <string name="arc_loading_indicator_small">小号 · 18 dp</string>
+    <string name="arc_loading_indicator_large">大号 · 26 dp</string>
+    <string name="arc_loading_indicator_compact_thick">粗描边 · 18 dp</string>
+    <string name="arc_loading_indicator_show">显示加载状态</string>
 </resources>

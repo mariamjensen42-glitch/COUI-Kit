@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -54,6 +55,7 @@ internal fun DemoIconGallery(
     rendererError: Throwable? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val colors = CouiPageDefaults.themeColors()
     val copyLabel = stringResource(R.string.icon_copy_reference)
     val sections = remember(query) {
@@ -98,7 +100,7 @@ internal fun DemoIconGallery(
                             val clipboard = context.getSystemService(ClipboardManager::class.java)
                             clipboard?.setPrimaryClip(ClipData.newPlainText(copyLabel, reference))
                             if (Build.VERSION.SDK_INT < 33 && clipboard != null) {
-                                Toast.makeText(context, context.getString(R.string.icon_copied, reference),
+                                Toast.makeText(context, resources.getString(R.string.icon_copied, reference),
                                     Toast.LENGTH_SHORT).show()
                             }
                         }.padding(horizontal = 4.dp, vertical = 10.dp),

@@ -52,7 +52,7 @@ Demo 工作流将密钥放在 Runner 临时目录，仅在签名步骤传入同�
 - PR Android 检查对 `coui`、`coui-material3` 与 `coui-icons` 分别执行 Lint，生成同版本的本地 Maven 产物及源码、API 文档，并运行共用的[发行检查脚本](../../.github/scripts/verify-maven-artifacts.cjs)。检查覆盖独立坐标、非空归档、模块依赖边界、许可及核心动画依赖版本声明。Maven 产物仅用于本地检查；[预览发布](publishing.md)独立手动触发。
 - `:dumpPublishedAbi` 使用与项目 Kotlin 对应的 Kotlin ABI Tools，从三个本地发行 AAR 的 `classes.jar` 生成 JVM ABI。PR 将结果与根目录 `api/` 对比。新增、移除或改变签名都会显示差异。确认兼容性和公开契约后，将改动涉及的 `.api` 文件随 PR 一起更新。ABI 检查覆盖 JVM 签名，组件行为、资源和源码兼容性仍按实际调用方验证。
 - PR 在库和 Demo 的 release 构建中通过 `-Pcoui.composeCompilerReports=true` 生成稳定性报告与汇总指标。Debug 构建单独执行，避免共用输出目录的文本报告被覆盖。诊断时用同一工具链的 release 报告定位到具体函数和参数。PR 不按全库比例或 `unstable` 总数设阈值。
-- [多选弹窗帧时间工作流](../../.github/workflows/demo-performance.yml)仅手动触发，使用无发行凭据的 Demo Release 和 API 36 x86_64 模拟器，确认 Skia Vulkan 后每种窗口配置采集一轮。结果用于检查脚本、交互和 trace，真机基线及发布验收条件见[交互性能验收](validation.md#交互性能验收)。
+- [多选弹窗帧时间工作流](../../.github/workflows/demo-performance.yml)仅手动触发，使用无发行凭据的 Demo Release 和 API 36 x86_64 模拟器。模拟器使用 720 × 1600、280 dpi 和 Skia Vulkan，采样前以 ART `speed` 模式编译 Demo，每种窗口配置采集一轮。结果用于检查脚本、交互和 trace，真机基线及发布验收条件见[交互性能验收](validation.md#交互性能验收)。
 
 Demo 分支构建与 PR 检查的新任务取消同一分支的旧任务。同一 Tag 的 Demo 发行串行执行，进行中的任务会继续运行。库发布也保留正在上传的任务并串行执行。失败时查看 Actions 中的报错与诊断附件，修复原因；不关闭 Lint、R8 或增加整包 keep 来使检查表面通过。Lint 警告按其实际影响处理，不新增历史问题 baseline。
 

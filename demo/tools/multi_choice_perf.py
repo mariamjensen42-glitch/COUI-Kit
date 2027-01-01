@@ -221,13 +221,14 @@ def measure(device, *commands):
     return times
 
 
-def run_iteration(device, directory, centered):
+def run_iteration(device, directory, centered, required_pipeline=None):
     open_short, open_long = prepare(device, centered)
     pid = int(device.shell(f"pidof -s {PACKAGE}").strip())
     gfxinfo = device.shell(f"dumpsys gfxinfo {PACKAGE}")
-    (directory / "pipeline.txt").write_text(
-        "\n".join(line for line in gfxinfo.splitlines() if "Pipeline" in line) + "\n", encoding="utf-8",
-    )
+    pipeline = "\n".join(line for line in gfxinfo.splitlines() if "Pipeline" in line)
+    (directory / "pipeline.txt").write_text(pipeline + "\n", encoding="utf-8")
+    if required_pipeline:
+        require(f"Pipeline={required_pipeline}" in pipeline, f"渲染管线不符：{gfxinfo}")
     windows = {}
     back = "cmd input keyevent KEYCODE_BACK"
     with trace(device, directory / "multi-choice.pftrace"):
@@ -336,6 +337,7 @@ def main():
     parser.add_argument("--serial", help="明确选定的 ADB 设备序列号")
     parser.add_argument("--out", type=Path, required=True, help="仓库外的产物目录")
     parser.add_argument("--runs", type=int, default=5, help="每种窗口配置的采集轮数")
+    parser.add_argument("--require-pipeline", help="采集前必须使用的 HWUI 渲染管线")
     parser.add_argument("--trace-processor", help="可选的本机 trace_processor_shell 路径")
     phases = parser.add_mutually_exclusive_group()
     phases.add_argument("--analyze-only", action="store_true", help="仅重新分析已采集的 trace")
@@ -363,7 +365,7 @@ def main():
                 print(f"采集 {mode} {index}/{args.runs}", flush=True)
                 directory = args.out / mode / f"run-{index:02}"
                 directory.mkdir(parents=True)
-                run_iteration(device, directory, centered=mode == "center-solid")
+                run_iteration(device, directory, centered=mode == "center-solid", required_pipeline=args.require_pipeline)
     if args.capture_only:
         return
     groups = {mode: sorted((args.out / mode).glob("run-*/multi-choice.pftrace")) for mode in modes}
